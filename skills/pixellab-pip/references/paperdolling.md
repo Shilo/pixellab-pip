@@ -2,22 +2,57 @@
 
 Read this for layered characters, outfit variants, equipment swaps, or animation-consistent paperdoll workflows.
 
+## Contents
+
+- [Managed equipment](#managed-equipment-experimental)
+- [Prompt fields](#prompt-fields-every-fitted-addition)
+- [Route contract](#route-contract)
+- [Loose-sprite edit workflow](#loose-sprite-edit-workflow)
+- [Extracted-layer verification](#extracted-layer-verification)
+- [Exact pixel extraction](#exact-pixel-extraction)
+- [Example prompt](#example-prompt-hair)
+- [API facts](#api-facts)
+
 SKILL.md holds the global asset-integrity and no-baked-background rules; this file does not restate them. Paperdoll-specific allowance: local tools may compose, align, mask, resize, crop, diff, and extract changed pixels into transparent layer images, and verify them, but visible body/layer pixels must come from PixelLab or the user (no local drawing or repainting without an approved, labeled non-PixelLab fallback).
 
-Treat paperdolling as a character-anchored edit workflow. Fitted hair, facial features, horns, wearables, armor, held gear, footwear, VFX, or similar body-region additions stay anchored to the base character image as edits on the base frame; do not route them as standalone objects unless the user explicitly wants a separate unattached prop.
+For a loose sprite or a fitted addition outside the managed slots below, use a character-anchored edit. Fitted hair, facial features, horns, wearables, armor, held gear, footwear, VFX, or similar body-region additions stay anchored to the base character image as edits on the base frame; do not route them as standalone objects unless the user explicitly wants a separate unattached prop.
 
-Public REST v2/MCP docs do not expose editor-native layer objects or semantic equipment extraction. Pro Flash inpainting can return mask-scoped changes-only images (see Route Contract); this does not identify equipment or recover hidden parts. The Aseprite extension may also expose editor-local changes-only layer import; verify its exported pixels rather than treating it as a REST/MCP layer-creation contract.
+Managed equipment produces transparent layers per direction and animation frame. A loose image still needs an edit or editor workflow. Pro Flash inpainting can return mask-scoped changes-only images (see Route Contract); this does not identify equipment or recover hidden parts. The Aseprite extension may also expose editor-local changes-only layer import; verify its exported pixels rather than treating it as a REST/MCP layer-creation contract.
 
-Gather up front: base character identity, direction count, current direction per edit, sprite/canvas size, animation list, and the layer set (body, hair, outfit, armor, weapon, accessory, shadow, VFX). Ask whether outputs must be separate transparent layer image files, editor-native layers, composited previews, or both, and whether an existing composite may be edited lossily or reusable isolated layers are required.
+Gather up front: base character identity, direction count, current direction per edit, sprite/canvas size, animation list, and the layer set (body, hair, outfit, armor, weapon, accessory, shadow, VFX). For loose-sprite edits, ask whether outputs must be separate transparent layer image files, editor-native layers, composited previews, or both, and whether an existing composite may be edited lossily or reusable isolated layers are required.
 
-When the user asks for layers but names no editor or format, offer two output shapes:
+For loose-sprite layers without an editor or format, offer two output shapes:
 
 - Separate transparent image layer files plus a final composited image.
 - An editor (Aseprite) workflow where each layer contains only the newly added pixels.
 
 If the user declines to choose, do not claim separate layers: pick the best character-anchored composite route or ask again. Do not fall back to standalone object generation for fitted additions.
 
-Preserve across every paperdoll edit: canvas size, frame count/order, direction names/order, origin/pivot, transparency, and palette/style where consistency matters. Inspect outputs against this list before calling them reusable layers.
+Preserve across every loose-sprite edit: canvas size, frame count/order, direction names/order, origin/pivot, transparency, and palette/style where consistency matters. Inspect outputs against this list before calling them reusable layers.
+
+## Managed Equipment (Experimental)
+
+Use this route for swappable gear on an existing managed character state. To separate an existing outfit from a clothed source, submit MCP `create_character_state(paperdoll_base=true)` or REST `POST /create-character-state` with the source `character_id` and an empty `edit_description`. This makes a separate base and automatically queues outfit separation after it is ready. Include both charges in the approved plan before submission. The public guide does not publish a fixed combined price. Poll `get_character` or REST `GET /characters/{character_id}` for the new base, then check equipment readiness before using the items. Use manual `take_apart` only on its paired base and clothed source after checking whether the automatic job already made the items.
+
+For the table, call MCP `character_equipment` with the base/state `character_id` and named `action`. REST suffixes are relative to `/characters/{character_id}/equipment`.
+
+| MCP action | REST request | Inputs and result |
+|---|---|---|
+| `show` | `GET` at the equipment root | Inspect items, worn status, available animation layers and pending work. MCP also accepts `item_id` to inspect a layer and `include_preview=false`. |
+| `make_item` | `POST /items` | Send `slot` and item-only `description` (REST 1–1000 chars), optional `name` (max 60). The item is worn when ready. REST documents canvas growth around the pivot for hair, headwear and back items. |
+| `wear` / `take_off` | `POST /items/{item_id}/wear` | REST sends `worn: true` / `false`. Wearing replaces the occupied slot. A dress displaces both top and bottoms. |
+| `remove` | HTTP DELETE on `/items/{item_id}` | Deletes the item from equipment and every animation using it. Apply SKILL.md's destructive-action gate. |
+| `rename` | `PATCH /items/{item_id}` | Send `name` (max 60). An empty name clears the custom name and keeps the description. Unwear with `take_off` or `worn: false`. |
+| `recolour` | `POST /items/{item_id}/recolour` | Send `colour` (name or hex, REST 1–32 chars). Makes a new item that is worn in place of the original. |
+| `fit_hair` | `POST /fit-hair` | Requires worn hair and headwear. Produces a separate fitted hair item. |
+| `dress_animation` | `POST /animations/{animation_group_id}` | Use the base animation's group ID, with explicit `item_ids` when only a subset should be fitted. Omission selects all worn items. |
+| `take_apart` | `POST /take-apart` | Send `from_character_id`, the paired clothed source. |
+
+Humanoid slots: `head`, `hair`, `top`, `bottoms`, `shoes`, `shoulders`, `back`, `arms`, `hands`, `waist`. Supported quadruped slots: `tack`, `saddle`, `barding`, `legwear`. MCP names bear, cat, dog, horse and lion. Check availability before planning equipment for any other body.
+
+`make_item`, `fit_hair`, `dress_animation` and `take_apart` are generation jobs (REST documents Tier 1+). Use `estimate: true` before approving a paid run and `estimate: false` or omit it for approved execution. REST POSTs require JSON. For `fit-hair` or a default `dress_animation`, send `{}` for an approved execution with no other fields. Poll the returned REST job ID via `GET /background-jobs/{job_id}` and verify equipment is ready in `GET .../equipment`; on MCP use the returned status/getter and check `show` before retrying or exporting. REST can return 423 while the character generates or 409 while equipment is pending or the operation is blocked. Read the status before retrying.
+
+For the layered package use MCP `export_asset(asset_id=<character state ID>, format="outfit")` or REST `GET /export` under the equipment root. For a worn composite or one item alone use MCP `export_asset(format="spritesheet" | "gif", outfit=...)` or REST character `/spritesheet` or `/gif` with `outfit=worn` or the item ID. Inspect layer alpha, per-frame/direction alignment, pivots and the REST ZIP's `outfit.json` stack order. REST sheet metadata identifies items globally (`outfit`) and by row (`rows[].items`). Use the worn export as a visual reference: headwear with `covers_hair` can mask hair differently from a simple overlay. Verify actual canvas and frame metadata before handing the layers to an engine.
 
 ## Prompt Fields (every fitted addition)
 
@@ -41,13 +76,14 @@ State these once per edit, in the edit prompt:
 | Explicitly chosen Pro Flash masked changes-only output | Read `pro-flash.md`; use MCP `inpaint_image_pro_flash` or REST `inpaint-image-pro-flash` with `output_method="New layer with changes"`. Review the returned image directly over the unchanged base, without diff-extracting it as a composite. | Transparent outside the mask does not mean equipment-only inside it. This is an unbenchmarked opt-in, not a replacement for the default edit route or the existing exact-mask warning. |
 | Standalone prop/accessory sprite | MCP object tools or REST object/image routes only when the user wants a separate reusable prop that need not fit the current body pose. | Do not use object generation for fitted hair, clothes, hats, eyes, or accessories on an existing character; it produces unregistered loose parts. |
 | Dressed character preview/state | MCP `create_character_state`, REST character/edit routes, or editor image-edit with normal composite output. When the addition needs room beyond the source character's tight canvas (a weapon, wings), pass MCP `override_width`/`override_height` (REST `override_frame_size`) — multiples of 4, no smaller than the source, up to 256 — or it is clipped. | Output is a character variant/composite, not a separate reusable layer unless generated with a changes-only layer mode or extracted and verified from a same-canvas edit. |
-| Outfit/equipment across animation frames | MCP `transfer_outfit` when visible, otherwise REST `transfer-outfit-v2`; use MCP `edit_animation` (or REST `edit-animation-v2`) for arbitrary frame edits. | Preserve frame count/order; label output as composited animation frames. |
-| Existing composite to isolated layer | Require an explicit mask or editor cleanup plan; follow `image-input-roles.md` before any public API fallback. | PixelLab does not document semantic layer extraction, character subtraction, or occluded-addition reconstruction. |
+| Swappable layers on a managed character or its animations | Use Managed Equipment above. | Verify the exported item layers against the base animation. |
+| Composited outfit or same-edit pass across animation frames | MCP `transfer_outfit` when visible, otherwise REST `transfer-outfit-v2`; use MCP `edit_animation` (or REST `edit-animation-v2`) for arbitrary frame edits. | Preserve frame count/order; label output as composited animation frames. |
+| Existing composite to isolated layer | Require an explicit mask or editor cleanup plan; follow `image-input-roles.md` before any public API fallback. | Arbitrary composites have no documented equipment extraction route. Managed take-apart applies only to the paired source above. |
 | Website Try on | Visible/manual website assistance only. | Returns one composited image and is experimental; not a layer pipeline. |
 
-## Workflow
+## Loose-Sprite Edit Workflow
 
-Both output modes share these steps and branch only at output:
+Both edit output modes share these steps and branch only at output:
 
 1. Confirm the output shape with the user (above) before claiming layers.
 2. Obtain the base character image/frame and keep it unchanged for every addition edit.
@@ -98,4 +134,4 @@ Clothing, multi-part outfits, and hats follow the same pattern: one prompt listi
 - MCP `inpaint_image` is the MCP-first equivalent of `inpaint-v3` (both Pro; both carry `crop_to_mask`), taking a preferred `image_url` or alternative `image_base64`, plus `description` and a rectangular mask or preferred `mask_image_url` / alternative `mask_image_base64`. REST `inpaint-v3` is documented as Pro (cost signal per SKILL.md Model And Mode Terms), requires `description`, `inpainting_image`, and `mask_image`; white mask areas are generated/replaced, black areas preserved. Output is a whole edited image, not a layer. `context_image` and `bounding_box` are deprecated in current OpenAPI.
 - MCP `edit_image` is the MCP-first equivalent of `edit-images-v2` (Pro); prefer its URL inputs and follow `image-input-roles.md`. Treat output as an edited image/composite unless a transparent layer is extracted and verified, or a changes-only editor layer is verified.
 - MCP `edit_animation` and REST `edit-animation-v2` operate on animation frames and return edited frames, not equipment/body layers; `transfer-outfit-v2` returns composited frames. Both preserve frame count/order when used correctly.
-- Route MCP-managed characters through character/state/animation tools; select the managed or raw animation engine via `animation.md` → Route Choice, with preferred URL or alternative inline frame inputs. Use MCP `transfer_outfit` when visible, otherwise REST `transfer-outfit-v2`; use MCP `edit_animation` or REST `edit-animation-v2` for a same-edit pass, and the selected REST raw animation route only when exact file-level control matters. Warn that text-only paperdolling drifts without a base frame, seed, or reference.
+- Choose the base animation engine via `animation.md` → Route Choice. For reusable managed equipment on that animation, use `dress_animation` above.

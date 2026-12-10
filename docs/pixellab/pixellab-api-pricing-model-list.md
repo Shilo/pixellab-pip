@@ -99,7 +99,7 @@ Use MCP `get_pro_flash_capabilities` with operation, width, height, and directio
 | Unzoom pixel art | `POST /v2/unzoom` | Recover native-resolution pixel art from an upscaled image | not covered by the pricing rows recorded here — MCP documents 0.1 generations |
 | Convert image to pixel art (Pro) | `POST /v2/image-to-pixelart-pro` | Detects native pixel scale and automatically chooses/downscales/cleans the output; no output-size field | MCP `image_to_pixelart_pro` costs 20 generations at any source size; REST publishes no separate USD row, so do not apply the 10/15/25 size bands |
 | Convert image to pixel art (Pro Flash) | `POST /v2/image-to-pixelart-pro-flash` | Automatically detects native pixel scale/output size; no output-size field | 6 generations per image |
-| Resize | `POST /v2/resize` | Pixel-art-aware resizing | `64x64 $0.01788`; `128x128 $0.01777` |
+| Resize | `POST /v2/resize` | Pixel-art-aware resizing | The 2026-12-10 OpenAPI documents 1 generation per call at any supported size. Pay-as-you-go follows GPU time, typically about $0.0096, 90% under $0.013, up to $0.022. Earlier catalog examples were `64x64 $0.01788` and `128x128 $0.01777`. |
 | Remove background | `POST /v2/remove-background` | Transparent PNG foreground extraction | `64x64 $0.00554`; `128x128 $0.00554`; `256x256 $0.00593` |
 | Inpaint | `POST /v2/inpaint` | Non-Pro inpainting/editing | `64x64 $0.00716`; `128x128 $0.00797`; `200x200 $0.01122`; transparent `64x64 $0.00738`; transparent `128x128 $0.00821`; transparent `200x200 $0.01285` |
 | Edit image | `POST /v2/edit-image` | Text edit on existing pixel art | `64x64 $0.0118` |
@@ -133,7 +133,7 @@ Use MCP `get_pro_flash_capabilities` with operation, width, height, and directio
 | Generate 8 rotations (Pro) | `POST /v2/generate-8-rotations-v2` | Pro 8-direction sprite generation/rotation | up to `85x85 $0.095`; up to `113x113 $0.125`; up to `168x168 $0.185` |
 | Create top-down tileset | `POST /v2/create-tileset` | Wang/top-down tilesets | `16x16 tiles $0.0079`; `32x32 tiles $0.0099` |
 | Create sidescroller tileset | `POST /v2/create-tileset-sidescroller` | Platformer tilesets | `16x16 tiles $0.0079`; `32x32 tiles $0.0099` |
-| Create isometric tile | `POST /v2/create-isometric-tile` | One isometric tile | `32x32 $0.0156`; `64x64 $0.0166` |
+| Create isometric tile | `POST /v2/create-isometric-tile` | One isometric tile | REST catalog examples `32x32 $0.0156` and `64x64 $0.0166`. The 2026-12-10 MCP guide documents 1 generation and says failed jobs are uncharged. |
 | Create map object | `POST /v2/map-objects` | Map object generation | per object `$0.0099` |
 | Create character with 4 directions | `POST /v2/create-character-with-4-directions` | 4-direction character | `48x48 $0.0105`; `64x64 $0.0122` |
 | Create character with 8 directions | `POST /v2/create-character-with-8-directions` | 8-direction character | `48x48 $0.0133`; `64x64 $0.0173` |

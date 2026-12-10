@@ -87,7 +87,7 @@ Use me when you need to create, edit, animate, integrate, or troubleshoot PixelL
 | Preset and custom animation | Describe an action and Pip sends it to PixelLab's text animation, its recommended default. Name a stock motion (walk, run, idle, jump, and more — for humanoids, dogs, cats, horses, bears, and lions) and Pip picks the matching PixelLab preset. Pip can also rig a sprite from its skeleton when you want control over the joints. It previews one direction before animating the rest, and keeps frames in the order PixelLab returned them. |
 | Talking portraits and lip sync | Pip can attach a portrait to a character, generate mood-specific mouth shapes, render a talking GIF from dialogue, or return a frame-by-frame lip-sync plan for a game. |
 | Multi-shot cinematics and seamless loops | PixelLab animates one short clip at a time. For a longer or seamlessly looping scene, Pip decides between one looped clip and a chain of shots, plans the beats, checks each one, and stops dead at the budget it asks for up front — starting from a frame you supply or from scratch. |
-| Paperdoll and layered characters | Pip fits hair, armor, hats, weapons, and accessories to an existing character, delivering the base, one transparent PNG per layer, and the finished composite, or Aseprite layers. It checks each layer holds only the new part, without pretending PixelLab returns layers where it does not. |
+| Paperdoll and layered characters | Pip routes managed characters to PixelLab’s experimental swappable equipment, with aligned outfit and animation layers. For loose sprites, Pip fits additions to the base frame and verifies transparent overlays or Aseprite changes-only layers. |
 
 ### Save, Clean Up, And Reuse Your Art
 

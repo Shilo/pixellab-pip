@@ -17,7 +17,7 @@ Read this for tilesets, isometric tiles, tile variants, and ambiguous tile reque
 
 Multi-shape connectable terrain transition:
 
-- Use MCP `create_tiles_pro` or REST `POST /create-tiles-pro` with `tile_feature="tileset"` only when the user explicitly requests a hex, isometric, or oblique connectable terrain transition, or explicitly requests tiles-pro tileset mode. Plain `create_tiles_pro` generates independent tile variations, not an autotiling tileset; never omit `tile_feature="tileset"` for a connectable-set request.
+- Use MCP `create_tiles_pro` or REST `POST /create-tiles-pro` with `tile_feature="tileset"` only when the user explicitly requests a hex, isometric, or oblique connectable terrain transition, or explicitly requests tiles-pro tileset mode. Plain `create_tiles_pro` generates independent tile variations, not an autotiling tileset; send `tile_feature="tileset"` explicitly for connectable-set requests.
 - Put the ordered terrain pair in `description`, such as `grass to water`; the first terrain is the main terrain and the second surrounds it.
 - `tile_type` supports `square_topdown`, `isometric`, `hex`, `hex_pointy`, and `oblique` in tileset mode. Square top-down, isometric, and oblique return a 16-tile corner set; hex shapes return a 32-tile coastline set.
 - Shape controls are `tile_size` (connectable sets have tighter per-shape ranges than plain variants, and square top-down roads are exactly 32), `tile_view_angle`, `tile_depth_ratio`, `tile_flat_top_px` (isometric), `oblique_lean` (oblique), and `outline_mode`. Connectable sets also expose `boundary_amplitude`/`boundary_seed`, and `elevation`/`step_slope` on square-topdown, isometric, or oblique; use them only when the user asks for that geometry.
@@ -84,6 +84,8 @@ Do not reinterpret `upper`, `lower`, `inner`, `outer`, `floor`, `wall`, `transit
 
 ## Generation Controls
 
+For whole-tileset style matching, Pro top-down and sidescroller accept MCP `style_image_url`/`style_image_base64` or REST `style_image` (`Base64Image`). Use native-scale art up to 1024px on each side (PNG or JPEG, PNG for MCP base64). This can set terrain colors from the source, so choose a reference that contains the desired colors. Do not combine it with explicit palette colors. `max_colors` alone is compatible where the selected schema exposes it. Terrain-specific references and base tile IDs serve a separate continuity role.
+
 Treat structured API fields as controls, not prompt text. Change a control only when the user asked for it, the route requires it, a documented default must be supplied, or a verified failure mode calls for it; do not infer control values from descriptive words that can live safely in `lower_description`, `upper_description`, or `transition_description`. `text_guidance_scale` and the other no-effect fields listed above cannot force adherence; sharpen the descriptions instead. Do not also change `transition_size` or other controls unless requested or the failure mode calls for it.
 
 Treat `shading` and `detail` (plus `outline` on REST sidescroller) as weak style controls, not deterministic placement controls: PixelLab docs say each "Weakly" controls its aspect, affecting taste, texture, color variation, and contour strength without guaranteeing exact edges, palette, or texture density. For placement or material changes, adjust terrain/transition descriptions and `transition_size` first.
@@ -122,6 +124,8 @@ When a seam/test-map preview is requested or needed for an observed problem on a
 ## Chaining Terrains (top-down)
 
 A chain such as `sea > beach > grass` is one tileset per touching pair, in order; terrains that never touch need no set. Submit the first set; the submit returns its base tile ids. When it has finished, submit the next with `lower_base_tile_id` = the previous set's **upper** base tile id and `lower_description` repeating that terrain's words exactly, so the shared terrain matches on both sides. Report the base tile ids; extending the chain later needs them. One optional measured Pro-pair configuration at 32 px (not defaults): `transition_size: 0.25`, `boundary_amplitude: 0.15` (a natural meandering edge), `step_slope: 1` (a soft earthy bank; 0 is a cliff). Each terrain is one material plus one detail, with no objects or characters (they repeat on every tile).
+
+For `create_tiles_pro` / REST `create-tiles-pro` connectable terrain sets, pass `keep_terrain_from` (ID of a completed owned `tileset` tile group) and `keep_terrain` (`first` or `second`). Name the retained terrain on the same side of the description (`grass to water` → `grass to sand` retains `first`). Omit inherited shape, size, view angle, thickness, cap width, `outline_mode`, wall tilt and terrain height. A different value is refused. Verify the shared terrain and map seam from the returned group.
 
 ## Ground Textures And Loose Variants
 

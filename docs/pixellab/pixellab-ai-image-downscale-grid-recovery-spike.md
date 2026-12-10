@@ -4,7 +4,7 @@ Last reviewed: 2026-07-06.
 
 Purpose: capture research findings on reliably downscaling AI-generated "pixel art" (from GPT-image, Gemini/Imagen, etc.) back to a crisp low-resolution grid, so `pixellab-pip` can honestly route "downscale", "unzoom", "remove upscaling", and "fix mixels" requests — or decline when recovery is impossible.
 
-> **Superseded premise.** This spike was written when PixelLab had no public unzoom route and the fallback lived in `editor-only-utilities.md`. The 2026-09-08 refresh added `POST /unzoom` and MCP `unzoom_image`, and that fallback slot was retired. The primary route is now the PixelLab endpoint; a local snapper is only a fallback below it — for inputs under its 256×256 minimum, or when its opaque output is unacceptable and `remove-background` cannot recover the cutout. The grid-recovery findings below still stand on their own.
+> **Superseded premise.** This spike was written when PixelLab had no public unzoom route and the fallback lived in `editor-only-utilities.md`. The 2026-09-08 refresh added `POST /unzoom` and MCP `unzoom_image`, and that fallback slot was retired. The primary route is now the PixelLab endpoint; a local snapper is only a fallback below it — for inputs below its minimum area (256×256 pixels) or side length (32px), or when its opaque output is unacceptable and `remove-background` cannot recover the cutout. The grid-recovery findings below still stand on their own.
 
 This is a code-and-literature spike, not a live-generation spike. It reads the full source of the two dominant open-source tools, identifies why they fail on a representative image, and proposes what a genuinely more reliable system would do. No helper was built.
 

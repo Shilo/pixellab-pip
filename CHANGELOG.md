@@ -5,6 +5,16 @@ All notable changes to PixelLab Pip are listed here, newest first. The format fo
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases before 3.0.0 are on
 [GitHub Releases](https://github.com/Shilo/pixellab-pip/releases).
 
+## [Unreleased]
+
+### Added
+
+- Route managed paperdolls through experimental PixelLab character equipment, including outfit separation, swappable layers, animation dressing and outfit exports. Retain verified edit-layer workflows for loose sprites.
+
+### Changed
+
+- Sync the public contracts for Pro tileset style images, preserved terrain in Tiles Pro, PixFlux transparency, unzoom dimensions, save-back limits, room and audio exports, and MCP validation and help.
+
 ## [3.3.0] - 2026-11-25
 
 ### Added

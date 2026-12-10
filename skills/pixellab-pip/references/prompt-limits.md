@@ -2,14 +2,14 @@
 
 Read this when a PixelLab REST v2 call rejects a natural-language field for length, when writing exact API code, or when preparing unusually long prompts.
 
-These limits were checked against `https://api.pixellab.ai/v2/openapi.json` on 2026-11-25. OpenAPI is the source of truth for exact current REST v2 schemas; refresh it when failures or exact code depend on current limits.
+These limits were checked against `https://api.pixellab.ai/v2/openapi.json`; the 2026-12-10 refresh adds equipment fields. OpenAPI is the source of truth for exact current REST v2 schemas; refresh it when failures or exact code depend on current limits.
 
 ## Pattern
 
 Do not globally cap every prompt at 500 characters. `maxLength` follows a rough tier by field kind:
 
 - 2000 for most primary `description` fields.
-- 1000 for the managed state/edit-description family: character/object state `edit_description` and object `animation_description`, and `animate-with-text-v3` `action`.
+- 1000 for managed equipment item descriptions (`paperdolling.md`) and the state/edit-description family: character/object state `edit_description` and object `animation_description`, and `animate-with-text-v3` `action`.
 - 500 for the other raw-animation `action` fields, `/edit-image` and `/edit-image-pixen` descriptions (`/edit-image-pro-flash` allows 2000), and some style/reference descriptions.
 - 200 for some UI/font fields (`color_palette`, `font_name`).
 
@@ -65,4 +65,4 @@ These are the rows that do not follow the tier you would guess from the field na
 
 Some REST v2 request schemas include natural-language string fields without a declared `maxLength` in OpenAPI, including older image, tileset, tile, base animation, and base inpaint routes (for example `create-image-pixen`/`pixflux`/`bitforge.description`, `create-isometric-tile.description`, `create-tileset.*_description`, `create-tileset-sidescroller.*_description`, `animate-with-text.action`/`description`/`negative_description`, `inpaint.description`/`negative_description`). Do not infer that these are unlimited; keep them concise and refresh OpenAPI or interactive docs before exact integrations.
 
-MCP tool schemas may expose different parameter descriptions or validation. The current managed `animate_character` descriptor marks PixMiniMax `subject_description` and `initial_pose` optional but publishes no length bound; do not infer REST's 1–300 character limits apply to MCP. Follow the visible tool schema and keep prompts concise. PixMiniMax's other request rules are canonical in `animation.md`.
+MCP tool schemas publish their own limits. Both MCP PixMiniMax tools now document `subject_description` and `initial_pose` as optional 1–300-character fields, and raw `animate_image_pixminimax.description` and `animate_image.action` as at most 1000 characters. Raw Skeleton v3 allows 1000 for `description`, 100 for `action`; custom skeleton estimation allows 500 and 200 respectively. Check the visible schema for other fields. Animation request rules are in `animation.md`.

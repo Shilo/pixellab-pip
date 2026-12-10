@@ -31,7 +31,7 @@ Never add inferred style labels such as `chibi`, `super-deformed`, `RPG Maker`, 
 
 State when the supplied image is only a style/layout reference and not a subject/identity reference. If the user says not to recreate the reference subject, include a concise negative subject constraint in `description`.
 
-For managed 8-direction assets, MCP `create_character(mode="pro", style_character_id=...)` / REST `create-character-pro.style_character_id` and MCP `create_8_direction_object(style_object_id=...)` / REST `create-8-direction-object.style_object_id` can reuse an existing completed character or object as the style source. The requested output size must fit the visible reference sprite. Character style-ID mode is incompatible with `rotate_character`; object style-ID mode uses the styled object's south view as the center reference unless an explicit reference/style image overrides it.
+For managed character or eight-direction object style reuse, MCP `create_character(mode="pro", style_character_id=...)` / REST `create-character-pro.style_character_id` and MCP `create_8_direction_object(style_object_id=...)` / REST `create-8-direction-object.style_object_id` can reuse a completed four- or eight-direction character or eight-direction object as the style source. The requested output size must fit the visible reference sprite. MCP character style-ID mode cannot be combined with a rotation reference. REST supports the style ID with `create_with_style` or `create_from_concept`, and its south sprite is the center reference unless `reference_image` is supplied. Object style-ID mode uses the styled object's south view unless an explicit reference/style image overrides it.
 
 ## Verification
 

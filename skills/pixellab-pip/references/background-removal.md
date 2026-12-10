@@ -2,7 +2,7 @@
 
 Use this reference when a PixelLab generation request set `no_background: true`, but the returned image still has a visible or opaque background.
 
-PixFlux is transparent only up to a 40,000-pixel canvas area (for example, 128×256 or 192×192). Above that it returns a flat single-color background for the same charge. When that output otherwise meets the request, the MCP guide suggests a PixelArt Workbench `flood_fill` recipe to key out the flat color; use the returned command, inspect the connected background, and verify alpha and art preservation. If the requested size fits the route, Pixen supports transparency through 65,536 pixels of area and refuses larger transparent requests. These limits are route-specific; do not infer PixFlux's behavior from Pixen.
+PixFlux supports transparent output across its canvas range. Above 40,000 pixels of area, a near-empty cutout can rarely fall back to a flat generated background for the same charge. MCP `create_map_object` documents the same cutout fallback. When a PixFlux result otherwise meets the request, the MCP guide suggests a PixelArt Workbench `flood_fill` recipe to key out the flat color; use the returned command, inspect the connected background, and verify alpha and art preservation. If the requested size fits the route, Pixen supports transparency through 65,536 pixels of area and refuses larger transparent requests.
 
 ## Default Behavior
 

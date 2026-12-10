@@ -40,7 +40,7 @@ Sound-effect cost is charged only when the clip is made: 1 generation up to 1.6 
 - A loop take adds `loop_start_s` and `loop_end_s`; play to the end then jump back to the start. The intro plays once.
 - Sound effects return one WAV per request with `audio_url` and `duration_ms`; poll every few seconds.
 - Every new paid request usually makes a new take; asking again is another paid call. For another sound-effect take, submit again.
-- Save the downloaded MP3/WAV in the generation folder with the other deliverables, and verify terminal status and expected duration before reporting completion. Download links are unauthenticated, so treat them as sensitive.
+- Use the returned `backblaze.pixellab.ai` CDN audio link. MCP documents no inline audio or API-hosted download alternative. Music is MP3 (48 kHz joint stereo, loop output 256 kbps); sound effects are WAV (44.1 kHz, 16-bit PCM stereo). Save the downloaded MP3/WAV in the generation folder with the other deliverables, and verify terminal status and expected duration before reporting completion. Download links are unauthenticated, so treat them as sensitive.
 - Do not quote an audio file, duration, or lyric that the returned result does not contain.
 
 ## Destructive Actions
