@@ -1,9 +1,9 @@
 {
-  "observed_at": "2026-12-09T20:51:51+00:00",
+  "observed_at": "2026-12-10T21:42:18+00:00",
   "downloads": {
-    "clawhub": 2217,
+    "clawhub": 2225,
     "github_release_assets": 81,
-    "total": 2298
+    "total": 2306
   },
   "clones": {
     "count": 1963,
