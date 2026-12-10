@@ -14,7 +14,7 @@ Read this before cleaning up or finishing generated frames locally: stray pixels
 
 Quote frame wildcards (`"raw/*.png"`) so the helper sorts `0.png .. 10.png` in number order; a shell that expands them first puts `10.png` before `2.png`.
 
-The helpers live in `assets/finish/`; resolve them to the installed skill's absolute path as in `local-asset-assembly.md`. They need Pillow and numpy (some also scipy); when unavailable they print a JSON `status: skipped` with the missing dependency and exit 3.
+The helpers live in `assets/finish/`; resolve them to the installed skill's absolute path as in `local-asset-assembly.md`. Use each helper's `--help` for its argument order and examples. They need Pillow and numpy (some also scipy); when unavailable they print a JSON `status: skipped` with the missing dependency and exit 3.
 
 - Every helper requires `--out <dir>` and writes copies only; it preflights collisions with inputs and existing outputs. Raw PixelLab outputs stay untouched beside the finished copies. Give each step its own folder inside the run, e.g. `pixellab-pip-generations/<run>/finish/1-ground-snap/`.
 - Each run writes `<out>/derivative.json`: `helper`, `category` (`cleanup` or `new_pixels`), `inputs`, and per-frame `changes`. Use a fresh output folder for each step or revised attempt; previous copies/records remain untouched. Report every derivative as a local derivative, name the helper and its changes, and record the step as a `TASK` in the blueprint (`blueprint.md`).
@@ -60,17 +60,9 @@ python despeckle.py "frames/*.png" --out finish/3-despeckle [--ref still.png] [-
 
 Scales each frame's brightness to the standing sprite's, then snaps every pixel to the sprite's own colours. Use when key poses or in-betweens drifted in colour.
 
-```bash
-python colormatch.py hero.png "frames/*.png" --out finish/4-colormatch
-```
-
 ### apply_palette
 
 Snaps every opaque pixel to the nearest colour of a fixed palette (hex list, `.hex`/`.txt`, swatch `.png`, or `auto --colors N`). For PixelLab-side reduction prefer `reduce_colors` (SKILL.md router).
-
-```bash
-python apply_palette.py "#1a1c2c,#5d275d,#b13e53" "frames/*.png" --out finish/4-palette
-```
 
 ### recolor_trail
 
@@ -84,10 +76,6 @@ python recolor_trail.py raw 3 4 5 --hue red --to none --ref hero.png --out finis
 
 A colour variant: colour groups (skin, neutrals, hue families) move to named colours or `#rrggbb` while each pixel keeps its place on the ramp; the still and every frame get the same mapping; skin stays unless named. `--groups` lists the groups and writes nothing.
 
-```bash
-python recolor_groups.py hero.png "frames/*.png" --swap red=indigo --out variant
-```
-
 ### recolor_like
 
 Recolours frames drawn in an old still's colours into a new still's (same pose), keeping the old contrast; reports repeated frames. `--keep-thin REDRAWN_DIR` pastes the recoloured thin parts (blades, staffs) over a redraw.
@@ -99,10 +87,6 @@ python recolor_like.py old/still.png new/still.png "old/attack_*.png" --out new-
 ### dir8_finish
 
 For multi-direction shots: clears named boxes, drops detached specks, puts a `vfx_workbench` export at each direction's muzzle (rotated), and mirrors the other side, from one `spec.json` (format in the helper's `--help`). Its `total` (hold frames) and `replace` (copy a frame) keys change frame count or order — use them only when the user asked.
-
-```bash
-python dir8_finish.py spec.json --out finish/dirs
-```
 
 To fill each direction's `shot`, `muzzle` and `clear`, `find_muzzle.py <frames_dir>` (read-only) guesses them from the generator's own flash and prints a spec line; check it on the frame, and read the muzzle by eye when the flash covers the body or the gun.
 

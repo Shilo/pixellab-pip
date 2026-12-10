@@ -5,6 +5,12 @@ All notable changes to PixelLab Pip are listed here, newest first. The format fo
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases before 3.0.0 are on
 [GitHub Releases](https://github.com/Shilo/pixellab-pip/releases).
 
+## [Unreleased]
+
+### Changed
+
+- Use the finishing helpers' built-in help for routine command examples. Keep workflow choices, approval rules, and specialized recipes in the finishing guide.
+
 ## [3.4.1] - 2026-12-10
 
 ### Fixed
