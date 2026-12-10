@@ -247,7 +247,7 @@ If web access is unavailable, answer from this skill and say which current claim
 
 ## Auth And Execution
 
-Before first sending task text or images to PixelLab, tell the user that PixelLab will receive the selected prompt/dialogue and image inputs for processing. Reuse the existing plan or approval/Auto card; disclose before any free upload that precedes it. Send only task-required inputs, never unrelated private context. Existing authorization and cost-approval rules govern the transfer; reuse approvals covering these inputs.
+Before sending any new task input to PixelLab, tell the user which text, images or image URLs PixelLab will receive for processing. This applies to free calls and uploads too, and to inputs added mid-run. Use the existing plan or approval/Auto card when it precedes the transfer. Send only task-required inputs and exclude unrelated private context. Existing authorization and cost rules apply. Reuse approvals that cover the transfer.
 
 If no bearer token is configured, stop before generation and offer the setup wizard: the user opens `https://www.pixellab.ai/account` after signing in, copies the value labeled `Secret`, and stores it locally as `PIXELLAB_SECRET` or in app secret settings — never pasted into chat. For Manual setup, link `https://www.pixellab.ai/mcp` and stop. PixelLab UI/docs may call this value an API key, API token, or secret; for REST/MCP bearer auth, call it a bearer token.
 
