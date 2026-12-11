@@ -97,6 +97,16 @@ Real PixelLab Pip example workflows, including prompts, selected routes, outputs
 <a href="pip-mascot.md"><img src="pip/pip.gif" alt="Pip mascot idle animation"></a>
 </td>
 </tr>
+<tr>
+<td colspan="2" valign="top">
+<h3><a href="minecraft-particles.md">Minecraft-Style 8×8 Particles</a></h3>
+<details>
+<summary>Prompt</summary>
+<p><code>4x4 sheet of 8x8 original Minecraft-style particles. Different silhouettes, colors and densities. Tiny unoutlined flat pixel clusters with transparent padding.</code></p>
+</details>
+<a href="minecraft-particles.md"><img src="minecraft-particles/pro-flash-32px-variety-preview.png" alt="Sixteen Minecraft-style 8×8 particle sprites on a transparent 4×4 sheet"></a>
+</td>
+</tr>
 </table>
 
 ## Showcase Format

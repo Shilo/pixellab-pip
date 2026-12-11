@@ -1,0 +1,22 @@
+[
+  {
+    "POST /v2/create-image-pro-flash": {
+      "description": "Original Minecraft-style particle sprites. 4x4 sheet of separate 8x8 cells. Every particle has a different shape, color and density, never a recolor of another. Draw each as a tiny unoutlined cluster of a few flat square pixels, with one clear pixel of transparent padding. Avoid repeating crosses or diamond bursts. Transparent background, no text, no glow.",
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true
+    }
+  },
+  {
+    "TASK": {
+      "instruction": "Poll the job and inspect the processed PNG output. Verify sixteen populated 8×8 cells with distinct silhouettes and one fully transparent pixel along every edge of every cell. Save the selected sheet unchanged as pro-flash-32px-padded.png. Create pro-flash-32px-padded-preview.png by enlarging the PNG 8× with nearest-neighbor sampling and retaining its alpha.",
+      "outputs": [
+        "pro-flash-32px-padded.png",
+        "pro-flash-32px-padded-preview.png"
+      ],
+      "verify": "The native PNG is 32×32 with exact 8×8 cells and matches the API PNG byte for byte. The display PNG is an integer enlargement that preserves every source pixel and transparency."
+    }
+  }
+]

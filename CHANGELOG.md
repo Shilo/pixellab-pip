@@ -7,6 +7,10 @@ All notable changes to PixelLab Pip are listed here, newest first. The format fo
 
 ## [Unreleased]
 
+### Added
+
+- Add a Minecraft particle research spike and showcase with native 8×8 cells, tested Pro Flash and Create Image Pro prompts, and replay blueprints.
+
 ### Changed
 
 - Use the finishing helpers' built-in help for routine command examples. Keep workflow choices, approval rules, and specialized recipes in the finishing guide.

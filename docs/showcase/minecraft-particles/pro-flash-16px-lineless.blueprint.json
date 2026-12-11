@@ -1,0 +1,22 @@
+[
+  {
+    "POST /v2/create-image-pro-flash": {
+      "description": "16x16 particle texture, four 8x8 cells in a 2x2 layout. Top left orange cinder, top right pale cyan spark, bottom left gray smoke puff, bottom right pale blue splash. Unoutlined clusters of solid square pixels on alpha. At most four flat colors per cluster. Separate cells with transparent space.",
+      "image_size": {
+        "width": 16,
+        "height": 16
+      },
+      "no_background": true
+    }
+  },
+  {
+    "TASK": {
+      "instruction": "Poll the job and inspect the processed PNG output. Verify four populated transparent 8×8 cells, the requested quadrant order, and no orthogonal or diagonal contacts across cell boundaries. Inspect the silhouettes for unwanted dark outlines. Save the selected sheet unchanged as pro-flash-16px-lineless.png. Create pro-flash-16px-lineless-preview.png by enlarging the PNG 16× with nearest-neighbor sampling and retaining its alpha.",
+      "outputs": [
+        "pro-flash-16px-lineless.png",
+        "pro-flash-16px-lineless-preview.png"
+      ],
+      "verify": "The native PNG is 16×16 with exact 8×8 cells and matches the API PNG byte for byte. The display PNG is an integer enlargement that preserves every source pixel and transparency."
+    }
+  }
+]

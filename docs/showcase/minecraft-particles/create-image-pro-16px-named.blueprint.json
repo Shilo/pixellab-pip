@@ -1,0 +1,22 @@
+[
+  {
+    "POST /v2/generate-image-v2": {
+      "description": "Four separate tiny pixel particles in a 2 by 2 sprite sheet on a 16 by 16 pixel canvas. Each 8 by 8 cell holds one centered particle with a clear 1 pixel border. Top left amber ember, top right cyan electric spark, bottom left violet smoke puff, bottom right sea green droplet. Flat colors, hard pixel edges, transparent background. No labels or lines.",
+      "image_size": {
+        "width": 16,
+        "height": 16
+      },
+      "no_background": true
+    }
+  },
+  {
+    "TASK": {
+      "instruction": "Poll the job and inspect the processed PNG output. Check every candidate for four populated transparent 8×8 cells and no orthogonal or diagonal contacts across cell boundaries. Select one sheet that clearly depicts the four requested effects in quadrant order. Save the selected sheet unchanged as create-image-pro-16px-named.png. Create create-image-pro-16px-named-preview.png by enlarging the PNG 16× with nearest-neighbor sampling and retaining its alpha.",
+      "outputs": [
+        "create-image-pro-16px-named.png",
+        "create-image-pro-16px-named-preview.png"
+      ],
+      "verify": "The native PNG is 16×16 with exact 8×8 cells and matches the API PNG byte for byte. The display PNG is an integer enlargement that preserves every source pixel and transparency."
+    }
+  }
+]

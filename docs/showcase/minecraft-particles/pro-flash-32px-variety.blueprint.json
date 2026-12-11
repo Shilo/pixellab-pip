@@ -1,0 +1,22 @@
+[
+  {
+    "POST /v2/create-image-pro-flash": {
+      "description": "4x4 sheet of 8x8 original Minecraft-style particles. Different silhouettes, colors and densities. Tiny unoutlined flat pixel clusters with transparent padding.",
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true
+    }
+  },
+  {
+    "TASK": {
+      "instruction": "Poll the job and inspect the processed PNG output. Verify sixteen populated 8×8 cells, transparent space, distinct silhouettes, and no orthogonal or diagonal contacts across interior cell boundaries. Save the selected sheet unchanged as pro-flash-32px-variety.png. Create pro-flash-32px-variety-preview.png by enlarging the PNG 8× with nearest-neighbor sampling and retaining its alpha.",
+      "outputs": [
+        "pro-flash-32px-variety.png",
+        "pro-flash-32px-variety-preview.png"
+      ],
+      "verify": "The native PNG is 32×32 with exact 8×8 cells and matches the API PNG byte for byte. The display PNG is an integer enlargement that preserves every source pixel and transparency."
+    }
+  }
+]
