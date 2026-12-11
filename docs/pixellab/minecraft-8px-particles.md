@@ -4,7 +4,7 @@ Last reviewed: 2026-12-11.
 
 Minecraft Bedrock uses 8×8 cells for many small particles. In Java 1.21.8, 8×8 was the most common size among the shipped particle PNGs, with 106 of 253 files. Use 8×8 for compact sprites such as sparks, droplets, embers, and smoke puffs. The dimensions of the source texture, the visible cluster inside it, and the size of the rendered particle in the world are separate choices.
 
-Pro Flash at 32×32 gave the best balance of grid consistency and open-ended variety in this spike. Use Pro Flash at 16×16 to get one four-particle sheet, or Create Image Pro at 16×16 to choose from variations on four named effects. The [showcase](../showcase/minecraft-particles.md) has the exact tested prompts, native PNGs, and replay blueprints for each workflow.
+Pro Flash at 32×32 gave the best balance of grid consistency and open-ended variety in this spike. Use Pro Flash at 16×16 to get one four-particle sheet, or Create Image Pro at 16×16 to choose from variations on four named effects. The showcase has [copy-ready MVP prompts](../showcase/minecraft-particles.md#mvp-prompts), native PNGs, and replay blueprints for each workflow.
 
 ## What Minecraft ships
 
