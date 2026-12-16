@@ -17,6 +17,8 @@
 
 Pip turns each request into the right documented tool or practical workflow. You do not need to know PixelLab's tool names, endpoint names, or model labels.
 
+[Showcase ↗](docs/showcase/README.md) · [Install](#install) · [Documentation ↗](docs/README.md) · [Brand assets ↗](docs/brand.md)
+
 ## Table Of Contents
 
 - [Showcase](#showcase)

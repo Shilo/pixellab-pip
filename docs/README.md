@@ -15,6 +15,7 @@ Agent-facing routing and operational instructions belong in `../skills/pixellab-
 - [Security And Trust](security.md) - access boundaries, public audits, release provenance, and scanner disclosures.
 - [Blueprints](blueprint.md) - create, validate, share, and replay reusable workflows.
 - [Resources](resources.md) - official PixelLab, Agent Skill, and project links.
+- [Brand Assets](brand.md) - logo, mascot, social image, colors, and usage guidelines.
 
 ## Showcase
 
