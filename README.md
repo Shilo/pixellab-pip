@@ -13,9 +13,9 @@
 [![Build Provenance attested](https://img.shields.io/badge/Build_Provenance-attested-2ea44f)](https://github.com/Shilo/pixellab-pip/attestations/79518533)
 [![HOL Plugin Scanner](https://github.com/Shilo/pixellab-pip/actions/workflows/hol-plugin-scanner.yml/badge.svg?branch=main)](https://github.com/Shilo/pixellab-pip/actions/workflows/hol-plugin-scanner.yml)
 
-Meet PixelLab Pip: a tiny pup who fetches the right PixelLab workflow. He follows human commands to create, edit, and animate pixel assets, then sniffs out a bigger prompt, scouts for a useful tool, and carries back what happened.
+**Meet PixelLab Pip: a tiny pup who fetches the right PixelLab workflow.** An unofficial agent skill for [PixelLab ↗](https://www.pixellab.ai/) that creates, edits, and animates pixel art from plain-language requests, suggests better prompts and tools, and reports what happened.
 
-An unofficial Agent Skill for [PixelLab ↗](https://www.pixellab.ai/) that turns plain-language requests into the right documented tool or practical workflow. You do not need to know PixelLab's tool names, endpoint names, or model labels.
+Pip turns each request into the right documented tool or practical workflow. You do not need to know PixelLab's tool names, endpoint names, or model labels.
 
 ## Table Of Contents
 
