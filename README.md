@@ -73,12 +73,12 @@ Use me when you need to create, edit, animate, integrate, or troubleshoot PixelL
 
 | Feature | What it does |
 |---|---|
-| Guided PixelLab setup | Pip connects PixelLab to your agent, works out what is missing when generation fails, and changes only what you approve — without ever reading or printing your secret. |
+| Guided PixelLab setup | Pip connects PixelLab to your agent, works out what is missing when generation fails, and changes only what you approve — and is instructed not to read or print your secret. |
 | Cost and credit control | By default Pip asks before spending anything: right before the first paid call it shows every PixelLab call it plans to make, the exact wording it will send, and a rough total cost — all in one message, so you approve, tweak, or cancel the whole job at once instead of waiting between steps. Let Pip run autonomously with `/pixellab-pip auto` (or just reply `auto`) to skip that check, and switch the check back on the same way. Say cheap or set a budget and Pip also picks the cheapest option that fits, names the tradeoff, does not quietly upgrade you to a pricier `Pro` one, and re-checks a stuck job instead of paying for it twice. |
 | Asset integrity | Pip only delivers art that came from PixelLab or from you. It may crop, mask, assemble, package, and convert those pixels, and says when it did; it will not resize, combine, or patch a result and call it final without your approval, and anything it draws itself is labeled as not from PixelLab. Pip checks results against what you asked for, and reports a failure rather than papering over it. |
-| Protects your remote assets | Pip never deletes, clears, or overwrites your characters, animations, tilesets, or other remote PixelLab assets without your permission — never as a guess, a cleanup, or a fix for something that merely looks missing. Pip may still think a destructive change is a good idea and suggest one, but it always asks first, shows exactly what would go, and waits for your approval. When a list comes back empty or out of sync, Pip investigates read-only and tells you what it found instead of destroying anything. |
+| Protects your remote assets | Pip is instructed not to delete, clear, or overwrite your characters, animations, tilesets, or other remote PixelLab assets without your permission — not as a guess, a cleanup, or a fix for something that merely looks missing. Pip may still think a destructive change is a good idea and suggest one, but it is instructed to ask first, show exactly what would go, and wait for your approval. When a list comes back empty or out of sync, Pip investigates read-only and tells you what it found instead of destroying anything. |
 | Generation reports | Pip reports every generation: which PixelLab tool ran, the exact wording sent, the settings that mattered, where the files went, what it cost, and whether it passed the checks. When your request runs as several separate generations (a cinematic's shots, each direction of an animation, or a batch you approved), Pip shows each finished image as it lands instead of waiting until the end. It saves a record beside the files with the job IDs and seed. |
-| Token and secret handling | Pip sets up your PixelLab token without exposing its value, dumping environment variables, or scanning `.env*` files, shell history, or keychains. It never uses copied website session tokens, or the private endpoints PixelLab's own website and Aseprite extension use behind the scenes. |
+| Token and secret handling | Pip is instructed to set up your PixelLab token without exposing its value, dumping environment variables, or scanning `.env*` files, shell history, or keychains, and not to use copied website session tokens or the private endpoints PixelLab's own website and Aseprite extension use behind the scenes. |
 
 ### Bring Characters To Life
 
@@ -259,7 +259,7 @@ The [current comparison review](docs/tools/pixellab-mcp-docs-vs-pip-skill.md) au
 
 ## Security
 
-Pip is Markdown instructions plus small local helpers. Standard-library helpers support Python 3.10+; image helpers use Python 3.11+ with security-patched Pillow 13 or newer. It ships no compiled binaries, the helpers make no network calls except the job download helper, which fetches results from PixelLab's own download host, and guidance, setup, and routing work without a PixelLab token. Live generation may spend credits and requires a bearer token, but Pip never needs it pasted into chat, never automates undocumented private endpoints, asks before destructive remote changes, and labels local processing.
+Pip is Markdown instructions plus small local helpers. Standard-library helpers support Python 3.10+; image helpers use Python 3.11+ with security-patched Pillow 13 or newer. It ships no compiled binaries, the helpers make no network calls except the job download helper, which fetches results from PixelLab's own download hosts, and guidance, setup, and routing work without a PixelLab token. Live generation may spend credits and requires a bearer token, but Pip never needs it pasted into chat. Pip is instructed not to automate undocumented private endpoints, to ask before destructive remote changes, and to label local processing. AI agents can make mistakes, so check what you approve and keep an eye on your PixelLab credit spending.
 
 The ordinary Claude plugin also registers an optional native review adapter whose user-clicked full-review button runs the bundled `panel.py open` through local Python and may launch the host's browser; it submits no paid work or settings changes.
 
@@ -271,4 +271,4 @@ Read [Security and trust ↗](docs/security.md) for the complete access boundary
 - [Changelog ↗](CHANGELOG.md) — what changed in each release.
 - [Developer guide ↗](docs/developer.md) — repository structure, local development, testing, and releases.
 - [More guides ↗](docs/README.md) — research, integration background, and every specialized guide.
-- [MIT License ↗](LICENSE)
+- [MIT License ↗](LICENSE) · [Terms & privacy ↗](https://github.com/Shilo/Shilo/blob/main/TERMS.md)

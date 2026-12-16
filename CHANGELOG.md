@@ -14,6 +14,13 @@ All notable changes to PixelLab Pip are listed here, newest first. The format fo
 ### Changed
 
 - Use the finishing helpers' built-in help for routine command examples. Keep workflow choices, approval rules, and specialized recipes in the finishing guide.
+- Replace the showcase art's CC0 notice with a simple free-use license that points to PixelLab's terms, including its ban on training other models on outputs.
+- Describe approval and secret-handling safeguards as instructions to the agent, remind users to check credit spending, and link the shared Terms & privacy page.
+- List all four PixelLab download hosts in the security guide.
+
+### Removed
+
+- Remove the hoverboard cinematic showcase.
 
 ## [3.4.1] - 2026-12-10
 

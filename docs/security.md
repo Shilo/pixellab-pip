@@ -16,7 +16,7 @@ Pip is designed not to:
 - delete, clear, or overwrite remote PixelLab assets without explicit approval;
 - present locally drawn or modified pixels as untouched PixelLab output.
 
-Local helpers make no network calls of their own, except `assets/fetch.py`, which downloads only links a PixelLab tool returned, from PixelLab's download and file hosts (`api.pixellab.ai`, `backblaze.pixellab.ai`) and refuses any other host; it sends no token. Pip writes generated work to the project's `pixellab-pip-generations/` directory and preferences to its own config file or documented fallback location.
+Local helpers make no network calls of their own, except `assets/fetch.py`, which downloads only links a PixelLab tool returned, from PixelLab's download and file hosts (`api.pixellab.ai`, `backblaze.pixellab.ai`, `supabase.pixellab.ai`, `cdn.pixellab.ai`) and refuses any other host; it sends no token. Pip writes generated work to the project's `pixellab-pip-generations/` directory and preferences to its own config file or documented fallback location.
 
 Setup can edit the selected app's PixelLab connection after a token-free preview and explicit approval. On macOS and Linux, completion sound playback can launch an installed audio player with an argument list and a timeout. These are intentional capabilities to review when choosing to install Pip.
 

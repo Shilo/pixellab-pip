@@ -35,16 +35,6 @@ Real PixelLab Pip example workflows, including prompts, selected routes, outputs
 <a href="visual-effects.md"><img src="visual-effects/fantasy-aura-effects.gif" alt="Sixteen separately animated fantasy aura effects"></a>
 </td>
 <td width="50%" valign="top">
-<h3><a href="cinematic.md">Cinematic</a></h3>
-<details>
-<summary>Prompt</summary>
-<p><code>/pixellab-pip create a 10 second cinematic of Marty McFly (from back to the future) on a hoverboard. PixelLab probably wont understand the movie reference so please describe the character, hoveboard and scene</code></p>
-</details>
-<a href="cinematic.md"><img src="cinematic/hoverboard-dusk-cinematic.gif" alt="Ten-second pixel-art cinematic of a boy riding a hovering board through a small-town square at dusk"></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
 <h3><a href="tiles.md">Tiles</a></h3>
 <details>
 <summary>Prompt</summary>
@@ -52,6 +42,8 @@ Real PixelLab Pip example workflows, including prompts, selected routes, outputs
 </details>
 <a href="tiles.md"><img src="tiles/minecraft-inspired-generate-image-v2-16x16-atlas.png" alt="Minecraft-inspired 16x16 tile atlas"></a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <h3><a href="tilesets.md">Tilesets</a></h3>
 <details>
@@ -60,8 +52,6 @@ Real PixelLab Pip example workflows, including prompts, selected routes, outputs
 </details>
 <img src="tilesets/tileset-showcase-16px-topdown-atlas.png" alt="16px top-down tileset showcase atlas">
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <h3><a href="gameplay-gui.md">Gameplay GUI</a></h3>
 <details>
@@ -70,6 +60,8 @@ Real PixelLab Pip example workflows, including prompts, selected routes, outputs
 </details>
 <a href="gameplay-gui.md"><img src="gameplay-gui/modular-mmorpg-gui-textless-688x384.png" alt="Textless modular fantasy MMORPG GUI kit" width="256"></a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <h3><a href="gui-icons.md">GUI Icons</a></h3>
 <details>
@@ -78,8 +70,6 @@ Real PixelLab Pip example workflows, including prompts, selected routes, outputs
 </details>
 <a href="gui-icons.md"><img src="gui-icons/animal-face-emoji-5x5-16px.png" alt="16px animal-face emoji sheet"></a>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <h3><a href="rpg-maker-characters.md">RPG Maker Characters</a></h3>
 <details>
@@ -88,6 +78,8 @@ Real PixelLab Pip example workflows, including prompts, selected routes, outputs
 </details>
 <a href="rpg-maker-characters.md"><img src="rpg-maker-characters/rpg-maker-mz-character.png" alt="RPG Maker MZ walk spritesheet"></a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <h3><a href="pip-mascot.md">Pip Mascot</a></h3>
 <details>
@@ -96,9 +88,7 @@ Real PixelLab Pip example workflows, including prompts, selected routes, outputs
 </details>
 <a href="pip-mascot.md"><img src="pip/pip.gif" alt="Pip mascot idle animation"></a>
 </td>
-</tr>
-<tr>
-<td colspan="2" valign="top">
+<td width="50%" valign="top">
 <h3><a href="minecraft-particles.md">Minecraft-Style 8×8 Particles</a></h3>
 <details>
 <summary>Prompt</summary>
@@ -134,4 +124,6 @@ Do not store PixelLab tokens, cookies, private account data, background job IDs,
 
 ## License
 
-All showcase assets are free to use without restriction under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). See [LICENSE.md](LICENSE.md) for the showcase asset license scope and legal text link.
+Showcase art is free to use, including commercially, but PixelLab's terms still apply, including its ban on training other models on outputs. See [LICENSE.md](LICENSE.md).
+
+Minecraft, World of Warcraft, RPG Maker, and similar names belong to their owners. This project is not affiliated with or endorsed by them.
