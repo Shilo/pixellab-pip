@@ -1,8 +1,12 @@
-<p align="center">
+<h1 align="center">
   <a href="docs/showcase/pip-mascot.md"><img src="docs/showcase/pip/pip.gif" alt="Pip mascot idle animation" width="68"></a>
-</p>
+  <br>
+  PixelLab Pip
+</h1>
 
-# PixelLab Pip
+**Meet PixelLab Pip: a tiny pup who fetches the right PixelLab workflow.** An unofficial agent skill for [PixelLab](https://www.pixellab.ai/) that creates, edits, and animates pixel art from plain-language requests, suggests better prompts and tools, and reports what happened.
+
+**[Install](#install)** · [Showcase ↗](docs/showcase/README.md) · [Documentation ↗](docs/README.md) · [Brand assets ↗](docs/brand.md)
 
 [![Downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShilo%2Fpixellab-pip%2Fbadge-data%2Fdownloads.json&style=flat-square)](docs/developer/adoption-metrics.md#what-the-badges-count)
 [![Clones over 14 days](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShilo%2Fpixellab-pip%2Fbadge-data%2Fclones.json&style=flat-square)](docs/developer/adoption-metrics.md#what-the-badges-count)
@@ -13,11 +17,7 @@
 [![Build Provenance attested](https://img.shields.io/badge/Build_Provenance-attested-2ea44f)](https://github.com/Shilo/pixellab-pip/attestations/79518533)
 [![HOL Plugin Scanner](https://github.com/Shilo/pixellab-pip/actions/workflows/hol-plugin-scanner.yml/badge.svg?branch=main)](https://github.com/Shilo/pixellab-pip/actions/workflows/hol-plugin-scanner.yml)
 
-**Meet PixelLab Pip: a tiny pup who fetches the right PixelLab workflow.** An unofficial agent skill for [PixelLab ↗](https://www.pixellab.ai/) that creates, edits, and animates pixel art from plain-language requests, suggests better prompts and tools, and reports what happened.
-
 Pip turns each request into the right documented tool or practical workflow. You do not need to know PixelLab's tool names, endpoint names, or model labels.
-
-[Showcase ↗](docs/showcase/README.md) · [Install](#install) · [Documentation ↗](docs/README.md) · [Brand assets ↗](docs/brand.md)
 
 ## Table Of Contents
 
