@@ -33,6 +33,17 @@ class TilesetValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "Fields not exposed"):
             sim.validate_request("create_sidescroller_tileset", {"lower_description": "rock", "transition_description": "grass", "palette": ["#000000", "#ffffff"]}, 16, 16)
 
+    def test_extended_tileset_field_is_recognized_but_not_rendered(self):
+        base = {"lower_description": "water", "upper_description": "grass", "mode": "pro", "transition_size": 0.5, "extended": True}
+        with self.assertRaisesRegex(SystemExit, "30 total"):
+            sim.validate_request("create_topdown_tileset", base, 32, 32)
+        with self.assertRaisesRegex(SystemExit, "valid only"):
+            sim.validate_request("create_topdown_tileset", {**base, "mode": "standard"}, 32, 32)
+        warnings = sim.validate_request("create_topdown_tileset", {**base, "transition_size": 0.25, "extended": False}, 32, 32)
+        self.assertTrue(any("approximated" in w for w in warnings))
+        with self.assertRaisesRegex(SystemExit, "extended must be a boolean"):
+            sim.validate_request("create_topdown_tileset", {**base, "transition_size": 0.25, "extended": "yes"}, 32, 32)
+
     def test_preview_refuses_ambiguous_and_tall_layouts_without_creating_output(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -123,6 +123,7 @@ MCP_TOOLS = {
             "view",
             "mode",
             "shape_style",
+            "extended",
             "enhance",
             "tile_strength",
             "lower_base_tile_id",
@@ -147,6 +148,7 @@ MCP_TOOLS = {
             "tile_size": {"width": 16, "height": 16},
             "mode": "standard",
             "shape_style": None,
+            "extended": False,
             "enhance": True,
             "view": "high top-down",
             "transition_size": 0.0,
@@ -468,6 +470,8 @@ def validate_request(
         raise SystemExit("connect_diagonals must be a boolean.")
     if "enhance" in request and not isinstance(request["enhance"], bool):
         raise SystemExit("enhance must be a boolean.")
+    if "extended" in request and not isinstance(request["extended"], bool):
+        raise SystemExit("extended must be a boolean.")
 
     if (tile_width, tile_height) not in config["tile_sizes"]:
         raise SystemExit(f"{tool} does not support tile_size {tile_width}x{tile_height}.")
@@ -493,6 +497,15 @@ def validate_request(
             raise SystemExit("create_topdown_tileset standard mode supports 16x16 or 32x32; use pro for 64x64.")
         if request_value(tool, request, "view") not in {"low top-down", "high top-down"}:
             raise SystemExit("create_topdown_tileset view must be low top-down or high top-down.")
+        if request_value(tool, request, "extended"):
+            if mode != "pro" or raw_transition not in {0.5, 1.0}:
+                raise SystemExit(
+                    "create_topdown_tileset extended is valid only with mode='pro' and transition_size 0.5 or 1.0."
+                )
+            raise SystemExit(
+                "create_topdown_tileset extended adds 6 derived tiles (30 total, 6-column tileset15 sheet); "
+                "this compact simulator does not render that layout."
+            )
         if mode == "pro" and shape_style is None:
             if raw_transition > 0.4:
                 raise SystemExit(

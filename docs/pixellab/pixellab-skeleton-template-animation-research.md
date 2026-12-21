@@ -2,6 +2,8 @@
 
 Generated: 2026-06-30.
 
+> **2026-12-21 contract update:** managed template clips now default to `mode="skeleton-v3"`; REST removed `template` from the mode enum and marks `text_guidance_scale`, `outline`, `shading`, and `detail` as legacy ignored, while MCP still lists `template` and marks `ai_freedom` as legacy ignored. Template clips cost 2–4 generations per direction by clip length. The dated observations and examples below remain historical; use the [preset workflow](../../skills/pixellab-pip/references/preset-skeleton-template-animation.md) and [cost routing](../../skills/pixellab-pip/references/cost-routing.md) for current routing.
+
 Scope: developer-facing research on PixelLab preset skeleton/template character animations and the REST-first auto-rig/keypoint pipeline for estimating, exporting, and animating skeleton data. This document focuses on observed website behavior, public REST v2/MCP equivalents, and the Aseprite extension's local skeleton/template evidence. It does not cover a full custom skeleton authoring UI beyond the current estimate/export/animate surfaces.
 
 ## 2026-10-03 Contract Addendum
@@ -20,7 +22,7 @@ The refreshed MCP guide lists text-only quadrupeds for standard and Pro characte
 
 ## 2026-10-15 Contract Addendum
 
-The refreshed REST docs and MCP guide retain template mode's nominal cost of 1 generation per direction, but clarify that canvases over about 100px are billed per rendering batch. REST `/animate-character` documents up to 3 batches at 128px, 5 at 180px, and one per clip frame at 256px; MCP says the receipt gives the batch ceiling. MCP managed `animate_character` v3 also documents `width × height × frame_count ≤ 8 × 256 × 256` (at most 8 frames on a 256px canvas; 16 frames fit up to about 180px). The REST managed-animation schema does not publish this pixel budget. These are public-contract changes only; no animation jobs were run.
+The 2026-10-05 refreshed REST docs and MCP guide then retained template mode's nominal cost of 1 generation per direction, while clarifying that canvases over about 100px were billed per rendering batch (superseded by the 2026-12-21 update above). REST `/animate-character` documents up to 3 batches at 128px, 5 at 180px, and one per clip frame at 256px; MCP says the receipt gives the batch ceiling. MCP managed `animate_character` v3 also documents `width × height × frame_count ≤ 8 × 256 × 256` (at most 8 frames on a 256px canvas; 16 frames fit up to about 180px). The REST managed-animation schema does not publish this pixel budget. These are public-contract changes only; no animation jobs were run.
 
 ## 2026-10-29 UTC Contract Addendum
 
@@ -247,7 +249,7 @@ PATCH /v2/characters/{character_id}/tags
 DELETE /v2/characters/{character_id}
 ```
 
-Template-mode cost is documented as lower than custom/pro in both REST descriptions and MCP docs. The nominal cost is one generation per direction, with additional batch charges on canvases over about 100px; custom/pro remains significantly more expensive. Check the current batch guidance and returned usage rather than applying one generation to every canvas (see [cost routing](../../skills/pixellab-pip/references/cost-routing.md)).
+At the time of this spike, template-mode cost was documented as lower than custom/pro in both REST descriptions and MCP docs: nominally one generation per direction with additional batch charges on canvases over about 100px. Since 2026-12-21 template clips default to `skeleton-v3` at 2–4 generations per direction by clip length (3 frames = 2, 4–14 = 3, 15 = 4); see [cost routing](../../skills/pixellab-pip/references/cost-routing.md) and returned usage.
 
 ### REST Example: Dog Walk 8 Frames
 

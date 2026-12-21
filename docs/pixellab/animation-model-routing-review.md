@@ -1,6 +1,6 @@
 # Animation Model Routing Review
 
-Reviewed: 2026-11-01.
+Reviewed: 2026-11-01. Historical review; the 2026-12-21 contract now defaults template clips to `skeleton-v3` and marks template-only controls as legacy ignored. Current rules are in [preset-skeleton-template-animation.md](../../skills/pixellab-pip/references/preset-skeleton-template-animation.md).
 
 ## Finding
 

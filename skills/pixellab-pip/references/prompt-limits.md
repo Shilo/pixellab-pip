@@ -2,7 +2,7 @@
 
 Read this when a PixelLab REST v2 call rejects a natural-language field for length, when writing exact API code, or when preparing unusually long prompts.
 
-These limits were checked against `https://api.pixellab.ai/v2/openapi.json`; the 2026-12-10 refresh adds equipment fields. OpenAPI is the source of truth for exact current REST v2 schemas; refresh it when failures or exact code depend on current limits.
+These limits were checked against `https://api.pixellab.ai/v2/openapi.json`; the 2026-12-21 refresh adds the 50-character `common_tag` cap and removes the 120-character `UISplitBox.label` cap. OpenAPI is the source of truth for exact current REST v2 schemas; refresh it when failures or exact code depend on current limits.
 
 ## Pattern
 
@@ -54,6 +54,7 @@ These are the rows that do not follow the tier you would guess from the field na
 | `POST /estimate-custom-skeleton` | `description` | 500 |
 | `POST /estimate-custom-skeleton` | `action` | 200 |
 | `POST /objects/{object_id}/expand-rotations` | `description` | 2000 |
+| `POST /objects/{object_id}/select-frames` / MCP `select_object_frames` | `common_tag` | 50 |
 | `POST /save-to-asset` | `description` | 500 |
 | `POST /ui-assets/states` | `states[].description` | 2000 |
 | `POST /create-tiles-pro` | `description` | 4000 |
@@ -63,6 +64,8 @@ These are the rows that do not follow the tier you would guess from the field na
 
 ## No Declared Max Length
 
-Some REST v2 request schemas include natural-language string fields without a declared `maxLength` in OpenAPI, including older image, tileset, tile, base animation, and base inpaint routes (for example `create-image-pixen`/`pixflux`/`bitforge.description`, `create-isometric-tile.description`, `create-tileset.*_description`, `create-tileset-sidescroller.*_description`, `animate-with-text.action`/`description`/`negative_description`, `inpaint.description`/`negative_description`). Do not infer that these are unlimited; keep them concise and refresh OpenAPI or interactive docs before exact integrations.
+Some REST v2 request schemas include natural-language string fields without a declared `maxLength` in OpenAPI, including older image, tileset, tile, base animation, and base inpaint routes (for example `create-image-pixen`/`pixflux`/`bitforge.description`, `create-isometric-tile.description`, `create-tileset.*_description`, `create-tileset-sidescroller.*_description`, `animate-with-text.action`/`description`/`negative_description`, `inpaint.description`/`negative_description`), and `UISplitBox.label` on REST `POST /ui-assets/{id}/split` (`boxes`) / MCP `update_ui_asset.split_boxes` (its former 120-character cap was removed in the 2026-12-21 refresh). Do not infer that these are unlimited; keep them concise and refresh OpenAPI or interactive docs before exact integrations.
+
+Array caps in REST schemas changed in the 2026-12-21 refresh: REST `create-ui-asset` caps `pieces` and `elements` at 256 entries, REST `create-tiles-pro` caps `style_images` at 64 entries, and REST `POST /correct-pixelart` caps `images` at 128 frames (and 16 frames' worth of 1024x1024 total area in one call). MCP docs do not publish matching item-count caps for those arrays. UI piece coordinate bounds are declared numerically on both surfaces (`x`/`y`/`phase` within ±10000, `r`/`w`/`h` within 0–10000, polygon `sides` 3–64).
 
 MCP tool schemas publish their own limits. Both MCP PixMiniMax tools now document `subject_description` and `initial_pose` as optional 1–300-character fields, and raw `animate_image_pixminimax.description` and `animate_image.action` as at most 1000 characters. Raw Skeleton v3 allows 1000 for `description`, 100 for `action`; custom skeleton estimation allows 500 and 200 respectively. Check the visible schema for other fields. Animation request rules are in `animation.md`.

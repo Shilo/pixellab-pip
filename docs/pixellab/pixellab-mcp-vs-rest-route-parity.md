@@ -1,6 +1,8 @@
 # PixelLab MCP vs REST v2 Route Parity
 
-Last reviewed: 2026-12-10 (UTC snapshot).
+Last reviewed: 2026-12-21 (UTC snapshot).
+
+> **2026-12-21 UTC refresh:** All seven sources completed without failures. REST nets **149 → 150 path templates (174 → 175 operations) and 354 → 355 schemas**: it adds `POST /rooms/{room_id}/add-furniture-to-objects` and `GET /rooms/{room_id}/pack.zip` (both matched by documented MCP room tools) and removes `POST /create-character-with-8-directions` with its two request/response schemas and one image-size schema. MCP grows **157 → 159 tools** with `get_project_style` and `download_project`; both are MCP-only, so MCP-only tools grow **42 → 44** and REST-only/partial operations remain **21**. Schema changes include `paperdoll_base` on REST/MCP character creation, `extended` 30-tile Pro tall top-down tilesets, equipment `make_item` reference image and palette controls, equipment-layer targets and added animation directions for `save_to_asset`, loop OGG files on music, UI piece coordinate bounds and 64-item limits, cost-formula corrections, and managed template clips defaulting to `skeleton-v3` (REST removes `template` from the mode enum; MCP still lists legacy `template`; REST marks its four template-only style controls legacy ignored and MCP marks `ai_freedom` legacy ignored). Website docs and MCP pages had raw build changes only; the two REST docs shells were unchanged.
 
 > **2026-12-10 UTC refresh:** All seven sources completed. REST grows **140 → 149 path templates, 164 → 174 operations, 347 → 354 schemas**. MCP grows **156 → 157 tools**. No REST operation or MCP tool was removed. Experimental managed character equipment is available on both surfaces, including outfit layers and exports. The workflow-level gaps remain 21 REST-only/partial operations and 42 MCP-only tools. The refactor of the music and sound-effect rename schema preserves its payload and validation. The website MCP page adds an equipment example and notes visibility in Character Creator. The website docs show build changes only, and the two REST docs shells are unchanged.
 
@@ -78,8 +80,8 @@ Purpose: a route-level comparison of PixelLab's hosted MCP tool surface against 
 
 Parity is a moving target because both surfaces ship independently. This review compares:
 
-- **REST v2 index:** [official `llms.txt`](https://api.pixellab.ai/v2/llms.txt), cross-checked against the [OpenAPI spec](https://api.pixellab.ai/v2/openapi.json), refreshed snapshot 2026-12-10 (149 path templates / 174 operations; 354 schemas). `llms.txt` is the curated published index; OpenAPI is the fuller machine-readable schema. Where both agree a route is absent, it is treated as genuinely absent, not an index abbreviation.
-- **MCP inventory:** [official MCP tool guide](https://api.pixellab.ai/mcp/docs), auto-generated snapshot 2026-12-10 (157 tools). This is the authoritative public MCP tool list; the abbreviated "Available Tools" list at `https://www.pixellab.ai/mcp` is not.
+- **REST v2 index:** [official `llms.txt`](https://api.pixellab.ai/v2/llms.txt), cross-checked against the [OpenAPI spec](https://api.pixellab.ai/v2/openapi.json), refreshed snapshot 2026-12-21 (150 path templates / 175 operations; 355 schemas). `llms.txt` is the curated published index; OpenAPI is the fuller machine-readable schema. Where both agree a route is absent, it is treated as genuinely absent, not an index abbreviation.
+- **MCP inventory:** [official MCP tool guide](https://api.pixellab.ai/mcp/docs), auto-generated snapshot 2026-12-21 (159 tools). This is the authoritative public MCP tool list; the abbreviated "Available Tools" list at `https://www.pixellab.ai/mcp` is not.
 
 Absence from a snapshot is not proof of absence from the live API. When a route or tool matters for code, re-verify against current OpenAPI/MCP docs (SKILL.md → Current Docs Refresh).
 
@@ -119,12 +121,12 @@ Three surfaces are conflated in casual usage; they are not the same contract:
 
 ◐ **Partial overlap** (12 of the 21 — no *dedicated, tier-matched* MCP tool, or MCP covers only a narrower form). These are `create-character-pro`, base `edit-image`, base `inpaint`, `animate-with-text`, `animate-with-text-v2`, `interpolation-v2`, `generate-8-rotations-v2`, `characters/{id}/zip`, stateless `lip-sync`, `animate-character` and `characters/animations` in REST-only legacy `pro`/palette forms, and `vfx`. Per-endpoint notes are below.
 
-**Missing from REST v2 — MCP has it, no REST endpoint (42 tools).** See [MCP Tools With No REST v2 Counterpart](#mcp-tools-with-no-rest-v2-counterpart).
+**Missing from REST v2 — MCP has it, no REST endpoint (44 tools).** See [MCP Tools With No REST v2 Counterpart](#mcp-tools-with-no-rest-v2-counterpart).
 
 | Category | # | MCP tools |
 |---|---|---|
 | Maps | 13 | `create_map`, `delete_map`, `list_maps`, `get_map`, `edit_map`, `view_map`, `inpaint_map`, `edit_map_areas`, `place_map_tiles`, `place_map_object`, `list_map_objects`, `move_map_object`, `remove_map_object` |
-| Projects | 4 | `list_projects`, `manage_project`, `add_to_project`, `remove_from_project` |
+| Projects | 6 | `list_projects`, `manage_project`, `add_to_project`, `remove_from_project`, `get_project_style`, `download_project` |
 | Chat (game-building agent) | 3 | `chat_list_conversations`, `chat_get_messages`, `chat_send_message` |
 | Sandbox (code execution + deploy) | 12 | `sandbox_create_session`, `sandbox_destroy_session`, `sandbox_bash`, `sandbox_run`, `sandbox_read`, `sandbox_read_image`, `sandbox_write`, `sandbox_edit`, `sandbox_sync`, `sandbox_deploy_worker`, `sandbox_undeploy`, `sandbox_playtest` |
 | Deployed agents | 3 | `agent_list`, `agent_inspect`, `agent_talk` |
@@ -153,12 +155,11 @@ Parity legend (functional, not name-based): **=** covered by a dedicated MCP too
 | REST v2 | MCP tool | Parity |
 |---|---|---|
 | `POST /create-character-with-4-directions` | `create_character(n_directions=4)` | = |
-| `POST /create-character-with-8-directions` | `create_character(n_directions=8)` | = |
-| `POST /create-character-v3` | `create_character(mode="v3")` | = core workflow — both surfaces support matching quadruped references and `direction_images`; REST additionally documents `no_background`, `enhance_prompt`, and `seed`, while MCP exposes `proportions` and accepts JSON-string `direction_images` when object serialization is unavailable. |
-| `POST /create-character-pro` | `create_character(mode="pro")`, including concept images and `style_character_id`; separate MCP v3 mode supports exact-sprite rotation | ◐ — MCP has the concept and rotation workflows, but REST alone exposes the Pro route's `method` selector (`create_with_style`, `create_from_concept`, `rotate_character`) and `style_description`. |
-| `POST /create-character-pro-flash` | `create_character_pro_flash` — eight views; MCP adds first-frame URL while both accept an owned source-image ID | =, core workflow |
+| `POST /create-character-v3` | `create_character(mode="v3")` | = core workflow — both surfaces support matching quadruped references, `direction_images`, and from-scratch `paperdoll_base`; REST additionally documents `no_background`, `enhance_prompt`, and `seed`, while MCP exposes `proportions` and accepts JSON-string `direction_images` when object serialization is unavailable. |
+| `POST /create-character-pro` | `create_character(mode="pro")`, including concept images and `style_character_id`; separate MCP v3 mode supports exact-sprite rotation | ◐ — both accept from-text `paperdoll_base`, but REST alone exposes the Pro route's `method` selector (`create_with_style`, `create_from_concept`, `rotate_character`; not with `paperdoll_base`) and `style_description`. |
+| `POST /create-character-pro-flash` | `create_character_pro_flash` — eight views by default, or `n_directions=2` for a two-view east/west sidescroller character (side view, west turned not mirrored); MCP adds first-frame URL while both accept an owned source-image ID and from-text `paperdoll_base` | =, core workflow — REST exposes eight views only |
 | `POST /create-character-state` | `create_character_state` | = — both support `paperdoll_base` with an empty edit description. |
-| `POST /animate-character`, `POST /characters/animations` | `animate_character` for `template`, `skeleton-v3`, `v3`, and `pixminimax`; REST also exposes legacy `pro`, and both expose exact-palette controls outside template mode | ◐ — REST retains `pro`; MCP custom Skeleton v3 has `poses`/`scale`/`move` after free instruction discovery, while REST generates the shared motion from action text. Both surfaces now expose PixMiniMax `template_action`, `direction_prompts`, and `motion_adjustments`; MCP documents the free append-mode rule. |
+| `POST /animate-character`, `POST /characters/animations` | `animate_character` for template clips (`skeleton-v3` default; MCP still lists legacy `template`), `skeleton-v3`, `v3`, and `pixminimax`; REST also exposes legacy `pro`, and REST `target_palette` lists `pro`, `v3`, `pixminimax`, and `skeleton-v3` (MCP `palette` has no mode restriction and no managed `pro`) | ◐ — REST retains `pro`; MCP custom Skeleton v3 has `poses`/`scale`/`move` after free instruction discovery, while REST generates the shared motion from action text. Both surfaces now expose PixMiniMax `template_action` (without `left punch`), `direction_prompts`, and `motion_adjustments`; MCP documents the free append-mode rule. |
 | `GET /characters` | `list_characters` | = |
 | `GET /characters/{id}` | `get_character` | = |
 | `DELETE /characters/{id}` | `delete_character` — deletes one state; repeat per state to remove a multi-state group | = |
@@ -190,7 +191,7 @@ Paths in this table are relative to `/characters/{character_id}/equipment`.
 | REST v2 | MCP tool or action | Parity |
 |---|---|---|
 | `GET` on the equipment root | `character_equipment(action="show")` | = — MCP documents optional item-focused output and a preview switch. |
-| `POST /items` | `character_equipment(action="make_item")` | = |
+| `POST /items` | `character_equipment(action="make_item")` | = — both accept item-only `reference_image` (PNG/JPEG/WebP; over 512px is fitted into 512) and `use_palette` (default true). |
 | `POST /items/{item_id}/wear` | `character_equipment(action="wear")` or `action="take_off"` | = |
 | `DELETE /items/{item_id}` | `character_equipment(action="remove")` | = |
 | `PATCH /items/{item_id}` | `character_equipment(action="rename")` | = |
@@ -228,7 +229,7 @@ Paths in this table are relative to `/characters/{character_id}/equipment`.
 
 | REST v2 | MCP tool | Parity |
 |---|---|---|
-| `POST /create-tileset`, `POST /tilesets`, `GET /tilesets`, `GET /tilesets/{id}`, `DELETE /tilesets/{id}` | `create_topdown_tileset`, `get_topdown_tileset`, `list_topdown_tilesets`, `delete_topdown_tileset` | = — both expose a Pro-only style image plus `roundness`, `boundary_amplitude`, `boundary_seed`, `step_slope`, and `connect_diagonals` for Pro; standard `shape_style` remains separate. See `tileset.md` for exact restrictions. |
+| `POST /create-tileset`, `POST /tilesets`, `GET /tilesets`, `GET /tilesets/{id}`, `DELETE /tilesets/{id}` | `create_topdown_tileset`, `get_topdown_tileset`, `list_topdown_tilesets`, `delete_topdown_tileset` | = — both expose a Pro-only style image plus `roundness`, `boundary_amplitude`, `boundary_seed`, `step_slope`, and `connect_diagonals` for Pro, and `extended` for 30-tile Pro tall sets; standard `shape_style` remains separate. See `tileset.md` for exact restrictions. |
 | `POST /create-tileset-sidescroller`, `POST /tilesets-sidescroller`, `GET /tilesets-sidescroller`, `GET /tilesets-sidescroller/{id}`, `DELETE /tilesets-sidescroller/{id}` | `create_sidescroller_tileset`, `get_sidescroller_tileset`, `list_sidescroller_tilesets`, `delete_sidescroller_tileset` | = — both now expose a Pro-only style image, `mode` (`standard`/`pro`), `enhance`, and standard `platform_thickness`; `base_tile_id` is Pro-only. REST-only `lower_reference_image`, `transition_reference_image`, and `color_image`. |
 | `POST /create-isometric-tile`, `GET /isometric-tiles`, `GET /isometric-tiles/{id}`, `DELETE /isometric-tiles/{id}` | `create_isometric_tile`, `list_isometric_tiles`, `get_isometric_tile`, `delete_isometric_tile` | = |
 | `POST /create-tiles-pro`, `GET /tiles-pro`, `GET /tiles-pro/{id}`, `DELETE /tiles-pro/{id}` | `create_tiles_pro`, `get_tiles_pro`, `list_tiles_pro`, `delete_tiles_pro` | = — both document `keep_terrain_from` and `keep_terrain` for connectable terrain sets. |
@@ -248,7 +249,7 @@ Paths in this table are relative to `/characters/{character_id}/equipment`.
 | `POST /ui-assets/{id}/split`, `PATCH /ui-assets/{id}` | `update_ui_asset` (`split=true`, `split_boxes`, `nine_slice`, `clear_nine_slice`) plus `rename_asset` for the name field | = |
 | `POST /ui-assets/states` | `create_ui_states` | = — one labelled grid prices the whole set; a completed job names the created state IDs. |
 | `GET /ui-assets/{id}/zip` | `get_ui_asset` download links | =, documented download |
-| `POST /save-to-asset` | `save_to_asset` — replaces a rotation, animation direction, gallery image, or tileset sheet, or adds `gallery:new`; REST returns `previous_frames` for undo | = |
+| `POST /save-to-asset` | `save_to_asset` — replaces a rotation, animation direction, gallery image, tileset sheet, or equipment item layer, or adds `gallery:new` or a missing character-animation direction; REST returns `previous_frames` for undo | = |
 | `POST /generate-ui-v2` (freeform UI; no `pieces`/`elements`) | — (MCP has no freeform UI generator) | none |
 | `GET /balance` | `get_balance` | = |
 | `GET /background-jobs/{job_id}` | per-resource `get_*` tools | different model |
@@ -260,7 +261,7 @@ Paths in this table are relative to `/characters/{character_id}/equipment`.
 
 | REST v2 | MCP tool | Parity |
 |---|---|---|
-| `POST /music`, `GET /music`, `GET /music/{id}`, `PATCH /music/{id}`, `DELETE /music/{id}` | `create_music`, `list_music`, `get_music`, `rename_music`, `delete_music` | = — one request makes two takes; 10 generations or $0.08, Tier 2+. MCP also accepts `project_id`, absent from REST. |
+| `POST /music`, `GET /music`, `GET /music/{id}`, `PATCH /music/{id}`, `DELETE /music/{id}` | `create_music`, `list_music`, `get_music`, `rename_music`, `delete_music` | = — one request makes two takes; 10 generations or $0.08, Tier 2+. MCP also accepts `project_id`, absent from REST. Completed loop takes expose `loop_files_url` / a loop-files link (OGG intro/loop/outro ZIP, no auth). |
 | `POST /music/{id}/loop` | `make_music_loop` | = — a completed instrumental; 4 generations or $0.033. MCP states Tier 2+, REST states Tier 1+. |
 | `POST /music/improve-style`, `POST /music/lyrics` | `improve_music_style`, `write_music_lyrics` | = — 0.05 generations each, synchronous. |
 | `POST /sound-effects`, `GET /sound-effects`, `GET /sound-effects/{id}`, `PATCH /sound-effects/{id}`, `DELETE /sound-effects/{id}` | `create_sound_effect`, `list_sound_effects`, `get_sound_effect`, `rename_sound_effect`, `delete_sound_effect` | = — priced by length; MCP states Tier 2+, REST states Tier 1+. MCP accepts `project_id`, absent from REST. |
@@ -271,7 +272,7 @@ Operational details and destructive rules: [audio.md](../../skills/pixellab-pip/
 
 | REST v2 | MCP tool | Parity |
 |---|---|---|
-| `POST /create-room`, `GET /rooms`, `GET /rooms/{id}`, `DELETE /rooms/{id}`, `POST /rooms/{id}/cut-out-furniture`, `GET /rooms/{id}/kit.zip` | `create_room`, `list_rooms`, `get_room`, `delete_room`, `cut_out_room_furniture`; the kit ZIP comes from `get_room`'s download link | = — Tier 1+, 20 generations painted (25 for `tile_size` 48/64), 10 for furniture pieces. Top-down, isometric, or oblique; oblique has no furniture cutout. `delete_room`/DELETE is destructive. |
+| `POST /create-room`, `GET /rooms`, `GET /rooms/{id}`, `DELETE /rooms/{id}`, `POST /rooms/{id}/cut-out-furniture`, `GET /rooms/{id}/kit.zip`, `POST /rooms/{id}/add-furniture-to-objects`, `GET /rooms/{id}/pack.zip` | `create_room`, `list_rooms`, `get_room`, `delete_room`, `cut_out_room_furniture` (including `add_to_objects`/`pieces`), and the kit/pack links `get_room` returns | = — Tier 1+, 20 generations painted (25 for `tile_size` 48/64), 10 for furniture pieces; placing cut pieces in Objects is free on every plan, and a piece too big for Objects (>256px over its shadow) is listed with its size and remains in the room pack. Top-down, isometric, or oblique; oblique has no furniture cutout. `delete_room`/DELETE is destructive. |
 
 **Note on async retrieval and management rows.** Where a `=` row bundles MCP `get_*` / `list_*` helpers against a single REST `POST`, REST retrieval is via `GET /background-jobs/{job_id}` (the generic async poll) plus, where present, a dedicated GET such as `/tilesets/{id}`, `/isometric-tiles/{id}`, `/tiles-pro/{id}`, or `/characters/{id}`. So MCP `get_*` tools are never true gaps. As of the 2026-07-19 snapshot REST v2 also exposes the *list* routes for sidescroller tilesets (`GET /tilesets-sidescroller`) and tiles-pro (`GET /tiles-pro`), and *delete* routes for every tile/tileset family and for managed character animations — so these families now have full create/retrieve/list/delete parity on both surfaces. (Before 2026-07-19 the `list`/`delete` half was MCP-only.)
 
@@ -339,7 +340,7 @@ MCP `animate_image`, `animate_image_pixminimax`, `animate_with_skeleton_v3`, and
 | REST v2 | MCP functional counterpart | Parity |
 |---|---|---|
 | `POST /animate-with-text` (base; `reference_image`+`action`) | `animate_*(action_description)` (modern `mode="v3"`), managed | ◐ |
-| `POST /animate-with-text-v2` (Pro; `reference_image`+`action`; optional shared-frame `target_palette`) | `animate_*(action_description)`; no matching Pro/v2 mode is documented in MCP, `animate_character` accepts palette outside template mode, and `animate_object` lists one without a mode limit while REST documents it only for `mode="pro"`; managed | ◐ |
+| `POST /animate-with-text-v2` (Pro; `reference_image`+`action`; optional shared-frame `target_palette`) | `animate_*(action_description)`; no matching Pro/v2 mode is documented in MCP, `animate_character` accepts `palette` without a mode exclusion, and `animate_object` lists one without a mode limit while REST documents it only for `mode="pro"`; managed | ◐ |
 | `POST /animate-with-text-v3` (new; `first_frame`+optional `last_frame`+`action`) | `animate_image` — no managed asset needed; functionally equivalent, but REST additionally exposes `drift_threshold` and `enhance_prompt`, while MCP accepts frame URLs | = |
 | `POST /animate-pixminimax` (Beta; `first_frame`+optional `last_frame`+`description`) | `animate_image_pixminimax` — no managed asset needed; both expose motion enhancement plus caption fields for subject, pose, view, and facing, MCP adds preferred frame URLs, and REST additionally exposes `drift_threshold` | = |
 | `POST /animate-with-skeleton-v3` (Beta; reference + 3–15 keypoint frames, or a custom rig + action-written motion) | `animate_with_skeleton_v3` — raw keypoints, optional custom `rig`, and `write_motion_frames`; max 256×256; REST additionally exposes `drift_threshold`; MCP retrieves output with `get_image` | = core workflow |
@@ -448,7 +449,7 @@ MCP exposes `search_help` for docs Q&A, which is not a prompt rewriter:
 ### 8. Managed-character route differences (3)
 
 - `POST /create-character-pro` — ◐ partial: MCP `create_character(mode="pro")` supports concept images; REST alone documents a Pro-route `method` selector and `style_description`. MCP's exact-sprite rotation is on its separate v3 workflow.
-- `POST /animate-character` and `POST /characters/animations` — ◐ partial by mode: template, Skeleton v3, v3, and PixMiniMax are exposed on both surfaces, and both accept exact-palette controls outside template mode, but REST additionally supports legacy managed `mode="pro"`. MCP alone exposes custom Skeleton v3 `poses`, `scale`, and `move`; REST generates a shared humanoid motion from action text. The common mode name does not make those custom workflows interchangeable.
+- `POST /animate-character` and `POST /characters/animations` — ◐ partial by mode: template clips (skeleton-v3 by default), Skeleton v3, v3, and PixMiniMax are exposed on both surfaces; REST `target_palette` lists Pro, Skeleton v3, v3, and PixMiniMax modes (template clips run under skeleton-v3), while MCP `palette` has no mode restriction and MCP lacks managed `pro`; REST additionally supports legacy managed `mode="pro"`. MCP alone exposes custom Skeleton v3 `poses`, `scale`, and `move`; REST generates a shared humanoid motion from action text. The common mode name does not make those custom workflows interchangeable.
 
 ### 9. Animated VFX (1)
 
@@ -464,14 +465,14 @@ MCP exposes `search_help` for docs Q&A, which is not a prompt rewriter:
 
 ## MCP Tools With No REST v2 Counterpart
 
-The mirror of the gap list above: MCP tools without a documented public REST v2 counterpart. Of the 157 MCP tools in the snapshot, 42 have no documented REST v2 counterpart: 40 map/platform tools, one gallery-listing tool, and PixelArt Workbench. Rooms and `save_to_asset` left this list in the 2026-11-25 refresh, which added their REST routes.
+The mirror of the gap list above: MCP tools without a documented public REST v2 counterpart. Of the 159 MCP tools in the snapshot, 44 have no documented REST v2 counterpart: 42 map/platform tools, one gallery-listing tool, and PixelArt Workbench. Rooms and `save_to_asset` left this list in the 2026-11-25 refresh, which added their REST routes; `get_project_style` and `download_project` joined it in the 2026-12-21 refresh.
 
-### Maps, platform, agent, sandbox, chat (40) — genuinely MCP-only
+### Maps, platform, agent, sandbox, chat (42) — genuinely MCP-only
 
 No public REST v2 art API covers these; they exist only as MCP tools. Every platform tool except `get_balance` (which maps to `GET /balance`) is here. There is no REST fallback to offer — if these tools are not visible, the capability is unavailable.
 
 - **Maps (new in the 2026-09-08 refresh; `place_map_tiles` added 2026-10-19; `inpaint_map` and `edit_map_areas` added 2026-11-25):** `create_map`, `delete_map`, `list_maps`, `get_map`, `edit_map`, `view_map`, `inpaint_map`, `edit_map_areas`, `place_map_tiles`, `place_map_object`, `list_map_objects`, `move_map_object`, `remove_map_object`
-- **Projects:** `list_projects`, `manage_project`, `add_to_project` (accepts characters, objects, tilesets, maps, rooms, gallery images, and saved VFX effect IDs in game or folder projects), `remove_from_project`
+- **Projects:** `list_projects`, `manage_project`, `add_to_project` (accepts characters, objects, tilesets, maps, rooms, gallery images, and saved VFX effect IDs in game or folder projects), `remove_from_project`, `get_project_style` (read a project's saved palette, style assets, theme, and audio/font direction), `download_project` (one ZIP of all filed assets, one folder per kind, plus `project.json`)
 - **Chat (game-building agent):** `chat_list_conversations`, `chat_get_messages`, `chat_send_message`
 - **Sandbox (code execution + deploy):** `sandbox_create_session`, `sandbox_destroy_session`, `sandbox_bash`, `sandbox_run`, `sandbox_read`, `sandbox_read_image`, `sandbox_write`, `sandbox_edit`, `sandbox_sync`, `sandbox_deploy_worker`, `sandbox_undeploy`, `sandbox_playtest`
 - **Deployed agents:** `agent_list`, `agent_inspect`, `agent_talk`
@@ -500,7 +501,7 @@ Handle these per [`mcp-platform-tools.md`](../../skills/pixellab-pip/references/
 
 `list_images` reads the Creator gallery. REST `POST /save-to-asset` now matches MCP `save_to_asset` for writing a generated or edited image into a character, object, animation direction, gallery entry, or an existing top-down or sidescroller tileset; tileset saves replace the full sheet while keeping its ID and tile layout. `save_to_asset` can replace existing remote content, so apply SKILL.md's explicit destructive-action gate before using it on an existing target.
 
-**Total: 42 MCP tools without a documented REST v2 counterpart** — 40 in map/platform layers, one gallery-listing tool, and one PixelArt Workbench tool. The 2026-11-25 refresh added `inpaint_map`, `edit_map_areas`, and `manage_project`, and removed rooms and `save_to_asset` when their REST routes appeared. The 2026-11-06 refresh added `list_rooms` to the room tools; the 2026-11-02 refresh added the other three. Version 0.4.125 added `remove_from_project`, `wait_for_jobs`, and `pixelart_workbench`; the 2026-10-03 refresh added `list_images` and `save_to_asset`; the 2026-10-11 refresh added `vfx_workbench`, which left this list when REST `POST /vfx` appeared on 2026-10-19 (partial parity; see Animated VFX above); the same refresh added `place_map_tiles`. The new Skeleton v3 tool and `transfer_outfit` have REST counterparts and are counted as parity.
+**Total: 44 MCP tools without a documented REST v2 counterpart** — 42 in map/platform layers, one gallery-listing tool, and one PixelArt Workbench tool. The 2026-12-21 refresh added `get_project_style` and `download_project`. The 2026-11-25 refresh added `inpaint_map`, `edit_map_areas`, and `manage_project`, and removed rooms and `save_to_asset` when their REST routes appeared. The 2026-11-06 refresh added `list_rooms` to the room tools; the 2026-11-02 refresh added the other three. Version 0.4.125 added `remove_from_project`, `wait_for_jobs`, and `pixelart_workbench`; the 2026-10-03 refresh added `list_images` and `save_to_asset`; the 2026-10-11 refresh added `vfx_workbench`, which left this list when REST `POST /vfx` appeared on 2026-10-19 (partial parity; see Animated VFX above); the same refresh added `place_map_tiles`. The new Skeleton v3 tool and `transfer_outfit` have REST counterparts and are counted as parity.
 
 ## Routing Implications
 
@@ -514,8 +515,8 @@ These follow from the gaps above and are already encoded in SKILL.md's Intent Ro
 
 ## Caveats
 
-- Snapshot-bound: the MCP inventory and REST index/OpenAPI were refreshed on 2026-12-10 (UTC). Counts cover 149 REST path templates (174 operations), 354 schema components, and 157 MCP tools; field descriptions and behavior can change without affecting these counts. Both surfaces can drift; the doc-watch cache workflow ([`pixellab-doc-watch-cache.md`](pixellab-doc-watch-cache.md)) is how drift is detected.
+- Snapshot-bound: the MCP inventory and REST index/OpenAPI were refreshed on 2026-12-21 (UTC). Counts cover 150 REST path templates (175 operations), 355 schema components, and 159 MCP tools; field descriptions and behavior can change without affecting these counts. Both surfaces can drift; the doc-watch cache workflow ([`pixellab-doc-watch-cache.md`](pixellab-doc-watch-cache.md)) is how drift is detected.
 - MCP↔REST are not guaranteed pixel-identical for the same prompt/seed even where parity is `=`; treat them as one workflow family with overlapping controls, not field-for-field twins. REST generally exposes the fuller documented schema, but Pro Flash MCP adds URL/source-ID inputs and a capability-based price check, while REST has a dedicated cost-estimator route. Pro Flash's image provider explicitly does not promise deterministic output from a recorded seed.
-- Re-audit correction (2026-10-08): the refreshed MCP `create_character` schema now supports v3 reference images for quadrupeds when `body_type="quadruped"` and the matching `template` are supplied, closing the former REST/MCP reference gap. MCP v3 without a reference image is now documented as humanoid-only; quadruped text creation remains available in standard and Pro modes. REST supports matching quadruped `template_id` references. `create-character-pro` is partial: both surfaces accept concept images, while REST retains the Pro-route `method` selector and `style_description` controls that MCP lacks; MCP's exact-sprite rotation is on its separate v3 workflow. Managed character animation also has a mode-level gap: REST retains legacy `mode="pro"`, while current MCP `animate_character` offers template, Skeleton v3, v3, and PixMiniMax. Custom Skeleton v3 additionally differs in motion authoring as described in the current refresh note and matrix.
+- Re-audit correction (2026-10-08; updated 2026-12-21): the refreshed MCP `create_character` schema supports v3 reference images for quadrupeds when `body_type="quadruped"` and the matching `template` are supplied, closing the former REST/MCP reference gap. MCP v3 without a reference image is documented as humanoid-only. Current MCP `body_type` says quadrupeds work in `mode="pro"` and `mode="v3"` with a reference image; text-only quadrupeds use `create_character_pro_flash`. REST supports matching quadruped `template_id` references. `create-character-pro` is partial: both surfaces accept concept images, while REST retains the Pro-route `method` selector and `style_description` controls that MCP lacks; MCP's exact-sprite rotation is on its separate v3 workflow. Managed character animation also has a mode-level gap: REST retains legacy `mode="pro"`, while MCP offers template clips (skeleton-v3 by default; legacy `template` still listed), Skeleton v3, v3, and PixMiniMax. Custom Skeleton v3 additionally differs in motion authoring as described in the current refresh note and matrix.
 - This spike compares only public REST v2 and public MCP. Website/Map Workshop, Pixelorama/editor, Aseprite-extension, and legacy v1 routes are out of scope here; see [User-Facing Term To Backend Mapping](pixellab-user-facing-term-backend-mapping.md) for those surfaces.
 - Methodology note (2026-07-26 re-audit): base-vs-Pro tier assignments in this doc are now checked by diffing full REST request-schema field lists (property names, required lists, and descriptions) against each MCP tool's documented parameters and its own prose tags (e.g. a tool's description literally saying "(pro)"), not by matching on name similarity alone. Two families (`edit-image`/`edit-images-v2`, `inpaint`/`inpaint-v3`) had the base/Pro assignment backwards in an earlier pass specifically because the base-tier endpoint's name is the more obvious lexical match to the MCP tool's name, even though its field shape didn't match. Treat any future "obviously-named" match in this doc as unconfirmed until the schema fields are actually compared.

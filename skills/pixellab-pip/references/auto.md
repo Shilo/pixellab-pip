@@ -73,12 +73,12 @@ Template:
 
 Filled example:
 
-> 💳 **Approve this PixelLab run?** — **~3 generations** *(or credits)*.
+> 💳 **Approve this PixelLab run?** — **~5 generations** *(or credits)*.
 >
 > 1. **`create_character`** · MCP · v3 · ~2 gen
 >    - `description`: "stout dwarf blacksmith, flat pixel art, leather apron" *(enhanced)*
 >    - `size`: 48 · `view`: side · `detail`: highly detailed
-> 2. **`animate_character`** · MCP · ~1 gen
+> 2. **`animate_character`** · MCP · template clip · ~3 gen
 >    - `action_description`: "walk" · `directions`: ["south"] · `template_animation_id`: `walking-8-frames`
 >
 > Reply **yes / no**, or say what to **change**.

@@ -39,11 +39,11 @@ Both MCP `estimate_skeleton` and REST `/estimate-skeleton` estimate keypoints fo
 
 ## MCP vs REST v2 Field Coverage
 
-The current public MCP `animate_character` schema exposes `template`, `skeleton-v3`, `v3`, and `pixminimax` modes; it does not expose managed `pro`. It includes `template_animation_id`, `directions`, mode-specific `frame_count`, template-only `ai_freedom`, custom start/end frame base64/URL fields for v3 and PixMiniMax, `keep_first_frame`, `animation_group_id`, `direction_prompts`, `template_action`, `motion_adjustments`, `palette`/`palette_name`/`max_colors` outside template mode, and PixMiniMax-only `subject_description`/`initial_pose`. For custom Skeleton v3 it also exposes `poses`, `scale`, and `move`, which REST does not expose. It does not expose REST's inline `enhance_prompt`. Connected client schemas may lag; check the visible mode before calling managed Skeleton v3 or PixMiniMax. Separate MCP `animate_with_skeleton_v3` accepts raw references, keypoints, a custom `rig`, and action-written motion; both surfaces also expose dedicated skeleton estimators.
+The current public MCP `animate_character` schema lists `template`, `skeleton-v3`, `v3`, and `pixminimax` modes; it does not expose managed `pro`. Current docs infer `skeleton-v3` when `template_animation_id` is supplied without a mode, mark MCP `ai_freedom` as a legacy option the current modes ignore, and still list explicit `template` without saying it is ignored. MCP exposes no `text_guidance_scale`/`outline`/`shading`/`detail` fields on this tool; REST lists those four as legacy ignored and has no `ai_freedom` field. It includes `template_animation_id`, `directions`, mode-specific `frame_count`, custom start/end frame base64/URL fields for v3 and PixMiniMax, `keep_first_frame`, `animation_group_id`, `direction_prompts`, `template_action`, `motion_adjustments`, `palette`/`palette_name`/`max_colors`, and PixMiniMax-only `subject_description`/`initial_pose`. For custom Skeleton v3 it also exposes `poses`, `scale`, and `move`, which REST does not expose. It does not expose REST's inline `enhance_prompt`. Connected client schemas may lag; check the visible mode before calling managed Skeleton v3 or PixMiniMax. Separate MCP `animate_with_skeleton_v3` accepts raw references, keypoints, a custom `rig`, and action-written motion; both surfaces also expose dedicated skeleton estimators.
 
-It is not field-for-field equivalent to REST `/characters/animations`. REST additionally exposes `description`, `text_guidance_scale`, `outline`, `shading`, `detail`, `isometric`, `color_image`, `force_colors`, `seed`, and inline `enhance_prompt` (v3 mode); both surfaces expose exact-palette controls outside template mode, named `target_palette` on REST and `palette` on MCP. REST also retains managed `pro`. The REST `subject_description` and `initial_pose` fields are PixMiniMax-only; see `prompt-limits.md` for their surface-specific length contract. Use REST when those extra fields matter, for integration code, or to validate exact API behavior.
+It is not field-for-field equivalent to REST `/characters/animations`. REST additionally exposes `description`, `isometric`, `color_image`, `force_colors`, `seed`, inline `enhance_prompt` (v3 mode), and the legacy-ignored `text_guidance_scale`/`outline`/`shading`/`detail` controls. REST `target_palette` is documented for `pro`, `v3`, `pixminimax`, and `skeleton-v3` modes (template clips run under `skeleton-v3`); MCP `palette` has no mode restriction in its mode text, though MCP offers no `pro` mode. REST also retains managed `pro`. The REST `subject_description` and `initial_pose` fields are PixMiniMax-only; see `prompt-limits.md` for their surface-specific length contract. Use REST when those extra fields matter, for integration code, or to validate exact API behavior.
 
-Template mode is nominally 1 generation per direction, but canvases over about 92px are billed per rendering batch. See `cost-routing.md` for the published batch sizes and check returned usage. MCP `animate_character`'s v3 mode also documents a canvas-area × frame-count budget that the REST managed-animation schema does not publish; see the `frame_count` field below.
+Template clips (`template_animation_id`) default to `skeleton-v3` and are documented at 2–4 generations per direction by clip length (3 frames = 2, 4–14 = 3, 15 = 4), about 2–3 minutes each. See `cost-routing.md` for costs and check returned usage; a request that uses a legacy control gets a response `note`. MCP `animate_character`'s v3 mode also documents a canvas-area × frame-count budget that the REST managed-animation schema does not publish; see the `frame_count` field below.
 
 ## Managed Preset Animation (MCP)
 
@@ -51,7 +51,7 @@ Flow for an existing or wanted managed character:
 
 1. `get_character(character_id)` to confirm status, template/body type, directions, size, existing animations, and downloadable assets.
 2. Choose `template_animation_id` from the character's template family (catalog below).
-3. `animate_character` with `character_id`, the chosen `template_animation_id`, explicit `directions`, and the `mode` selected under `animation.md` → Route Choice (`template` or `skeleton-v3`); optionally set `animation_name` as an organizational label.
+3. `animate_character` with `character_id`, the chosen `template_animation_id`, explicit `directions`, and the `mode` selected under `animation.md` → Route Choice (`skeleton-v3`; legacy `template` is still listed but is not the documented default); optionally set `animation_name` as an organizational label.
 4. Poll with `get_character` or the returned job IDs, per visible MCP tool behavior.
 5. Download frames/ZIP only after completion if local files are needed.
 
@@ -74,7 +74,7 @@ animate_character(
     character_id="returned-character-id",
     template_animation_id="walk-8-frames",
     directions=["south"],
-    mode="template",
+    mode="skeleton-v3",
 )
 ```
 
@@ -105,7 +105,7 @@ Request shape:
 ```json
 {
   "character_id": "managed-humanoid-character-id",
-  "mode": "template",
+  "mode": "skeleton-v3",
   "template_animation_id": "walking-8-frames",
   "animation_name": "walk",
   "directions": ["south"]
@@ -115,16 +115,16 @@ Request shape:
 | Field | Guidance |
 |---|---|
 | `character_id` | Required. Managed character must belong to the authenticated user. |
-| `mode` | `template`, `skeleton-v3`, `v3`, `pixminimax`, or REST-only legacy `pro`. Presets support `template` or `skeleton-v3`; use the mode selected under `animation.md` → Route Choice explicitly. Auto-detection selects template with a preset id, v3 otherwise. |
+| `mode` | `skeleton-v3`, `v3`, `pixminimax`, or REST-only legacy `pro`. REST shows `skeleton-v3` as the default with `template_animation_id`; MCP also lists legacy `template`, but current docs infer `skeleton-v3` with `template_animation_id` and v3 otherwise. Presets use `skeleton-v3` (legacy `template` is not documented as the default); use the mode selected under `animation.md` → Route Choice explicitly. |
 | `template_animation_id` | Exact preset id. Do not pass display labels. |
 | `directions` | Be explicit to avoid accidental all-direction generation. |
 | `frame_count` | v3: even 4–16; PixMiniMax: multiples of 4 from 4–40; default 8. MCP managed v3 additionally caps `width × height × frame_count` at `8 × 256 × 256` (256px canvas: at most 8 frames; 16 frames: up to about 180px). The REST managed schema does not publish that pixel budget. Custom Skeleton v3: 3–15; later directions reuse the group's count. Ignored by template, preset Skeleton v3, and pro; it does not override a preset's frame count. |
-| `custom_start_frame` | Optional starting pose for v3 or PixMiniMax. Requires exactly one direction; max 256×256. Not available in template or Skeleton v3 mode; REST also rejects it in pro mode. |
-| `end_frame` | Optional target pose for v3 or PixMiniMax interpolation. Dimensions must match the start frame, requires exactly one direction, and is not available in template or Skeleton v3 mode; REST also rejects it in pro mode. |
-| `keep_first_frame` | v3 or PixMiniMax, default `true`. Controls whether the reference frame is stored as frame 0 (see Frame Count). Not available in template or Skeleton v3 mode; REST also rejects it in pro mode. |
-| `action_description` | Optional in the MCP schema; provide it for custom motion. REST requires it when `template_animation_id` is omitted. In template mode, use it only for light customization. |
+| `custom_start_frame` | Optional starting pose for v3 or PixMiniMax. Requires exactly one direction; max 256×256. Not available with a template clip or custom Skeleton v3 mode; REST also rejects it in pro mode. |
+| `end_frame` | Optional target pose for v3 or PixMiniMax interpolation. Dimensions must match the start frame, requires exactly one direction, and is not available with a template clip or custom Skeleton v3 mode; REST also rejects it in pro mode. |
+| `keep_first_frame` | v3 or PixMiniMax, default `true`. Controls whether the reference frame is stored as frame 0 (see Frame Count). Not available with a template clip or custom Skeleton v3 mode; REST also rejects it in pro mode. |
+| `action_description` | Optional in the MCP schema; provide it for custom motion. REST requires it when `template_animation_id` is omitted. With a template clip it defaults to a description based on the template. |
 | `subject_description`, `initial_pose` | Optional PixMiniMax-only character and starting-pose captions; see `prompt-limits.md` for their surface-specific length contract. |
-| `enhance_prompt` | REST only, valid for v3 custom mode; do not set it for template, PixMiniMax, pro, or Skeleton v3. |
+| `enhance_prompt` | REST only, valid for v3 custom mode; do not set it for a template clip, PixMiniMax, pro, or Skeleton v3. |
 
 Polling:
 
@@ -136,22 +136,13 @@ when completed -> use last_response animation metadata or GET character/ZIP
 
 ## Template Rendering And Tuning
 
-Managed template animation is skeleton-guided re-rendering, not a layer composite of prebuilt arms/legs over the original frame. The template supplies motion/pose guidance while PixelLab re-renders frames for the character and direction. It can preserve the character and move limbs correctly yet still introduce artifacts such as heavier leg shadows, palette drift, or rigid/robotic motion.
+Managed template clips are skeleton-guided re-rendering on the character's own skeleton, not a layer composite of prebuilt arms/legs over the original frame. The template supplies motion/pose guidance while PixelLab re-renders frames for the character and direction. It can preserve the character and move limbs correctly yet still introduce artifacts such as heavier leg shadows, palette drift, or rigid/robotic motion.
 
-Public controls when a preset walk/idle/jump is close but needs style correction:
+Current public docs mark the former template-only style controls as legacy options that current modes ignore (their use can add a response `note`): REST marks `text_guidance_scale`, `outline`, `shading`, and `detail`, and MCP marks `ai_freedom`. Do not send controls the selected surface lacks, tune these, or promise visual effects from them. Effective controls are the chosen `template_animation_id`, `directions`, `animation_group_id`/`animation_name`, and palette fields (`target_palette`/`palette`) where the schema exposes them. Prompt enhancement is not documented for template clips (`enhance_prompt` is valid for REST v3 custom mode only).
 
-| Control | Use |
-|---|---|
-| `action_description` | Lightly bias the template, e.g. "relaxed natural walk with slight shoulder sway" or "keep flat shading, avoid heavy leg shadows". |
-| `text_guidance_scale` | How strongly template mode follows `action_description`; try moderate values first, very high can distort identity. |
-| `shading` | Main knob for heavy shadow artifacts. Try `flat shading`, `minimal shading`, or the character's original shading. |
-| `detail` | Lower detail can reduce noisy limb pixels or over-rendered joints. |
-| `outline` | Reassert the original outline when limbs become too thick, broken, or overdrawn. |
-| `color_image` + `force_colors` | Constrain palette when template frames introduce extra dark tones. |
+Template clips do not expose direct controls for 3D depth maps, per-bone easing, stride curves, secondary motion, limb IK, `bone_scaling`, shadow strength, or keypoint edits, and `frame_count` does not tune preset motion; choose a different template id such as `walking-4-frames`/`walking-6-frames`/`walking-8-frames`. If the given clip's gait or artifacts do not fit, offer free-form animation via `animation.md` → Route Choice or custom Skeleton v3 motion; do not require another template attempt first. Any extra paid attempt follows the existing retry approval rules.
 
-Template mode does not expose direct controls for 3D depth maps, per-bone easing, stride curves, secondary motion, limb IK, `bone_scaling`, shadow strength, or keypoint edits, and `frame_count` does not tune preset motion; choose a different template id such as `walking-4-frames`/`walking-6-frames`/`walking-8-frames`. If the rendering style is the problem, propose a template retry with conservative style controls. If the gait itself is too rigid or robotic, offer free-form animation via `animation.md` → Route Choice; do not require another template attempt first. If the user wants to retain template motion, MCP `animate_character` exposes template-only `ai_freedom` (0–900, default 0 = rigid template following; higher lets the pose deviate more from the template skeleton). It does not tune Skeleton v3. Any extra paid attempt follows the existing retry approval rules.
-
-For template mode keep `action_description` light or omit it; the template id carries the motion. Use `animation_name` for organization. Do not use prompt enhancement for template mode.
+For a template clip, the template id carries the motion; omit `action_description` or leave it as the default derived from the template. Use `animation_name` for organization.
 
 ```json
 {
@@ -161,18 +152,7 @@ For template mode keep `action_description` light or omit it; the template id ca
 }
 ```
 
-Only add `action_description` for a variant the route supports:
-
-```json
-{
-  "template_animation_id": "walking-8-frames",
-  "action_description": "a steady cheerful walk with a slight head bob",
-  "text_guidance_scale": 6,
-  "shading": "flat shading",
-  "detail": "low detail",
-  "outline": "single color black outline"
-}
-```
+Do not add the former template-only style fields to this request.
 
 ## Skeleton v3 Keypoint Animation
 
@@ -193,7 +173,7 @@ This beta workflow renders one shared 3D motion on an existing managed character
 
 To add directions to an existing custom Skeleton v3 group, reuse its `animation_group_id` and `animation_name`; the motion and frame count are reused, so do not resend `poses` or invent a different count. Pricing is in `cost-routing.md`.
 
-Poll queued directions with `get_character` (REST: each returned `background_job_ids` entry via `GET /background-jobs/{job_id}`, then the character getter). Do not pass custom start/end images, `keep_first_frame`, template-only `ai_freedom`, or inline `enhance_prompt` for this mode. REST `target_palette` is supported for Skeleton v3; MCP `animate_character` also accepts `palette` outside template mode, so use MCP first or REST when another control is REST-only. Shared motion does not promise pixel-identical frames, exact joint placement, perfect loops, or independently generated equipment layers that align.
+Poll queued directions with `get_character` (REST: each returned `background_job_ids` entry via `GET /background-jobs/{job_id}`, then the character getter). Do not pass custom start/end images, `keep_first_frame`, legacy `ai_freedom` (ignored by current modes), or inline `enhance_prompt` for this mode. REST `target_palette` is supported for Skeleton v3; MCP `animate_character` also accepts `palette` without a mode exclusion, so use MCP first or REST when another control is REST-only. Shared motion does not promise pixel-identical frames, exact joint placement, perfect loops, or independently generated equipment layers that align.
 
 Inspect every direction for grip continuity, missing or smeared held gear, limb occlusion and canvas growth. Coherent body motion or shared poses do not prove correct gear or handedness. A hand crossing the screen center during a cross-body swing is not by itself a hand switch.
 
@@ -493,8 +473,8 @@ Do not invent ids such as `hurt`, `dashing`, `casting`, `backstep-dodge`, `shoot
 
 ## Frame Count
 
-- The humanoid table gives the exact output count in template mode and the pose count in preset managed Skeleton v3. Custom managed Skeleton v3 uses 3–15 frames instead. Use those pose counts with the pricing schedule in `cost-routing.md`.
-- Preset template mode owns its frame count through the selected template id; do not set `frame_count` expecting it to override `walking-8-frames`.
+- The humanoid table gives the exact output frame count for those preset ids. Custom managed Skeleton v3 uses 3–15 frames instead. Use those counts with the pricing schedule in `cost-routing.md`.
+- A template clip owns its frame count through the selected template id; do not set `frame_count` expecting it to override `walking-8-frames`.
 - V3 custom mode uses `frame_count` 4–16, even only, default 8. Managed PixMiniMax mode uses multiples of 4 from 4–40, default 8. Both store the reference frame as frame 0 unless `keep_first_frame=false`; details in `animation.md`.
 - Report the actual returned frame count if it differs from the id or expectation.
 

@@ -10,9 +10,12 @@ All notable changes to PixelLab Pip are listed here, newest first. The format fo
 ### Added
 
 - Add a Minecraft particle research spike and showcase with native 8×8 cells, copy-ready Pro Flash and Create Image Pro prompts, and replay blueprints.
+- Add routes for placing room furniture in Objects (`POST /rooms/{room_id}/add-furniture-to-objects`) and downloading a room pack ZIP (`GET /rooms/{room_id}/pack.zip`), plus MCP project reads `get_project_style` and `download_project`.
+- Create bare paperdoll bases from text (`paperdoll_base`), item reference images and palette control on `make_item`, equipment-layer and animation-direction targets on `save_to_asset`, OGG loop-file downloads for completed loop music, and `extended` 30-tile Pro tall top-down tilesets.
 
 ### Changed
 
+- Sync the 2026-12-21 public contracts: REST is 150 paths (175 operations) and 355 schemas; MCP has 159 tools. Route managed template clips to `skeleton-v3` by default, drop the retired `left punch` template action and template-only style tuning, and record updated v3 and PixMiniMax cost rules, room pack and furniture assembly details, UI piece limits, style-image sizing, Workbench inspect pixel-grid output, and reconciled MCP Pro Flash two-view sidescroller and inpaint bounds.
 - Use the finishing helpers' built-in help for routine command examples. Keep workflow choices, approval rules, and specialized recipes in the finishing guide.
 - Replace the showcase art's CC0 notice with a simple free-use license that points to PixelLab's terms, including its ban on training other models on outputs.
 - Describe approval and secret-handling safeguards as instructions to the agent, remind users to check credit spending, and link the shared Terms & privacy page.
@@ -20,6 +23,7 @@ All notable changes to PixelLab Pip are listed here, newest first. The format fo
 
 ### Removed
 
+- Remove the retired REST `POST /create-character-with-8-directions` route references; use `create-character-v3`, `create-character-pro`, or `create-character-pro-flash` for 8-direction characters (MCP `create_character(n_directions=8)` remains).
 - Remove the hoverboard cinematic showcase.
 
 ## [3.4.1] - 2026-12-10

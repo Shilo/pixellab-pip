@@ -4,6 +4,8 @@ Generated: 2026-07-04.
 
 Scope: research a complete paperdolling system layered on top of PixelLab for RPG-style equipment, especially weapons that animate with a character and can be layered in a game engine. This is human/developer-facing research, not the canonical agent contract. Durable routing rules should be promoted into `skills/pixellab-pip/references/paperdolling.md` only after the wrapper design is implemented or proven.
 
+> **2026-12-21 update:** Character creation now accepts `paperdoll_base` on both surfaces (MCP `create_character` and `create_character_pro_flash`; REST `create-character-v3`/`-pro`/`-pro-flash`), `make_item` accepts an item-only `reference_image` and `use_palette`, and `save_to_asset` can replace an equipment item layer. See the [current workflow](../../skills/pixellab-pip/references/paperdolling.md#managed-equipment-experimental).
+>
 > **2026-12-10 update:** PixelLab now documents experimental managed equipment on MCP and REST. A paired paperdoll base can get layers from its source outfit, and managed items can be fitted to animations and exported. The capability limits below describe the pre-equipment snapshot and still inform loose-sprite editing. See the [current workflow](../../skills/pixellab-pip/references/paperdolling.md#managed-equipment-experimental).
 
 Implementation note (2026-11-01): the shipped [paperdolling contract](../../skills/pixellab-pip/references/paperdolling.md) integrates the optional `assets/paperdoll.py` exact-overlay extractor and compositor. It does not implement the broader package, slot, hardpoint, or animation-batch design below. MCP `transfer_outfit` and REST `transfer-outfit-v2` still return composited frames. Pro Flash inpainting now exposes mask-scoped changes-only output through `output_method`; it does not extract semantic equipment or hidden back layers. The historical tolerant-extraction proposal is superseded: retain exact pixels and reject unrelated drift rather than filtering it into a passing layer. See the [archive review](paperdoll-skeleton-v3-archive-review.md) for the accepted implementation and rejected heuristics.
@@ -42,7 +44,7 @@ Skeletons are useful, but not a silver bullet. PixelLab `estimate-skeleton` retu
 
 | Capability | Public surface | Output | Paperdoll implication |
 |---|---|---|---|
-| Managed base character | MCP `create_character`; REST `create-character-v3`, `create-character-with-4-directions`, `create-character-with-8-directions`, `create-character-pro` | Managed character rotations and downloadable assets | Good source for standardized base frames. |
+| Managed base character | MCP `create_character` (including `paperdoll_base=true`); REST `create-character-v3`, `create-character-with-4-directions`, `create-character-pro` (the former REST `create-character-with-8-directions` route was removed 2026-12-21) | Managed character rotations and downloadable assets | Good source for standardized base frames. |
 | Managed dressed state | MCP `create_character_state`; REST `create-character-state` | New managed character variant across rotations | Useful for dressed previews, not reusable isolated layers. |
 | Managed character animation | MCP `animate_character`; REST `characters/animations` / `animate-character` | Managed animation frames by direction | Good for base animation; template output may still introduce style drift. |
 | Single image edit | REST `edit-image` | One edited composite image | Best low-complexity base for single-frame layer extraction. |

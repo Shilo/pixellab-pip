@@ -11,6 +11,8 @@ REST `POST /generate-with-style-v2` and MCP `create_image_pro_from_style` share 
 - If the desired asset occupies a non-square region inside the square output, state that usable region in the prompt and require the remaining area to stay transparent.
 - If the user asks for an output size that differs from the style images, this endpoint cannot honor an independent size; preserve the supplied references and choose a route with an explicit size control, or ask for replacement references at the desired scale.
 
+For `generate-image-v2` / MCP `create_image_pro` style inputs, do not apply the 1024px downscale rule published for `reference_images` entries. The `style_image` / `style_image_base64` input has no published size cap; it passes through at its own size and, when smaller than the output, is only centered on a transparent square of the output's longer side. Prefer a style reference at least as large as the desired output.
+
 For website/Aseprite workflows, or a local preparation task that explicitly requires a square style image, pad a copy of each non-square reference to its native largest dimension with transparent pixels and keep the original pixels centered. This local preparation rule does not create a REST `image_size` field.
 
 ## Reference Count And Batch Size

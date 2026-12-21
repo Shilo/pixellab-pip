@@ -1,6 +1,6 @@
 # PixelLab Credit Output Estimation Spike
 
-Last reviewed: 2026-10-25 (standard tileset pricing note; 2026-10-15 managed animation batch-pricing clarification; the catalog arithmetic below remains a 2026-07-16 historical snapshot).
+Last reviewed: 2026-12-21 (managed template clips now default to `skeleton-v3` at 2–4 generations per direction by clip length; the catalog arithmetic below remains a 2026-07-16 historical snapshot).
 
 > **Important prefix: this is an estimation and may not be accurate.**
 >
@@ -73,9 +73,13 @@ This document's 124-row arithmetic predates the public PixMiniMax route and rema
 
 REST `POST /v2/animate-character` and `POST /v2/characters/animations`, plus MCP `animate_character(mode="pixminimax")`, now document PixMiniMax animation for stored characters. The public generation examples are 1 generation for 8 frames and 6 for 40 frames at 64×64, per direction; multiply by the requested direction count. No matching managed-mode USD estimate is published. These figures are not part of the historical 124-row arithmetic or the raw-animation estimates above. Use returned `usage.generations` for actual charges; current routing is in [animation.md](../../skills/pixellab-pip/references/animation.md).
 
-## Managed Template Batch-Pricing Update (2026-10-15)
+## Managed Template Clip Pricing Update (2026-12-21)
 
-Current REST/MCP docs retain a nominal 1 generation per direction for template animation but clarify that canvases over about 100px are charged per rendering batch. REST lists up to 3 batches at 128px, 5 at 180px, and one per clip frame at 256px; MCP says the receipt gives the batch ceiling. The 2026-07-16 catalog arithmetic and its 128px template-animation comparisons predate this clarification and are historical estimates, not current large-canvas per-direction costs. Use returned usage and the current [cost-routing reference](../../skills/pixellab-pip/references/cost-routing.md) for planning.
+Template clips (`template_animation_id`) now default to `mode="skeleton-v3"` on REST and MCP and are documented at 2–4 generations per direction by clip length (3 frames = 2, 4–14 = 3, 15 = 4). REST marks its former template-only style controls as legacy ignored and MCP marks `ai_freedom` legacy ignored. The 2026-10-15 batch-pricing paragraph below is historical and superseded by this schedule; use returned usage and the current [cost-routing reference](../../skills/pixellab-pip/references/cost-routing.md) for planning.
+
+## Managed Template Batch-Pricing Update (2026-10-15, superseded)
+
+The 2026-10-15 docs retained a nominal 1 generation per direction for template animation but clarified that canvases over about 100px were charged per rendering batch; that schedule was superseded on 2026-12-21 (see the update above). The 2026-07-16 catalog arithmetic and its 128px template-animation comparisons predate both clarifications and are historical estimates, not current large-canvas per-direction costs. Use returned usage and the current [cost-routing reference](../../skills/pixellab-pip/references/cost-routing.md) for planning.
 
 ## Key Finding
 
