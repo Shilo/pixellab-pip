@@ -5,7 +5,7 @@ All notable changes to PixelLab Pip are listed here, newest first. The format fo
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases before 3.0.0 are on
 [GitHub Releases](https://github.com/Shilo/pixellab-pip/releases).
 
-## [Unreleased]
+## [3.5.0] - 2026-12-21
 
 ### Added
 
@@ -269,7 +269,8 @@ the [merge status](docs/tools/pixellab-game-art-skill/pixellab-game-art-pr-11-me
 
 Thanks to lexingel for pixellab-game-art and its adopted code (MIT; notices ship with the skill).
 
-[Unreleased]: https://github.com/Shilo/pixellab-pip/compare/v3.4.1...HEAD
+[Unreleased]: https://github.com/Shilo/pixellab-pip/compare/v3.5.0...HEAD
+[3.5.0]: https://github.com/Shilo/pixellab-pip/compare/v3.4.1...v3.5.0
 [3.4.1]: https://github.com/Shilo/pixellab-pip/compare/v3.4.0...v3.4.1
 [3.4.0]: https://github.com/Shilo/pixellab-pip/compare/v3.3.0...v3.4.0
 [3.3.0]: https://github.com/Shilo/pixellab-pip/compare/v3.2.5...v3.3.0
