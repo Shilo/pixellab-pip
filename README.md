@@ -12,9 +12,9 @@
 [![Clones over 14 days](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShilo%2Fpixellab-pip%2Fbadge-data%2Fclones.json&style=flat-square)](docs/developer/adoption-metrics.md#what-the-badges-count)
 
 [![Skill Security Audit](https://github.com/Shilo/pixellab-pip/actions/workflows/security-scan.yml/badge.svg)](https://github.com/Shilo/pixellab-pip/security/code-scanning)
-[![ClawHub security audit](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fclawhub.ai%2Fapi%2Fv1%2Fskills%2Fpixellab-pip%2Fversions%2F3.4.1&query=%24.version.security.status&label=ClawHub%20Audit&color=2b7fff&cacheSeconds=3600)](https://clawhub.ai/shilo/skills/pixellab-pip/security-audit)
-[![VirusTotal](https://img.shields.io/static/v1?label=VirusTotal&message=0%20malicious%20%7C%200%20suspicious&color=2ea44f&logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/22827ff2f5174f50c739ae3e309f15c81e3af2371defa5a86f0b5ad0f9ace0c9/detection)
-[![Build Provenance attested](https://img.shields.io/badge/Build_Provenance-attested-2ea44f)](https://github.com/Shilo/pixellab-pip/attestations/79518533)
+[![ClawHub security audit](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fclawhub.ai%2Fapi%2Fv1%2Fskills%2Fpixellab-pip%2Fversions%2F3.5.0&query=%24.version.security.status&label=ClawHub%20Audit&color=2b7fff&cacheSeconds=3600)](https://clawhub.ai/shilo/skills/pixellab-pip/security-audit)
+[![VirusTotal](https://img.shields.io/static/v1?label=VirusTotal&message=0%20malicious%20%7C%200%20suspicious&color=2ea44f&logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/0e3c968a795045aedaa7dc4e4a4b53f021b78592ac5967f49319938e9c453829/detection)
+[![Build Provenance attested](https://img.shields.io/badge/Build_Provenance-attested-2ea44f)](https://github.com/Shilo/pixellab-pip/attestations/84510135)
 [![HOL Plugin Scanner](https://github.com/Shilo/pixellab-pip/actions/workflows/hol-plugin-scanner.yml/badge.svg?branch=main)](https://github.com/Shilo/pixellab-pip/actions/workflows/hol-plugin-scanner.yml)
 
 Pip turns each request into the right documented tool or practical workflow. You do not need to know PixelLab's tool names, endpoint names, or model labels.
