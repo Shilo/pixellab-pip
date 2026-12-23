@@ -18,7 +18,7 @@ PixelLab, PixelLab Pip, Pip, Claude Code, Codex, Cursor, Gemini CLI, GitHub Copi
 
 | Concept | es | zh-Hans | pt-BR | ja | de | fr | ko | tr | id |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| stay (command) | Quieto. | 等着。 | Fica. | 待て。 | Bleib. | Pas bouger. | 기다려. | Bekle. | Diam. |
+| stay (command) | Quieto. | 等着。 | Fica. | 待て。 | Bleib. | Pas bouger. | 기다려. | Bekle. | Tunggu. |
 | leave it (command) | Déjalo. | 别碰。 | Deixa. | ダメ。 | Pfui. | Laisse. | 안 돼. | Dokunma. | Jangan. |
 | drop it (command) | Suelta. | 松口。 | Solta. | ちょうだい。 | Aus. | Donne. | 놔. | Bırak. | Lepas. |
 | speak (command) | ¡Habla! | 叫一声！ | Late! | ほえて！ | Gib Laut! | Parle ! | 짖어! | Havla! | Gonggong! |
@@ -26,7 +26,7 @@ PixelLab, PixelLab Pip, Pip, Claude Code, Codex, Cursor, Gemini CLI, GitHub Copi
 | fetch (command) | trae | 去捡 | busca | とってこい | hol | rapporte | 물어 와 | getir | ambil |
 | errand | encargo | 差事 | busca | おつかい | Botengang | course | 심부름 | görev | tugas |
 | coding agent | agente de programación | 编程智能体 | agente de programação | コーディングエージェント | Coding-Agent | agent de code | 코딩 에이전트 | kodlama ajanı | agen coding |
-| install prompt | prompt de instalación | 安装提示词 | prompt de instalação | インストール用プロンプト | Installations-Prompt | prompt d’installation | 설치 프롬프트 | kurulum istemi | prompt pemasangan |
+| install prompt | prompt de instalación | 安装提示词 | prompt de instalação | 導入プロンプト | Installations-Prompt | prompt d’installation | 설치 프롬프트 | kurulum istemi | prompt pemasangan |
 | credits | créditos | 点数 | créditos | クレジット | Credits | crédits | 크레딧 | kredi | kredit |
 | tileset | tileset | 图块集 | tileset | タイルセット | Tileset | tileset | 타일셋 | karo seti | tileset |
 | blueprint (the file) | blueprint | 蓝图 | blueprint | ブループリント | Blueprint | blueprint | 블루프린트 | blueprint | blueprint |

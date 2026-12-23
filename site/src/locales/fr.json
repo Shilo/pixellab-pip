@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "PixelLab Pip : un petit chiot qui rapporte le bon workflow PixelLab",
+    "title": "PixelLab Pip : un petit chiot qui rapporte le bon workflow PixelLab",
     "description": "Installe ce skill non officiel dans ton agent de code, puis demande du pixel art avec des mots simples. Pip choisit l’outil PixelLab, demande avant de dépenser tes crédits et te rapporte les fichiers."
   },
   "nav": {
@@ -12,7 +12,7 @@
     "toDay": "Passer en mode jour"
   },
   "hero": {
-    "title": "Voici PixelLab Pip : un petit chiot qui rapporte le bon workflow PixelLab.",
+    "title": "Voici PixelLab Pip : un petit chiot qui rapporte le bon workflow PixelLab.",
     "lead": "Installe ce skill non officiel dans ton agent de code, puis demande du pixel art avec des mots simples. Pip choisit l’outil PixelLab, demande avant de dépenser tes crédits et te rapporte les fichiers.",
     "hint": "Colle-le dans Claude Code, Codex, Cursor ou un autre agent de code."
   },
@@ -20,10 +20,10 @@
     "button": "Copier le prompt d’installation",
     "done": "Copié",
     "next": "Colle-le maintenant dans ton agent de code pour lancer l’installation.",
-    "nextPhone": "Ton agent de code est sur un ordinateur ? Envoie-lui le prompt.",
+    "nextPhone": "Ton agent de code est sur un ordinateur ? Envoie-lui le prompt.",
     "send": "Envoyer à mon ordinateur",
     "shareTitle": "Prompt d’installation de PixelLab Pip",
-    "failed": "Ton navigateur n’a pas autorisé la copie. Le prompt est sélectionné plus bas : appuie sur Ctrl+C ou Cmd+C.",
+    "failed": "Ton navigateur n’a pas autorisé la copie. Le prompt est sélectionné plus bas : appuie sur Ctrl+C ou Cmd+C.",
     "failedPhone": "Ton navigateur n’a pas autorisé la copie. Le prompt est sélectionné plus bas. Appuie longuement dessus, puis touche Copier."
   },
   "yard": {
@@ -51,7 +51,7 @@
       "swordsman": {
         "a": "Le dessiner de tous les côtés",
         "b": "Le faire marcher",
-        "c": "Assembler la planche de marche"
+        "c": "Assembler les sprites"
       },
       "fox": {
         "a": "Dessiner 25 animaux, un par un",
@@ -81,7 +81,7 @@
     "steps": {
       "aura": {
         "a": "Il a demandé à PixelLab de dessiner 16 auras d’un coup.",
-        "b": "Il a demandé à PixelLab de donner vie à chaque aura. Cela a fait 16 travaux de plus.",
+        "b": "Il a demandé à PixelLab de donner vie à chaque aura. Cela a fait 16 tâches de plus.",
         "c": "Il a réuni toutes les images en une seule image animée."
       },
       "chest": {
@@ -91,14 +91,14 @@
       "swordsman": {
         "a": "Il a demandé à PixelLab de dessiner l’épéiste de tous les côtés.",
         "b": "Il a demandé à PixelLab de le faire marcher dans quatre directions.",
-        "c": "Il a assemblé les pas en une planche que RPG Maker MZ sait lire."
+        "c": "Il a assemblé les pas en une planche de sprites que RPG Maker MZ sait lire."
       },
       "fox": {
-        "a": "Il a demandé 25 animaux à PixelLab, avec un travail pour chacun.",
+        "a": "Il a demandé 25 animaux à PixelLab, une tâche par animal.",
         "b": "Il a limité chaque animal à 8 couleurs et les a tous mis sur une planche."
       },
       "tileset": {
-        "a": "Il a demandé à PixelLab de la terre, de l’herbe et les bords entre les deux. Un seul travail, et c’était prêt."
+        "a": "Il a demandé à PixelLab de la terre, de l’herbe et les bords entre les deux. Une seule tâche a suffi."
       },
       "pip": {
         "a": "Il a demandé à PixelLab de dessiner un chiot à partir d’une description.",
@@ -109,10 +109,10 @@
     "result": {
       "aura": "16 auras animées de 64 sur 64 pixels.",
       "chest": "64 objets de 32 sur 32 pixels. Le coffre est l’un d’eux.",
-      "swordsman": "Une planche de marche : quatre directions, trois poses chacune.",
+      "swordsman": "Une planche de sprites : quatre directions, trois poses par direction.",
       "fox": "25 têtes d’animaux de 16 sur 16 pixels.",
       "tileset": "16 tuiles de 16 sur 16 pixels. Ensemble, elles dessinent un pré de n’importe quelle forme. Cette page dessine sa pelouse de la même façon, avec un autre jeu de tuiles de la galerie, en couleurs plus douces.",
-      "pip": "Lui-même : 34 sur 54 pixels, 9 images."
+      "pip": "Lui-même : 34 sur 54 pixels, 9 images."
     },
     "alt": {
       "aura": "16 auras fantastiques sur quatre rangées",
@@ -137,9 +137,9 @@
   "stay": {
     "word": "Pas bouger.",
     "title": "Il demande avant de dépenser.",
-    "body": "Avant un travail payant, Pip te montre chaque appel à PixelLab prévu, les mots qu’il va envoyer et un coût approximatif. Puis il attend ton oui.",
+    "body": "Avant une tâche payante, Pip te montre chaque appel à PixelLab prévu, les mots qu’il va envoyer et un coût approximatif. Puis il attend ton oui.",
     "example": "Un exemple de son message",
-    "ask": "Approuver ce travail PixelLab ?",
+    "ask": "Autoriser cette tâche PixelLab ?",
     "cost": "Environ 5 générations",
     "one": "stout dwarf blacksmith, flat pixel art, leather apron (forgeron nain trapu, pixel art en aplats, tablier de cuir)",
     "oneNote": "48 pixels, vu de côté, environ 2 générations",
@@ -149,16 +149,16 @@
     "no": "non",
     "auto": "auto",
     "reply": "Ta réponse",
-    "afterYes": "Il suit le plan que tu as approuvé. Si le travail demande plus, il te le redemande.",
+    "afterYes": "Il suit le plan que tu as approuvé. S’il en faut plus, il te redemande.",
     "afterNo": "Il s’arrête. Rien n’est dépensé.",
-    "afterAuto": "Il fait ce travail, et les suivants aussi, sans demander. Il montre quand même le plan d’abord. Pour qu’il redemande, dis /pixellab-pip auto off.",
+    "afterAuto": "Il fait cette tâche, et les suivantes aussi, sans demander. Il montre quand même le plan d’abord. Pour qu’il redemande, dis /pixellab-pip auto off.",
     "before": "Essaie une réponse. Rien ne se lance sur cette page."
   },
   "leave": {
     "word": "Laisse.",
     "title": "Il y a des choses qu’il ne doit pas toucher.",
     "secret": "Ton secret PixelLab",
-    "secretBody": "Il n’en a jamais besoin dans la discussion. Il a pour consigne de ne pas le lire ni l’afficher.",
+    "secretBody": "Il n’en a jamais besoin dans la discussion. Il a pour consigne de ne pas le lire à voix haute ni l’afficher.",
     "assets": "Tes images sur PixelLab",
     "assetsBody": "Il a pour consigne de ne pas supprimer ni remplacer tes personnages, animations et tilesets sans ton oui.",
     "truth": "La vérité",
@@ -168,21 +168,21 @@
   "drop": {
     "word": "Donne.",
     "title": "Ce qu’il rapporte est à toi.",
-    "body": "Tout arrive dans un dossier de ton projet : les images, les mots exacts qui ont été envoyés et ce que cela a coûté. Il peut aussi assembler les images en planches de sprites pour Aseprite ou Godot, et en GIF.",
+    "body": "Tout arrive dans un dossier de ton projet : les images, les mots exacts qui ont été envoyés et ce que cela a coûté. Il peut aussi assembler les images en planches de sprites pour Aseprite ou Godot, et en GIF.",
     "files": "De vrais fichiers de la course de l’aura de glace",
     "sheet": "les 16 auras, fixes",
     "gif": "les 16 auras, animées",
     "blueprint": "la recette pour refaire le travail"
   },
   "speak": {
-    "word": "Parle !",
+    "word": "Parle !",
     "title": "Il comprend ta langue, et il aboie quand il a fini.",
     "body": "Demande dans ta langue et Pip y répond. Quand PixelLab livre tes images, il aboie. Tu peux couper l’aboiement.",
     "button": "Écouter l’aboiement",
     "alt": "Pip halète joyeusement"
   },
   "come": {
-    "word": "Viens !",
+    "word": "Viens !",
     "title": "Appelle-le dans ton projet.",
     "body": "Copie ce texte et colle-le dans ton agent de code. Il installe Pip de la façon qui convient à ton environnement.",
     "prompt": "Le prompt d’installation",
@@ -191,7 +191,7 @@
     "copyCommands": "Copier ces commandes",
     "web": "Claude Code sur le web a ses propres étapes.",
     "webLink": "Les lire dans le guide",
-    "guide": "Tous les agents, mises à jour et suppression : le guide complet",
+    "guide": "Tous les agents, mises à jour et suppression : le guide complet",
     "setup": "Puis dis",
     "setupBody": "Il t’aide à connecter ton compte PixelLab et demande avant de changer un réglage.",
     "need": "Ce qu’il te faut",

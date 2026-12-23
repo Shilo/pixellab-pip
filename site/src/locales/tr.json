@@ -29,11 +29,11 @@
   "yard": {
     "title": "Önceki görevler",
     "note": "Pip bu sayfada değil, kodlama ajanında çalışır. Ona bir kelime at, eski bir işi nasıl yaptığını gör.",
-    "ask": "Pip, getir",
+    "ask": "Pip, şunu getir:",
     "words": {
       "aura": "bir buz aurası",
       "chest": "bir hazine sandığı",
-      "swordsman": "bir kılıç ustası",
+      "swordsman": "kılıçlı bir savaşçı",
       "fox": "bir tilki",
       "tileset": "bir çimen karo seti",
       "pip": "kendini"
@@ -62,7 +62,7 @@
       },
       "pip": {
         "a": "Bir yavru köpek çiz",
-        "b": "Onu solut",
+        "b": "Hızlı hızlı solut",
         "c": "Boş kenarları kırp"
       }
     },
@@ -89,7 +89,7 @@
         "b": "PixelLab’den arka planı kaldırmasını istedi. Böylece eşyalar oyuna hazır oldu."
       },
       "swordsman": {
-        "a": "PixelLab’den kılıç ustasını her yönden çizmesini istedi.",
+        "a": "PixelLab’den kılıçlı savaşçıyı her yönden çizmesini istedi.",
         "b": "PixelLab’den onu dört yöne yürütmesini istedi.",
         "c": "Adımları RPG Maker MZ’nin okuyabildiği bir sayfaya yerleştirdi."
       },
@@ -117,7 +117,7 @@
     "alt": {
       "aura": "Dört sırada 16 fantastik aura",
       "chest": "Sekiz sırada 64 fantastik eşya",
-      "swordsman": "Dört yöne duran ve yürüyen kızıl saçlı kılıç ustası",
+      "swordsman": "Dört yönde duran ve yürüyen, kızıl saçlı ve kılıçlı bir savaşçı",
       "fox": "Beş sırada 25 hayvan yüzü",
       "tileset": "Toprak ve çimenden 16 karo",
       "pip": "Pip, mavi tasmalı küçük bir corgi"
@@ -158,7 +158,7 @@
     "word": "Dokunma.",
     "title": "Bazı şeylere el süremez.",
     "secret": "PixelLab gizli anahtarın",
-    "secretBody": "Sohbette ona hiç ihtiyacı yok. Okumaması ve göstermemesi söylendi.",
+    "secretBody": "Sohbette ona hiç ihtiyacı yok. Sesli okumaması ve ekranda göstermemesi söylendi.",
     "assets": "PixelLab’deki görsellerin",
     "assetsBody": "Sen evet demeden karakterlerini, animasyonlarını ve karo setlerini silmemesi veya değiştirmemesi söylendi.",
     "truth": "Gerçek",
@@ -189,7 +189,7 @@
     "commands": "Ya da komutları kendin yaz",
     "other": "Başka bir ajan",
     "copyCommands": "Bu komutları kopyala",
-    "web": "Web’deki Claude Code için ayrı adımlar var.",
+    "web": "Claude Code’un web sürümü için ayrı adımlar var.",
     "webLink": "Kılavuzda oku",
     "guide": "Bütün ajanlar, güncelleme ve kaldırma: tam kılavuz",
     "setup": "Sonra şunu söyle",

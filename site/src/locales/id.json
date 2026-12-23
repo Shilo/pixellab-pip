@@ -32,7 +32,7 @@
     "ask": "Pip, ambil",
     "words": {
       "aura": "aura es",
-      "chest": "peti harta",
+      "chest": "peti harta karun",
       "swordsman": "pendekar pedang",
       "fox": "rubah",
       "tileset": "tileset rumput",
@@ -51,7 +51,7 @@
       "swordsman": {
         "a": "Gambar dari semua sisi",
         "b": "Buat ia berjalan",
-        "c": "Susun lembar jalannya"
+        "c": "Susun sprite sheet-nya"
       },
       "fox": {
         "a": "Gambar 25 hewan, satu per satu",
@@ -91,7 +91,7 @@
       "swordsman": {
         "a": "Ia meminta PixelLab menggambar pendekar pedang dari semua sisi.",
         "b": "Ia meminta PixelLab membuatnya berjalan ke empat arah.",
-        "c": "Ia menyusun langkahnya di satu lembar yang bisa dibaca RPG Maker MZ."
+        "c": "Ia menyusun langkahnya di satu sprite sheet yang bisa dibaca RPG Maker MZ."
       },
       "fox": {
         "a": "Ia meminta 25 hewan dari PixelLab, satu pekerjaan untuk tiap hewan.",
@@ -109,7 +109,7 @@
     "result": {
       "aura": "16 aura bergerak berukuran 64 kali 64 piksel.",
       "chest": "64 barang berukuran 32 kali 32 piksel. Peti itu salah satunya.",
-      "swordsman": "Satu lembar jalan: empat arah, masing-masing tiga pose.",
+      "swordsman": "Satu sprite sheet berjalan: empat arah, tiga pose per arah.",
       "fox": "25 wajah hewan berukuran 16 kali 16 piksel.",
       "tileset": "16 petak berukuran 16 kali 16 piksel. Bersama-sama, petak ini bisa membentuk padang rumput apa saja. Halaman ini menggambar rumputnya dengan cara yang sama, memakai set lain dari galeri dengan warna lebih lembut.",
       "pip": "Dirinya sendiri: 34 kali 54 piksel, 9 frame."
@@ -135,7 +135,7 @@
     "docs": "Baca cerita lengkapnya"
   },
   "stay": {
-    "word": "Diam.",
+    "word": "Tunggu.",
     "title": "Ia bertanya sebelum memakai kredit.",
     "body": "Sebelum pekerjaan berbayar, Pip menunjukkan setiap panggilan PixelLab yang ia rencanakan, kata-kata yang akan ia kirim, dan perkiraan biayanya. Lalu ia menunggu jawaban ya darimu.",
     "example": "Contoh pesannya",
@@ -157,7 +157,7 @@
   "leave": {
     "word": "Jangan.",
     "title": "Ada yang tidak boleh ia sentuh.",
-    "secret": "Secret PixelLab milikmu",
+    "secret": "Kunci rahasia PixelLab-mu",
     "secretBody": "Ia tidak pernah membutuhkannya di chat. Ia diberi tahu untuk tidak membacakan atau menampilkannya.",
     "assets": "Karyamu di PixelLab",
     "assetsBody": "Ia diberi tahu untuk tidak menghapus atau mengganti karakter, animasi, dan tileset milikmu tanpa persetujuanmu.",
@@ -183,7 +183,7 @@
   },
   "come": {
     "word": "Sini!",
-    "title": "Panggil ia ke proyekmu.",
+    "title": "Panggil Pip ke proyekmu.",
     "body": "Salin ini, tempel di agen coding-mu, dan Pip dipasang dengan cara yang cocok untukmu.",
     "prompt": "Prompt pemasangan",
     "commands": "Atau ketik sendiri perintahnya",

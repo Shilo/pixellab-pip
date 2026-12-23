@@ -51,7 +51,7 @@
       "swordsman": {
         "a": "Desenhar todos os lados dele",
         "b": "Fazer ele andar",
-        "c": "Montar a folha de passos"
+        "c": "Montar a folha de sprites"
       },
       "fox": {
         "a": "Desenhar 25 animais, um por um",
@@ -91,7 +91,7 @@
       "swordsman": {
         "a": "Ele pediu ao PixelLab para desenhar todos os lados do espadachim.",
         "b": "Ele pediu ao PixelLab para fazer o espadachim andar em quatro direções.",
-        "c": "Ele montou os passos em uma folha que o RPG Maker MZ consegue ler."
+        "c": "Ele montou os passos em uma folha de sprites que o RPG Maker MZ consegue ler."
       },
       "fox": {
         "a": "Ele pediu 25 animais ao PixelLab, com um trabalho para cada um.",
@@ -102,14 +102,14 @@
       },
       "pip": {
         "a": "Ele pediu ao PixelLab para desenhar um filhote a partir de uma descrição.",
-        "b": "Ele pediu ao PixelLab para fazer o filhote ofegar, sem parar.",
+        "b": "Ele pediu ao PixelLab para animar o filhote ofegando, em loop.",
         "c": "Ele cortou as bordas vazias. O resultado é o Pip desta página."
       }
     },
     "result": {
       "aura": "16 auras animadas de 64 por 64 pixels.",
       "chest": "64 itens de 32 por 32 pixels. O baú é um deles.",
-      "swordsman": "Uma folha de passos: quatro direções, três poses em cada.",
+      "swordsman": "Uma folha de sprites: quatro direções, três poses em cada.",
       "fox": "25 caras de animais de 16 por 16 pixels.",
       "tileset": "16 peças de 16 por 16 pixels. Juntas, elas desenham um campo de qualquer formato. Esta página desenha o gramado do mesmo jeito, com outro conjunto da galeria em cores mais calmas.",
       "pip": "Ele mesmo: 34 por 54 pixels, 9 quadros."
@@ -157,8 +157,8 @@
   "leave": {
     "word": "Deixa.",
     "title": "Em algumas coisas ele não mexe.",
-    "secret": "Seu segredo do PixelLab",
-    "secretBody": "Ele nunca precisa dele no chat. Ele tem instruções para não ler nem mostrar.",
+    "secret": "Sua chave secreta do PixelLab",
+    "secretBody": "Ele nunca precisa dela no chat. Ele tem instruções para não ler a chave em voz alta nem mostrá-la.",
     "assets": "Suas imagens no PixelLab",
     "assetsBody": "Ele tem instruções para não apagar nem trocar seus personagens, animações e tilesets sem o seu sim.",
     "truth": "A verdade",

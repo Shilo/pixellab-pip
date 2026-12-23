@@ -41,7 +41,7 @@
     "stops": {
       "aura": {
         "a": "Dibujar 16 auras",
-        "b": "Darle movimiento a cada una",
+        "b": "Animar cada aura",
         "c": "Juntar los fotogramas"
       },
       "chest": {
@@ -51,7 +51,7 @@
       "swordsman": {
         "a": "Dibujarlo desde todos los lados",
         "b": "Hacerlo caminar",
-        "c": "Montar la hoja de pasos"
+        "c": "Montar la hoja de sprites"
       },
       "fox": {
         "a": "Dibujar 25 animales, uno a uno",
@@ -91,7 +91,7 @@
       "swordsman": {
         "a": "Pidió a PixelLab que dibujara al espadachín desde todos los lados.",
         "b": "Pidió a PixelLab que lo hiciera caminar en cuatro direcciones.",
-        "c": "Montó los pasos en una hoja que RPG Maker MZ puede leer."
+        "c": "Montó los pasos en una hoja de sprites que RPG Maker MZ puede leer."
       },
       "fox": {
         "a": "Pidió 25 animales a PixelLab, con un trabajo para cada uno.",
@@ -109,7 +109,7 @@
     "result": {
       "aura": "16 auras animadas de 64 por 64 píxeles.",
       "chest": "64 objetos de 32 por 32 píxeles. El cofre es uno de ellos.",
-      "swordsman": "Una hoja de pasos: cuatro direcciones, tres poses en cada una.",
+      "swordsman": "Una hoja de sprites: cuatro direcciones, tres poses en cada una.",
       "fox": "25 caras de animales de 16 por 16 píxeles.",
       "tileset": "16 piezas de 16 por 16 píxeles. Juntas dibujan un prado de cualquier forma. Esta página dibuja su césped igual, con otro conjunto de la galería en colores más suaves.",
       "pip": "Él mismo: 34 por 54 píxeles, 9 fotogramas."
@@ -137,7 +137,7 @@
   "stay": {
     "word": "Quieto.",
     "title": "Pregunta antes de gastar.",
-    "body": "Antes de un trabajo de pago, Pip te enseña cada llamada a PixelLab que planea, las palabras que va a enviar y un precio aproximado. Luego espera tu sí.",
+    "body": "Antes de un trabajo de pago, Pip te enseña cada llamada a PixelLab que planea, las palabras que va a enviar y un costo aproximado. Luego espera tu sí.",
     "example": "Un ejemplo de su mensaje",
     "ask": "¿Apruebas este trabajo de PixelLab?",
     "cost": "Unas 5 generaciones",
@@ -158,7 +158,7 @@
     "word": "Déjalo.",
     "title": "Hay cosas que no debe tocar.",
     "secret": "Tu clave secreta de PixelLab",
-    "secretBody": "Nunca la necesita en el chat. Tiene instrucciones de no leerla ni mostrarla.",
+    "secretBody": "Nunca la necesita en el chat. Tiene instrucciones de no leerla en voz alta ni mostrarla.",
     "assets": "Tus imágenes en PixelLab",
     "assetsBody": "Tiene instrucciones de no borrar ni reemplazar tus personajes, animaciones y tilesets si no dices que sí.",
     "truth": "La verdad",

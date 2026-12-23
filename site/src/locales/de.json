@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "PixelLab Pip: ein kleiner Welpe, der den richtigen PixelLab-Workflow holt",
-    "description": "Installiere diesen inoffiziellen Skill in deinem Coding-Agent und bestell Pixel-Art in einfachen Worten. Pip sucht das passende PixelLab-Werkzeug aus, fragt, bevor er deine Credits ausgibt, und bringt dir die Dateien."
+    "description": "Installiere diesen inoffiziellen Skill in deinem Coding-Agenten und bitte in einfachen Worten um Pixel-Art. Pip sucht das passende PixelLab-Werkzeug aus, fragt, bevor er deine Credits ausgibt, und bringt dir die Dateien."
   },
   "nav": {
     "skip": "Zum Inhalt springen",
@@ -13,13 +13,13 @@
   },
   "hero": {
     "title": "Das ist PixelLab Pip: ein kleiner Welpe, der den richtigen PixelLab-Workflow holt.",
-    "lead": "Installiere diesen inoffiziellen Skill in deinem Coding-Agent und bestell Pixel-Art in einfachen Worten. Pip sucht das passende PixelLab-Werkzeug aus, fragt, bevor er deine Credits ausgibt, und bringt dir die Dateien.",
-    "hint": "Füg ihn in Claude Code, Codex, Cursor oder einen anderen Coding-Agent ein."
+    "lead": "Installiere diesen inoffiziellen Skill in deinem Coding-Agenten und bitte in einfachen Worten um Pixel-Art. Pip sucht das passende PixelLab-Werkzeug aus, fragt, bevor er deine Credits ausgibt, und bringt dir die Dateien.",
+    "hint": "Füg ihn in Claude Code, Codex, Cursor oder einen anderen Coding-Agenten ein."
   },
   "copy": {
     "button": "Installations-Prompt kopieren",
     "done": "Kopiert",
-    "next": "Füg ihn jetzt in deinen Coding-Agent ein. Dann beginnt die Installation.",
+    "next": "Füg ihn jetzt in deinen Coding-Agenten ein. Dann beginnt die Installation.",
     "nextPhone": "Läuft dein Coding-Agent auf einem Computer? Schick den Prompt dorthin.",
     "send": "An meinen Computer senden",
     "shareTitle": "Installations-Prompt für PixelLab Pip",
@@ -28,7 +28,7 @@
   },
   "yard": {
     "title": "Frühere Botengänge",
-    "note": "Pip arbeitet in deinem Coding-Agent, nicht auf dieser Seite. Wirf ihm ein Wort zu und sieh, wie er einen früheren Auftrag erledigt hat.",
+    "note": "Pip arbeitet in deinem Coding-Agenten, nicht auf dieser Seite. Wirf ihm ein Wort zu und sieh, wie er einen früheren Auftrag erledigt hat.",
     "ask": "Pip, hol",
     "words": {
       "aura": "eine Eisaura",
@@ -54,11 +54,11 @@
         "c": "Laufbilder zusammenpacken"
       },
       "fox": {
-        "a": "25 Tiere zeichnen, eins nach dem anderen",
-        "b": "Auf 8 Farben begrenzen und packen"
+        "a": "25 Tiere einzeln zeichnen",
+        "b": "8 Farben, ein Spritesheet"
       },
       "tileset": {
-        "a": "16 Kacheln zeichnen, die zusammenpassen"
+        "a": "16 passende Kacheln zeichnen"
       },
       "pip": {
         "a": "Einen Welpen zeichnen",
@@ -90,7 +90,7 @@
       },
       "swordsman": {
         "a": "Er ließ PixelLab den Schwertkämpfer von allen Seiten zeichnen.",
-        "b": "Er ließ PixelLab ihn in vier Richtungen laufen lassen.",
+        "b": "Er bat PixelLab, ihn in vier Richtungen gehen zu lassen.",
         "c": "Er packte die Schritte auf ein Blatt, das RPG Maker MZ lesen kann."
       },
       "fox": {
@@ -163,7 +163,7 @@
     "assetsBody": "Er hat die Anweisung, deine Figuren, Animationen und Tilesets nur mit deinem Ja zu löschen oder zu ersetzen.",
     "truth": "Die Wahrheit",
     "truthBody": "Hat er etwas selbst gezeichnet, sagt er es. Ist etwas misslungen, sagt er das auch.",
-    "careful": "KI-Agents können Fehler machen. Prüf, was du freigibst, und behalt deine Credits im Blick."
+    "careful": "KI-Agenten können Fehler machen. Prüf, was du freigibst, und behalt deine Credits im Blick."
   },
   "drop": {
     "word": "Aus.",
@@ -184,18 +184,18 @@
   "come": {
     "word": "Komm!",
     "title": "Ruf ihn in dein Projekt.",
-    "body": "Kopier das hier und füg es in deinen Coding-Agent ein. Er installiert Pip so, wie es zu deiner Umgebung passt.",
+    "body": "Kopier das hier und füg es in deinen Coding-Agenten ein. Er installiert Pip so, wie es zu deiner Umgebung passt.",
     "prompt": "Der Installations-Prompt",
     "commands": "Oder gib die Befehle selbst ein",
     "other": "Anderer Agent",
     "copyCommands": "Diese Befehle kopieren",
     "web": "Claude Code im Web braucht eigene Schritte.",
     "webLink": "Lies sie in der Anleitung",
-    "guide": "Alle Agents, Updates und Entfernen: die ganze Anleitung",
+    "guide": "Alle Agenten, Updates und Entfernen: die ganze Anleitung",
     "setup": "Dann sag",
     "setupBody": "Er hilft dir, dein PixelLab-Konto zu verbinden, und fragt, bevor er eine Einstellung ändert.",
     "need": "Das brauchst du",
-    "needAgent": "Einen Coding-Agent, der Agent Skills nutzen kann, zum Beispiel Claude Code, Codex, Cursor oder Gemini CLI.",
+    "needAgent": "Einen Coding-Agenten, der Agent Skills nutzen kann, zum Beispiel Claude Code, Codex, Cursor oder Gemini CLI.",
     "needAccount": "Ein PixelLab-Konto. Bilder zu erstellen kostet deine PixelLab-Credits.",
     "needFree": "Pip selbst ist kostenlos und Open Source."
   },
