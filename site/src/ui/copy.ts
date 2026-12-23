@@ -6,7 +6,7 @@ import { icon } from './icons'
 export const handheld = matchMedia('(hover: none) and (pointer: coarse)').matches
 
 /** Only then can the prompt travel from here to the computer. */
-const canSend = handheld && 'share' in navigator
+let canSend = handheld && 'share' in navigator
 
 export const copyButton = (extra = '') =>
   `<button type="button" class="button copy ${extra}" data-copy><span class="copy-icon">${icon('copy')}${icon('check')}</span><span data-t="copy.button"></span></button>`
@@ -89,8 +89,12 @@ export function startCopy() {
     } else if (target.closest('[data-send]')) {
       try {
         await navigator.share({ title: t('copy.shareTitle'), text: INSTALL_PROMPT })
-      } catch {
-        // The visitor closed the share sheet.
+      } catch (error) {
+        // The visitor closed the share sheet, or it never opened. Without it, the prompt is still copied.
+        if ((error as Error).name === 'AbortError') return
+        canSend = false
+        document.documentElement.classList.remove('can-send')
+        draw()
       }
     }
   })
@@ -102,7 +106,8 @@ export function startCopy() {
   })
   // The visitor copied the prompt by hand after all.
   document.addEventListener('copy', () => {
-    if (state !== 'failed' || !getSelection()!.containsNode(document.getElementById('prompt')!, true)) return
+    const flat = (s: string) => s.replace(/\s+/g, ' ').trim()
+    if (state !== 'failed' || flat(String(getSelection())) !== flat(INSTALL_PROMPT)) return
     state = 'done'
     draw()
     clearTimeout(timer)
