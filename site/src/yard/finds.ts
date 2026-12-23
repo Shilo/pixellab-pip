@@ -31,7 +31,7 @@ export function showFind(
       // Fire, arcane, holy and lightning from the same recorded run.
       const neighbours = wide
         ? [[1, -86, -34], [10, -86, 34], [9, 86, -34], [4, 86, 34]]
-        : phone ? [[1, -35, 41], [4, 32, 43]] : [[1, -51, 24], [10, 47, 25], [4, 22, -45]]
+        : phone ? [[1, -35, 41]] : [[1, -51, 24], [10, 47, 25], [4, 22, -45]]
       for (const [cell, dx, dy] of neighbours as [number, number, number][]) {
         tile(cell % 4 * 64, Math.floor(cell / 4) * 64, 64, 64, x + dx - 32, y + dy - 32)
       }

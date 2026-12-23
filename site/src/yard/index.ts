@@ -111,10 +111,9 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     groundBottom = end
     const space = end - start
     home = {
-      x: phone ? Math.round(width * .18) : Math.max(id === 'pip' ? 94 : 81, Math.round(width * .17)),
-      y: start + Math.round(space * (phone ? .24 : .40)),
+      x: phone ? Math.round(width * .18) : Math.max(110, Math.round(width * .17)),
+      y: start + Math.round(space * (phone ? .24 : .44)),
     }
-    if (id === 'pip' && !phone) home.y = start + Math.round(space * .46)
     const findTop = id === 'chest' ? (wide ? 53 : 73) : id === 'aura' && wide ? 73 : 60
     const findX = phone ? Math.min(width - 67, width * .64) : width - (wide ? 124 : 84)
     find = id === 'pip' ? home : {

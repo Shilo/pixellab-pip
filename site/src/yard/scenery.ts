@@ -3,7 +3,7 @@ import { random } from './terrain'
 import type { Point } from './terrain'
 
 export function drawHouse(ctx: CanvasRenderingContext2D, home: Point, phone: boolean, dark: boolean) {
-  const x = phone ? home.x - 22 : Math.max(3, home.x - 86)
+  const x = phone ? home.x - 22 : Math.max(3, home.x - 108)
   const y = phone ? home.y + 39 : home.y - 12
   const paint = (color: string, dx: number, dy: number, w: number, h: number) => {
     ctx.fillStyle = color
