@@ -1,0 +1,44 @@
+.pip-yard {
+  position: relative;
+  min-width: 0;
+  height: var(--yard-height, 560px);
+  isolation: isolate;
+}
+
+.yard-ground,
+.yard-stops {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: block;
+}
+
+.yard-ground {
+  image-rendering: pixelated;
+}
+
+.yard-stops {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.yard-stop {
+  position: absolute;
+  transform: translate(-50%, 8px);
+  inline-size: max-content;
+  max-inline-size: min(24%, 11rem);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.yard-stop:not(.is-reached) {
+  visibility: hidden;
+}
+
+@media (width < 700px) {
+  .pip-yard { height: var(--yard-height, 620px); }
+  .yard-stop { max-inline-size: 32%; }
+}
