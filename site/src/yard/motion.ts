@@ -26,19 +26,41 @@ const tuft = [
   '...=*****=...',
   '....=====....',
 ]
+const smallTuft = [
+  '...+.....',
+  '...+*.+..',
+  '.+.+*=+..',
+  '.++**=*..',
+  '..=****=.',
+  '..=***=..',
+  '...===...',
+]
+const tallTuft = [
+  '.......+.....',
+  '..+....*.....',
+  '..+*...*=.+..',
+  '...=*..*=.+*.',
+  '...=**+*=+=..',
+  '.+..***=**=..',
+  '.++.=*****=..',
+  '..+****=**=..',
+  '..=*******=..',
+  '...=*****=...',
+  '....=====....',
+]
 const bends = [0, 2, 5, -2, 1, 0]
-const day = ['#293628', '#69833f', '#97b754', '#e0e99e']
+const day = ['#566e39', '#7f984b', '#9fb55a', '#c5d77e']
 const night = ['#fff', '#060506', '#17121a', '#fff']
 
-function bitmap(bend: number) {
+function bitmap(shape: string[], bend: number) {
   const ink = new Map<string, { x: number; y: number; color: number }>()
   const border = new Map<string, { x: number; y: number; color: number }>()
-  for (const [row, line] of tuft.entries()) {
-    const lean = Math.round(bend * (1 - row / (tuft.length - 1)) ** 1.6)
+  for (const [row, line] of shape.entries()) {
+    const lean = Math.round(bend * (1 - row / (shape.length - 1)) ** 1.6)
     for (const [col, mark] of [...line].entries()) {
       if (mark === '.') continue
-      const x = col - 6 + lean
-      const y = row - tuft.length
+      const x = col - Math.floor(line.length / 2) + lean
+      const y = row - shape.length
       ink.set(`${x},${y}`, { x, y, color: '=*+'.indexOf(mark) + 1 })
       for (const [dx, dy] of [[0, -1], [-1, 0], [1, 0], [0, 1]] as const) {
         border.set(`${x + dx},${y + dy}`, { x: x + dx, y: y + dy, color: 0 })
@@ -49,14 +71,20 @@ function bitmap(bend: number) {
   return [...border.values(), ...ink.values()]
 }
 
-const right = bends.map(bitmap)
-const left = bends.map(bend => bitmap(-bend))
+const shapes = [smallTuft, tallTuft, tuft]
+const right = shapes.map(shape => bends.map(bend => bitmap(shape, bend)))
+const left = shapes.map(shape => bends.map(bend => bitmap(shape, -bend)))
 
-export function drawTuft(ctx: CanvasRenderingContext2D, x: number, y: number, dark: boolean, stage = 0, west = false) {
+export function drawTuft(
+  ctx: CanvasRenderingContext2D, x: number, y: number, dark: boolean,
+  stage = 0, west = false, variety = 1, emergence = 1,
+) {
   const colors = dark ? night : day
-  for (const pixel of (west ? left : right)[stage]!) {
+  const buried = Math.round((1 - emergence) * shapes[variety]!.length)
+  for (const pixel of (west ? left : right)[variety]![stage]!) {
+    if (pixel.y + buried > 0) continue
     ctx.fillStyle = colors[pixel.color]!
-    ctx.fillRect(Math.round(x) + pixel.x, Math.round(y) + pixel.y, 1, 1)
+    ctx.fillRect(Math.round(x) + pixel.x, Math.round(y) + pixel.y + buried, 1, 1)
   }
 }
 
@@ -86,9 +114,12 @@ export function drawRustle(
       const py = y - head.y
       const along = px * dx + py * dy
       const across = px * dy - py * dx
-      if (Math.hypot((along + 6) / 22, across / 15) > 1 || seed < .15) continue
-      const stage = Math.min(5, Math.max(0, Math.floor((16 - along) / 7)))
-      drawTuft(ctx, x, y, dark, stage, Math.abs(dx) > .25 ? dx > 0 : across < 0)
+      const span = along < 0 ? 11 : 18
+      if (Math.hypot((along - 1) / 24, across / span) > 1 || seed < (along < -7 ? .52 : .12)) continue
+      const stage = Math.min(5, Math.max(0, Math.floor((20 - along) / 8)))
+      const variety = Math.abs(across) > 10 || seed < .21 ? 0 : seed > .56 ? 2 : 1
+      const emergence = Math.max(.15, Math.min(1, (26 - along) / 17, (along + 29) / 16))
+      drawTuft(ctx, x, y, dark, stage, Math.abs(dx) > .25 ? dx > 0 : across < 0, variety, emergence)
     }
   }
 
@@ -99,10 +130,10 @@ export function drawRustle(
     const lift = Math.sin((i + 1) / 6 * Math.PI) * (10 + random(i, 15) * 8)
     const x = Math.round(past.x + dy * drift)
     const y = Math.round(past.y - dx * drift - lift)
-    ctx.fillStyle = dark ? '#fff' : '#352823'
+    ctx.fillStyle = dark ? '#fff' : '#705042'
     ctx.fillRect(x - 1, y, 4, 2)
     ctx.fillRect(x, y - 1, 2, 4)
-    ctx.fillStyle = dark ? '#211c24' : i % 3 ? '#bd907b' : '#c9db83'
+    ctx.fillStyle = dark ? '#211c24' : i % 3 ? '#e8d3ac' : '#b9cd6d'
     ctx.fillRect(x, y, 2, 2)
   }
 }

@@ -1,4 +1,5 @@
-import day from '../../../docs/showcase/tilesets/tileset-showcase-16px-topdown-atlas.png?url'
+// The palette-adjusted day ground is scenery. The tileset errand shows the source art.
+import day from './ground-day.png?url'
 import night from '../../../docs/showcase/tilesets/one-bit-black-green-topdown-tileset.png?url'
 import auraStill from '../../../docs/showcase/visual-effects/fantasy-aura-effects.png?url'
 import pipStill from '../../../docs/showcase/pip/pip.png?url'
@@ -7,21 +8,13 @@ import { showFind } from './finds'
 import { frameAt, loadGif, loadImage } from './images'
 import { arrival, crossing, departure, drawPuff, drawRustle, returning, trailProgress } from './motion'
 import { drawHouse, drawMeadow } from './scenery'
-import { blades, distance, random, terrain, trace } from './terrain'
+import { blades, cleanTerrain, distance, random, terrain, trace } from './terrain'
+import { arms, clearingContains, makeTrail } from './trails'
 import type { Point } from './terrain'
 import type { ErrandId, Yard, YardOptions } from './types'
 import './yard.css'
 
 export { errands } from './errands'
-
-const profile: Record<ErrandId, number[]> = {
-  aura: [.38, .31, .43],
-  chest: [.43, .68],
-  swordsman: [.75, .62, .49],
-  fox: [.29, .29],
-  tileset: [.51],
-  pip: [.74, .61, .26],
-}
 
 export function createYard(host: HTMLElement, options: YardOptions): Yard {
   const canvas = document.createElement('canvas')
@@ -59,6 +52,9 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
   let wide = false
   let home: Point = { x: 0, y: 0 }
   let find: Point = home
+  let clearing = { point: home, rx: 0, ry: 0 }
+  let pockets: (typeof clearing)[] = []
+  let previousClearing: typeof pockets = []
   let groundTop = 0
   let groundBottom = 0
   let route: Point[] = []
@@ -115,49 +111,40 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
       y: start + Math.round(space * (phone ? .24 : .44)),
     }
     const findTop = id === 'chest' ? (wide ? 53 : 73) : id === 'aura' && wide ? 73 : 60
-    const findX = phone ? Math.min(width - 67, width * .64) : width - (wide ? 124 : 84)
+    const findX = phone ? Math.min(width - 70, width * .63) : width - (wide ? 143 : 84)
     find = id === 'pip' ? home : {
       x: Math.round(findX),
       y: start + Math.max(findTop, Math.round(space * (phone ? .30 : .47))),
     }
-    const offsets = profile[id]
-    const launch = { x: home.x + (phone ? 19 : 0), y: home.y + (id === 'pip' && !phone ? 56 : 31) }
-    const landing = arrivalPosition()
-    const finish = { x: landing.x, y: Math.min(end - 8, landing.y + (id === 'pip' && !phone ? 55 : 27)) }
-    markers = offsets.map((offset, i) => {
-      const fraction = (i + 1) / (offsets.length + 1)
-      if (id === 'pip') return {
-        x: Math.round(home.x + (width - home.x) * (.22 + Math.sin(fraction * Math.PI) * .41)),
-        y: Math.round(start + space * offset),
-      }
-      if (phone) return {
-        x: Math.round(width * (.24 + .57 * fraction)),
-        y: Math.round(start + space * (.55 + Math.sin(Math.PI * fraction) ** 4 * .23 + (offset - .5) * .15)),
-      }
-      return {
-        x: Math.round(home.x + (find.x - home.x - (wide ? 91 : 50)) * fraction),
-        y: id === 'tileset' ? launch.y : Math.round(start + space * offset),
-      }
-    })
-    const waypoints = [launch]
-    for (const [i, marker] of markers.entries()) {
-      const prior = waypoints.at(-1)!
-      if (!phone && id === 'aura') waypoints.push({ x: (prior.x + marker.x) / 2, y: start + space * (.61 + i * .045) })
-      if (!phone && id === 'chest') waypoints.push({ x: marker.x - 10, y: prior.y }, { x: marker.x - 10, y: marker.y })
-      waypoints.push(marker)
+    const bounds: Record<ErrandId, [number, number, number, number]> = wide ? {
+      aura: [0, 0, 133, 77],
+      chest: [18, 0, 112, 64],
+      swordsman: [0, 0, 30, 28],
+      fox: [10, 0, 94, 61],
+      tileset: [0, 0, 99, 48],
+      pip: [0, 0, 49, 68],
+    } : {
+      aura: [-14, 15, 66, 70],
+      chest: [0, 0, 63, 81],
+      swordsman: [0, 0, 26, 28],
+      fox: [0, -9, 59, 61],
+      tileset: [0, 20, 48, 85],
+      pip: [0, 0, phone ? 30 : 49, phone ? 40 : 66],
     }
-    if (id === 'pip') waypoints.push({ x: home.x + (phone ? 35 : 57), y: start + space * .23 })
-    if (!phone && id !== 'pip' && id !== 'tileset') waypoints.push({ x: find.x - 69, y: finish.y - 12 })
-    if (id === 'tileset' && !phone) waypoints.push({ x: finish.x, y: launch.y })
-    route = trace([...waypoints, finish])
-    thresholds = markers.map(marker => route.findIndex(point => distance(point, marker) < 2.2))
-    const cross = { x: find.x, y: find.y }
-    sidePaths = id === 'swordsman' ? [
-      trace([finish, cross, { x: find.x + 54, y: find.y }]),
-      trace([{ x: find.x, y: find.y - 58 }, cross, { x: find.x, y: find.y + 50 }]),
-    ] : []
+    const [dx, dy, rx, ry] = bounds[id]
+    clearing = { point: { x: find.x + dx, y: find.y + dy }, rx, ry }
+    const pocket = (px: number, py: number, prx: number, pry: number) => ({
+      point: { x: find.x + px, y: find.y + py }, rx: prx, ry: pry,
+    })
+    pockets = phone && id === 'aura' ? [pocket(0, -7, 46, 44), pocket(-33, 42, 44, 43)] :
+      phone && id === 'chest' ? [pocket(0, -33, 46, 43), pocket(0, 29, 59, 46)] : [clearing]
+    route = makeTrail(id, home, find, width, start, end, phone)
+    thresholds = errandById[id].stops.map((_, i, steps) =>
+      Math.round((route.length - 1) * (i + 1) / (steps.length + 1)))
+    markers = thresholds.map(index => route[index]!)
+    sidePaths = id === 'swordsman' ? arms(find) : []
     holes = id === 'fox' ? Array.from({ length: 25 }, (_, i) => ({
-      x: (phone ? width * .47 : (home.x + finish.x) / 2) + (i % 5 - 2) * (phone ? 10 : 13) + (Math.floor(i / 5) % 2) * 3,
+      x: (phone ? width * .47 : (home.x + (route.at(-1)?.x ?? find.x)) / 2) + (i % 5 - 2) * (phone ? 10 : 13) + (Math.floor(i / 5) % 2) * 3,
       y: start + space * (phone ? .63 : .66) + (Math.floor(i / 5) - 2) * 9 + Math.round(random(i, 7) * 2),
     })) : []
     drawSigns()
@@ -219,13 +206,10 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
       ctx.rect(x, top, 1, bottom - top)
     }
     ctx.clip()
-    ctx.fillStyle = dark ? '#000' : '#51423e'
+    ctx.fillStyle = dark ? '#000' : '#efdebb'
     ctx.fillRect(0, 0, width, height)
 
     const findRadius = running ? Math.max(0, (progress - .77) / .23) : 1
-    const rx = id === 'pip' ? 47 : id === 'swordsman' ? 27 : wide ? 103 : 56
-    const ry = id === 'swordsman' ? 27 : wide ? 72 : 58
-    const oldFind = previousRoute.at(-1)
     const near = (x: number, y: number, points: Point[], radius: number) =>
       points.some(point => (point.x - x) ** 2 + (point.y - y) ** 2 < radius ** 2)
     const isGrass = (x: number, y: number) => {
@@ -233,12 +217,14 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
       const nearRoute = near(x, y, trail, id === 'fox' ? 9 : 13) ||
         (running && near(x, y, receding, 13))
       const nearArm = opened > 0 && sidePaths.some(arm => near(x, y, arm, 13 * opened))
-      const nearFind = Math.hypot((x - find.x) / rx, (y - find.y) / ry) < findRadius
-      return !(nearRoute || nearArm || nearFind || distance(p, home) < 23 ||
-        (running && oldFind && back < .33 && distance(p, oldFind) < 28 * (1 - back * 2)))
+      const nearFind = pockets.some(({ point, rx, ry }) => clearingContains(x, y, point, rx * findRadius, ry * findRadius))
+      const oldFind = running && back < 1 && previousClearing.some(({ point, rx, ry }) =>
+        clearingContains(x, y, point, rx * (1 - back), ry * (1 - back)))
+      if (phone && Math.abs(x - home.x) < 27 && y >= home.y + 35 && y <= home.y + 83) return true
+      return !(nearRoute || nearArm || nearFind || oldFind || distance(p, home) < 23)
     }
-    if (ground) terrain(ctx, ground, width, height, isGrass)
-    const grass = dark ? ['#fff', '#a6a29e'] : ['#9aa65e', '#738047', '#bec681']
+    if (ground) terrain(ctx, ground, width, height, cleanTerrain(width, height, isGrass))
+    const grass = dark ? ['#fff', '#a6a29e'] : ['#b7cc6b', '#8da551', '#c5d77e']
     for (let x = 0; x < width; x += 2) {
       const r = random(x, 91)
       ctx.fillStyle = grass[Math.floor(r * grass.length)]!
@@ -247,7 +233,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     const destination = pipPosition()
     drawMeadow(ctx, width, groundTop, groundBottom, dark, (x, y) =>
       !isGrass(x, y) || Math.hypot(x - home.x, y - home.y) < 82 ||
-      Math.abs(x - find.x) < rx + 20 || Math.hypot(x - destination.x, y - destination.y) < 33 ||
+      Math.abs(x - clearing.point.x) < clearing.rx + 20 || Math.hypot(x - destination.x, y - destination.y) < 33 ||
       near(x, y, markers, 28))
     drawHouse(ctx, home, phone, dark)
     ctx.restore()
@@ -285,11 +271,11 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
       for (const point of holes.slice(0, Math.floor(progress * holes.length))) {
         const x = Math.round(point.x)
         const y = Math.round(point.y)
-        ctx.fillStyle = dark ? '#e2d8e1' : '#ba8a78'
+        ctx.fillStyle = dark ? '#e2d8e1' : '#b99468'
         ctx.fillRect(x - 3, y - 1, 7, 3)
         ctx.fillRect(x - 2, y - 2, 5, 5)
         ctx.fillRect(x + 4, y + 2, 1, 1)
-        ctx.fillStyle = dark ? '#121014' : '#3d2936'
+        ctx.fillStyle = dark ? '#121014' : '#705042'
         ctx.fillRect(x - 2, y - 1, 5, 3)
         ctx.fillRect(x - 1, y - 2, 2, 2)
       }
@@ -333,6 +319,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     running = false
     previousRoute = []
     reverseRoute = []
+    previousClearing = []
     while (reached < markers.length) reach()
     paint(performance.now())
     options.onFetched?.(id)
@@ -346,6 +333,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     skip()
     departedFrom = pipPosition()
     previousRoute = route
+    previousClearing = started ? pockets : []
     const end = previousRoute.at(-1)
     reverseRoute = end && distance(home, departedFrom) > 14
       ? [...previousRoute, ...trace([end, departedFrom])] : []

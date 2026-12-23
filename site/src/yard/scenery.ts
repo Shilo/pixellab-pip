@@ -45,7 +45,7 @@ export function drawMeadow(
       if (seed > .84) {
         drawTuft(ctx, x, y, dark)
       } else {
-        ctx.fillStyle = dark ? '#fff' : '#52683b'
+        ctx.fillStyle = dark ? '#fff' : '#65803f'
         ctx.fillRect(x, y - 6, 1, 6)
         ctx.fillRect(x - 2, y - 3, 2, 1)
         ctx.fillRect(x + 1, y - 4, 2, 1)
