@@ -57,7 +57,7 @@ export function placeSigns(signs: HTMLElement[], marks: Point[], obstacles: Rect
       sign.style.left = `${rect.x}px`
       sign.style.top = `${rect.y}px`
     }
-    return placed
+    return
   }
   // A fit can become impossible under an arbitrarily large user font override.
   // Keep the ordered list accessible below the drawing in that case.
@@ -65,5 +65,4 @@ export function placeSigns(signs: HTMLElement[], marks: Point[], obstacles: Rect
     sign.classList.add('sr')
     sign.style.top = `${height + i}px`
   }
-  return []
 }

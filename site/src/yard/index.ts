@@ -74,7 +74,6 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
   let departedFrom: Point = home
   let thresholds: number[] = []
   let markers: Point[] = []
-  let stopRects: Rect[] = []
   let reached = 0
   let animation = 0
   let clock = 0
@@ -173,7 +172,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     })
     stops.replaceChildren(...signs)
     const { pip, house, find } = artRects()
-    stopRects = placeSigns(signs, markers.map(p => ({ x: p.x * scale, y: p.y * scale })),
+    placeSigns(signs, markers.map(p => ({ x: p.x * scale, y: p.y * scale })),
       [...pip, house, ...find], width * scale, height * scale)
   }
 
@@ -400,7 +399,14 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
   }
 
   const yard: Yard = {
-    rects: () => ({ ...artRects(), stops: stopRects }),
+    rects() {
+      const origin = host.getBoundingClientRect()
+      const signs = [...stops.querySelectorAll('.yard-stop:not(.sr)')].map(sign => {
+        const box = sign.getBoundingClientRect()
+        return { x: box.left - origin.left, y: box.top - origin.top, width: box.width, height: box.height }
+      })
+      return { ...artRects(), stops: signs }
+    },
     exit: () => ({ x: exitX, scale }),
     pip() {
       const position = pipPosition()

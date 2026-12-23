@@ -20,14 +20,26 @@ export function makeTrail(
   const elbow = (x: number, y: number, toX: number, toY: number) => [at(x, y), at(toX, y), at(toX, toY)]
 
   if (phone) {
-    const lane = snap(width - 21)
-    const skirt = snap(bottom - 20)
-    const gate = snap(Math.min(skirt - 32, find.y + (id === 'swordsman' ? 42 : 70)))
-    if (id === 'pip') return gridTrace([
-      at(home.x, base), at(start, base), at(start, skirt), at(lane, skirt),
-      at(lane, base + 32), at(home.x + 32, base + 32), at(home.x + 32, base), at(home.x, base),
-    ])
-    return gridTrace([at(home.x, base), at(start, base), at(start, skirt), at(lane, skirt), at(lane, gate)])
+    const mid = snap(home.x + 28)
+    if (id === 'pip') {
+      const lane = snap(width - 32)
+      const skirt = snap(bottom - 39)
+      return gridTrace([
+        at(home.x, base), at(mid, base), at(mid, skirt), at(lane, skirt),
+        at(lane, 43), at(mid, 43), at(mid, base), at(home.x, base),
+      ])
+    }
+    if (id === 'fox') {
+      const skirt = snap(bottom - 24)
+      const lane = snap(width - 29)
+      return gridTrace([
+        at(home.x, base), at(start, base), at(start, skirt),
+        at(lane, skirt), at(lane, find.y + 52), at(end, find.y + 52),
+      ])
+    }
+    if (id === 'tileset') return gridTrace([at(home.x, base), at(end, base)])
+    const row = id === 'chest' ? find.y + 22 : id === 'aura' ? find.y + 26 : find.y
+    return gridTrace([...elbow(home.x, base, mid, row), at(end, row)])
   }
 
   if (id === 'pip') {
