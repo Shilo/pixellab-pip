@@ -46,7 +46,10 @@ function draw() {
     b.classList.toggle('is-done', state === 'done')
     b.querySelector<HTMLElement>('[data-t]')!.textContent = t(state === 'done' ? 'copy.done' : 'copy.button')
   }
-  for (const note of document.querySelectorAll<HTMLElement>('[data-copy-note]')) note.textContent = key ? t(key) : t(note.dataset.copyNote as WhisperKey)
+  for (const note of document.querySelectorAll<HTMLElement>('[data-copy-note]')) {
+    note.textContent = key ? t(key) : t(note.dataset.copyNote as WhisperKey)
+    note.classList.toggle('is-idle', !key)
+  }
   // After a failure, the help stands right above the selected prompt.
   const help = document.getElementById('prompt-help')!
   help.hidden = state !== 'failed'

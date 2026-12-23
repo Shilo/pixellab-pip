@@ -39,7 +39,7 @@
 
 .hero {
   display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 24px clamp(32px, 5vw, 96px); align-items: end;
-  max-width: 1680px; margin-inline: auto; padding: clamp(20px, 3vh, 48px) var(--side) clamp(28px, 4vh, 56px);
+  max-width: 1680px; margin-inline: auto; padding: clamp(12px, 2vh, 40px) var(--side) clamp(24px, 3.4vh, 56px);
 }
 .lead { max-width: 34em; }
 .do-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
@@ -49,11 +49,10 @@
 .hint { margin-top: 12px; font-size: 1rem; color: var(--ink-soft); }
 
 /* The words stand on the page. Pip's lawn starts under them. */
-.yard-over { max-width: 1680px; margin-inline: auto; padding: 0 var(--side) 18px; }
-.yard-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; }
-.yard-head h2 { white-space: nowrap; }
-.yard-head p { max-width: 50em; line-height: 1.4; text-wrap: pretty; }
-.yard-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 14px; }
+.yard-over { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; max-width: 1680px; margin-inline: auto; padding: 0 var(--side) 18px; }
+.yard-over h2 { white-space: nowrap; }
+.yard-note { flex: 1; min-width: min(100%, 30em); line-height: 1.4; text-wrap: pretty; }
+.yard-ask { display: flex; flex: 1 0 100%; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 10px; }
 .yard-ask > span { font: 400 var(--small)/1 var(--pixel-small); margin-inline-end: 4px; }
 .yard-stage { position: relative; color: var(--lawn-ink); }
 .word {
@@ -75,8 +74,12 @@
 
 @media (width < 900px) {
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: 14px; }
-  .yard-head p { font-size: 1rem; }
-  .yard-ask { gap: 11px 12px; }
+  /* Phones: the words lie right above the lawn, the note is its caption. */
+  .yard { display: flex; flex-direction: column; }
+  .yard-over { display: contents; }
+  .yard-over > * { margin-inline: var(--side); }
+  .yard-ask { flex: none; gap: 11px 12px; margin-block: 10px 6px; }
+  .yard-note { order: 3; flex: none; min-width: 0; padding-top: 14px; font-size: 1rem; }
   .yard-stop { font-size: 0.875rem; }
 }
 @media (max-width: 599px) {
@@ -89,11 +92,13 @@
   .sky { margin-top: 8px; }
   .tag { padding-top: 8px; }
   .tag::before { height: 11px; }
-  .hero { padding-top: 6px; gap: 14px; }
+  .hero { padding: 6px var(--side) 22px; gap: 14px; }
   .lead { font-size: 1rem; line-height: 1.45; }
   .do-row { margin-top: 12px; }
   .hint { margin-top: 10px; font-size: 0.9375rem; line-height: 1.4; }
-  .word { padding-inline: 10px; }
+  /* The lead has just said it. The line comes back with news after the copy. */
+  .hero .hint.is-idle { display: none; }
+  .word { padding-inline: 8px; }
   .button-main { width: calc(100% - 2 * var(--px)); }
 }
 /* Very narrow: the globe alone opens the languages. Its name for screen readers stays. */
@@ -101,4 +106,6 @@
   .tag-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (width < 900px) { :root { --h1: 37.333px; --big: 74.667px; } }
+/* English is short. Longer languages get this size on wide screens only. */
+@media (width >= 1200px) { :root:lang(en) { --h1: 74.667px; } }
 @media (width >= 1700px) { :root { --h1: 74.667px; } }

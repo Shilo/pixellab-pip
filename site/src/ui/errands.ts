@@ -9,15 +9,13 @@ import { onTheme, theme } from './theme'
 
 const still = matchMedia('(prefers-reduced-motion: reduce)')
 const first: ErrandId = 'aura'
-const order: ErrandId[] = ['aura', 'chest', 'swordsman', 'fox', 'tileset', 'pip']
+const order: ErrandId[] = ['aura', 'fox', 'chest', 'swordsman', 'tileset', 'pip']
 
 export const errandsHtml = `
   <section class="yard" aria-labelledby="yard-title">
     <div class="yard-over">
-      <div class="yard-head">
-        <h2 id="yard-title" ${text('yard.title')}></h2>
-        <p ${text('yard.note')}></p>
-      </div>
+      <h2 id="yard-title" ${text('yard.title')}></h2>
+      <p class="yard-note" ${text('yard.note')}></p>
       <div class="yard-ask" role="group" aria-labelledby="yard-ask">
         <span id="yard-ask" ${text('yard.ask')}></span>
         ${order.map(id => `<button type="button" class="word" data-word="${id}" aria-pressed="${id === first}" ${text(`yard.words.${id}` as WhisperKey)}></button>`).join('')}

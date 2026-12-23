@@ -39,6 +39,7 @@ code { font: 600 0.9375rem/1.4 ui-monospace, 'Cascadia Mono', Consolas, Menlo, m
 .command, .come { padding-top: 120px; }
 .command { min-height: 680px; }
 #drop { min-height: 760px; }
+#speak { min-height: 600px; }
 .command-word { margin-bottom: 14px; font: 400 var(--big)/1 var(--pixel); color: var(--act); }
 .command h2, .come h2 { margin-bottom: 14px; }
 .command-say { max-width: 43rem; }
@@ -54,7 +55,7 @@ code { font: 600 0.9375rem/1.4 ui-monospace, 'Cascadia Mono', Consolas, Menlo, m
 .ask-reply .word { min-width: 64px; }
 .ask-after { min-height: 3.1em; }
 
-.hands-off { display: grid; gap: 22px; }
+.hands-off { display: grid; gap: 22px; margin-top: 24px; }
 .hands-off dt { margin-bottom: 4px; font: 400 var(--small)/1 var(--pixel-small); }
 .hands-off + p { margin-top: 24px; }
 
@@ -81,7 +82,7 @@ code { font: 600 0.9375rem/1.4 ui-monospace, 'Cascadia Mono', Consolas, Menlo, m
 #copy-commands { margin-top: 15px; }
 .come-commands .small { margin-top: 12px; }
 
-.foot { padding-block: 40px 120px; }
+.foot { padding-block: 40px 56px; }
 .foot ul { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 12px; }
 .foot a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; font-weight: 700; }
 .foot a:hover { color: var(--act); }
@@ -100,10 +101,11 @@ code { font: 600 0.9375rem/1.4 ui-monospace, 'Cascadia Mono', Consolas, Menlo, m
   html { scroll-padding-bottom: 90px; }
   /* Phones: a band of the meadow above each command. */
   .scene { position: static; width: auto; height: 224px; margin-inline: calc(var(--side) * -1); }
-  .command, .come, #drop { min-height: 0; padding-top: 48px; }
-  .scene[data-scene='home'] { margin-top: 48px; }
+  .command, .come, #drop, #speak { min-height: 0; padding-top: 48px; }
+  .scene[data-scene='home'] { display: none; }
   .command-word { margin-top: 20px; }
   .come { padding-bottom: 0; }
+  .foot { padding-bottom: 120px; }
   .bar { inset: auto 0 0; border-bottom: 0; border-top: var(--px) solid var(--collar); padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
   .bar[inert] { translate: 0 110%; }
   .bar-name { display: none; }

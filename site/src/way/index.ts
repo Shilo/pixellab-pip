@@ -111,7 +111,8 @@ export function startWay(yard: Yard) {
     el.style.top = `${y * scale}px`
   }
   const spot = () => {
-    const p = scenes[at ? stops.indexOf(at) : 0]!.pip
+    // Phones have his door in the scene before.
+    const { pip: p } = scenes[at ? stops.indexOf(at) : 0] ?? scenes.at(-1)!
     put(pip, p.x - 17, p.y - 27)
   }
 
@@ -123,7 +124,7 @@ export function startWay(yard: Yard) {
     width = Math.ceil((phone ? box.width : meadowWidth()) / scale)
     height = Math.ceil(box.height / scale)
     scenes = layScenes(
-      [...root.querySelectorAll('.scene')].map(el => {
+      [...root.querySelectorAll<HTMLElement>('.scene')].filter(el => el.offsetHeight).map(el => {
         const r = el.getBoundingClientRect()
         return { top: Math.round((r.top - box.top) / scale), height: Math.round(r.height / scale) }
       }),

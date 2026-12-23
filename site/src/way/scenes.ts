@@ -28,7 +28,7 @@ const around = (points: Point[], size: number): Box => {
   return { x, y, width: Math.max(...points.map(p => p.x)) + size - x, height: Math.max(...points.map(p => p.y)) + size - y }
 }
 
-/** All numbers are native pixels. Wide: one meadow beside the text. Phone: a band of it above each command. */
+/** All numbers are native pixels. Wide: one meadow beside the text. Phone: a band of it above each command, the last one with the door. */
 export function layScenes(boxes: { top: number; height: number }[], width: number, phone: boolean): Scene[] {
   const roomy = width >= 148
   return boxes.map(({ top, height }, i) => {
@@ -52,7 +52,7 @@ export function layScenes(boxes: { top: number; height: number }[], width: numbe
       } else {
         const [a, b] = [mid(width * 0.12), mid(width * 0.8)]
         const center = (a + b) / 2
-        const tall = roomy ? 96 : 128
+        const tall = roomy ? 112 : 144
         scene.pip = { x: mid(center), y }
         grow(roomy ? [[-34, 0], [2, 0], [-16, 31]] : [[-16, 0], [-16, 32], [-16, 64]], center, y + 40)
         scene.paths = [a, b].map(x => trace([scene.pip, { x, y: y + 16 }, { x, y: y + tall }, { x: scene.pip.x, y: y + tall + 32 }]))
@@ -62,16 +62,16 @@ export function layScenes(boxes: { top: number; height: number }[], width: numbe
       const list: [number, number][] = phone ? (two ? [[0, 0], [64, 0]] : [[0, 0]]) : two ? [[0, 0], [64, 0], [0, 64], [64, 64]] : [[0, 0], [0, 64]]
       const across = two ? 128 : 64
       if (!phone) scene.pip = { x: right, y }
-      const box = around(grow(list, phone ? width - across - 4 : (width - 10 - across) / 2, phone ? y - 32 : y + 40), 64)
-      scene.pockets = [{ x: box.x + box.width / 2, y: box.y + box.height / 2, rx: box.width / 2 + (phone ? 12 : 14), ry: box.height / 2 + 14 }]
+      const box = around(grow(list, phone ? width - across - 4 : (width - 18 - across) / 2, phone ? y - 32 : y + 40), 64)
+      scene.pockets = [{ x: box.x + box.width / 2, y: box.y + box.height / 2, rx: box.width / 2 + (phone ? 12 : 20), ry: box.height / 2 + 14 }]
       scene.paths = [trace([scene.pip, { x: box.x + box.width / 2, y: box.y + box.height / 2 }])]
     } else if (name === 'speak') {
       scene.pip = { x: phone ? mid(width / 2) : left, y }
       scene.pockets = [{ x: scene.pip.x + 14, y, rx: 44, ry: 34 }]
-    } else if (name === 'come') {
+    } else if (name === 'come' && !phone) {
       // As close to the text as he gets. The grass opens there.
-      scene.pip = { x: mid(phone ? width / 2 : width - 42), y }
-      scene.pockets = [{ x: scene.pip.x + (phone ? 0 : 14), y, rx: 40, ry: 34 }]
+      scene.pip = { x: mid(width - 42), y }
+      scene.pockets = [{ x: scene.pip.x + 14, y, rx: 40, ry: 34 }]
     } else {
       scene.pip = { x: Math.max(88, right), y }
       const house = { x: Math.max(3, scene.pip.x - 108), y: y - 12, width: 44, height: 40 }
