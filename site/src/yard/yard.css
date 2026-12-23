@@ -33,6 +33,18 @@
   max-inline-size: min(24%, 11rem);
   text-align: center;
   overflow-wrap: anywhere;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: .3em;
+}
+
+.yard-stop > span { min-inline-size: 0; }
+.yard-stops.has-step-numbers { counter-reset: yard-step; }
+.has-step-numbers > .yard-stop::before {
+  counter-increment: yard-step;
+  content: counter(yard-step);
+  flex: none;
 }
 
 .yard-stop:not(.is-reached) {

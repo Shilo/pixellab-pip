@@ -169,9 +169,12 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
       stop.className = 'yard-stop'
       stop.classList.toggle('is-reached', index < reached)
       stop.dataset.where = errandById[id].stops[index]!.where
-      stop.textContent = options.stopLabel(id, index)
+      const label = document.createElement('span')
+      label.textContent = options.stopLabel(id, index)
+      stop.append(label)
       return stop
     })
+    stops.classList.toggle('has-step-numbers', signs.length > 1)
     stops.replaceChildren(...signs)
     const { pip, house, find } = artRects()
     const upper = Array.from({ length: width }, (_, x) => (12 + edgeRipple(x)) * scale)
