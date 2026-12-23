@@ -89,7 +89,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     deviceScale = Math.max(1, Math.round((phone ? 2 : 3) * ratio))
     scale = deviceScale / ratio
     const { top, bottom } = options.insets()
-    const target = phone ? Math.max(620, top + bottom + 356) : Math.max(615, top + bottom + 436)
+    const target = phone ? Math.max(772, top + bottom + 505) : Math.max(615, top + bottom + 436)
     width = Math.floor(hostWidth / scale)
     wide = !phone && width >= 425
     height = Math.ceil(target / scale)
@@ -108,13 +108,13 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     const space = end - start
     home = {
       x: phone ? Math.round(width * .18) : Math.max(110, Math.round(width * .17)),
-      y: start + Math.round(space * (phone ? .24 : .44)),
+      y: start + (phone ? 35 : Math.round(space * .44)),
     }
     const findTop = id === 'chest' ? (wide ? 53 : 73) : id === 'aura' && wide ? 73 : 60
     const findX = phone ? Math.min(width - 70, width * .63) : width - (wide ? 143 : 84)
     find = id === 'pip' ? home : {
       x: Math.round(findX),
-      y: start + Math.max(findTop, Math.round(space * (phone ? .30 : .47))),
+      y: start + (phone ? id === 'chest' ? 128 : id === 'fox' ? 121 : 108 : Math.max(findTop, Math.round(space * .47))),
     }
     const bounds: Record<ErrandId, [number, number, number, number]> = wide ? {
       aura: [0, 0, 133, 77],
@@ -136,17 +136,15 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     const pocket = (px: number, py: number, prx: number, pry: number) => ({
       point: { x: find.x + px, y: find.y + py }, rx: prx, ry: pry,
     })
-    pockets = phone && id === 'aura' ? [pocket(0, -7, 46, 44), pocket(-33, 42, 44, 43)] :
-      phone && id === 'chest' ? [pocket(0, -33, 46, 43), pocket(0, 29, 59, 46)] : [clearing]
+    pockets = phone && id === 'aura' ? [pocket(0, -5, 46, 45), pocket(0, 53, 46, 45)] :
+      phone && id === 'chest' ? [pocket(0, -33, 46, 43), pocket(0, 29, 59, 46)] :
+      !phone && id === 'swordsman' ? [pocket(0, 0, 78, 27), pocket(0, 0, 29, 77)] : [clearing]
     route = makeTrail(id, home, find, width, start, end, phone)
     thresholds = errandById[id].stops.map((_, i, steps) =>
       Math.round((route.length - 1) * (i + 1) / (steps.length + 1)))
     markers = thresholds.map(index => route[index]!)
     sidePaths = id === 'swordsman' ? arms(find) : []
-    holes = id === 'fox' ? Array.from({ length: 25 }, (_, i) => ({
-      x: (phone ? width * .47 : (home.x + (route.at(-1)?.x ?? find.x)) / 2) + (i % 5 - 2) * (phone ? 10 : 13) + (Math.floor(i / 5) % 2) * 3,
-      y: start + space * (phone ? .63 : .66) + (Math.floor(i / 5) - 2) * 9 + Math.round(random(i, 7) * 2),
-    })) : []
+    holes = id === 'fox' ? foxHoles() : []
     drawSigns()
     paint(performance.now())
   }
@@ -157,7 +155,8 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
       stop.className = 'yard-stop'
       stop.classList.toggle('is-reached', index < reached)
       stop.dataset.where = errandById[id].stops[index]!.where
-      stop.style.left = `${point.x * scale}px`
+      const edge = width * (phone ? .16 : .12)
+      stop.style.left = `${Math.max(edge, Math.min(width - edge, point.x)) * scale}px`
       stop.style.top = `${point.y * scale}px`
       stop.textContent = options.stopLabel(id, index)
       return stop
@@ -171,9 +170,28 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
       y: Math.min(groundBottom - 52, find.y + (id === 'aura' && wide ? 62 : 36)),
     }
     if (id === 'aura' || id === 'swordsman') {
-      return { x: Math.round(width * .83), y: Math.min(groundBottom - 31, find.y + 72) }
+      return { x: Math.round(width * .83), y: Math.min(groundBottom - 31, find.y + (id === 'aura' ? 116 : 72)) }
     }
     return home
+  }
+
+  function foxHoles(): Point[] {
+    const landing = arrivalPosition()
+    const path = route.flatMap((point, i) => {
+      const next = route[i + 1]
+      if (!next || i % 4) return []
+      const dx = Math.sign(next.x - point.x)
+      const dy = Math.sign(next.y - point.y)
+      return [-6, 6].flatMap(edge => {
+        const spot = { x: point.x + dy * edge, y: point.y - dx * edge }
+        const nearPip = [home, landing].some(p => Math.abs(spot.x - p.x) < 23 && Math.abs(spot.y - p.y) < 34)
+        const nearSign = markers.some(p => Math.abs(spot.x - p.x) < 21 && spot.y >= p.y && spot.y < p.y + 22)
+        const nearArt = Math.abs(spot.x - find.x) < (phone ? 48 : 88) && Math.abs(spot.y - find.y) < 60
+        return nearPip || nearSign || nearArt || spot.x < 4 ? [] : [spot]
+      })
+    })
+    const count = Math.min(25, path.length)
+    return Array.from({ length: count }, (_, i) => path[Math.floor(i * path.length / count)]!)
   }
 
   function pipPosition(): Point {
@@ -220,7 +238,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
       const nearFind = pockets.some(({ point, rx, ry }) => clearingContains(x, y, point, rx * findRadius, ry * findRadius))
       const oldFind = running && back < 1 && previousClearing.some(({ point, rx, ry }) =>
         clearingContains(x, y, point, rx * (1 - back), ry * (1 - back)))
-      if (phone && Math.abs(x - home.x) < 27 && y >= home.y + 35 && y <= home.y + 83) return true
+      if (phone && x >= home.x + 25 && x <= home.x + 80 && Math.abs(y - home.y) < 25) return true
       return !(nearRoute || nearArm || nearFind || oldFind || distance(p, home) < 23)
     }
     if (ground) terrain(ctx, ground, width, height, cleanTerrain(width, height, isGrass))
@@ -232,7 +250,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     }
     const destination = pipPosition()
     drawMeadow(ctx, width, groundTop, groundBottom, dark, (x, y) =>
-      !isGrass(x, y) || Math.hypot(x - home.x, y - home.y) < 82 ||
+      !isGrass(x, y) || near(x, y, route, 20) || Math.hypot(x - home.x, y - home.y) < 82 ||
       Math.abs(x - clearing.point.x) < clearing.rx + 20 || Math.hypot(x - destination.x, y - destination.y) < 33 ||
       near(x, y, markers, 28))
     drawHouse(ctx, home, phone, dark)

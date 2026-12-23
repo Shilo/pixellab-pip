@@ -11,7 +11,7 @@ function gridTrace(vertices: Point[]) {
 export function makeTrail(
   id: ErrandId, home: Point, find: Point, width: number, top: number, bottom: number, phone: boolean,
 ) {
-  const start = snap(home.x + (phone ? 47 : 0))
+  const start = snap(phone ? 8 : home.x)
   const base = snap(home.y + (phone ? 24 : 31))
   const end = snap(find.x - 20)
   const high = snap(Math.max(top + 20, home.y - 36))
@@ -20,15 +20,14 @@ export function makeTrail(
   const elbow = (x: number, y: number, toX: number, toY: number) => [at(x, y), at(toX, y), at(toX, toY)]
 
   if (phone) {
-    const lane = snap(Math.max(start + 32, width - 26))
-    const skirt = snap(bottom - 23)
-    const gate = snap(Math.min(skirt - 32, find.y + (id === 'swordsman' ? 37 : 63)))
+    const lane = snap(width - 21)
+    const skirt = snap(bottom - 20)
+    const gate = snap(Math.min(skirt - 32, find.y + (id === 'swordsman' ? 42 : 70)))
     if (id === 'pip') return gridTrace([
-      at(start, base), at(lane, base), at(lane, skirt), at(start, skirt), at(start, base),
+      at(home.x, base), at(start, base), at(start, skirt), at(lane, skirt),
+      at(lane, base + 32), at(home.x + 32, base + 32), at(home.x + 32, base), at(home.x, base),
     ])
-    if (id === 'tileset') return gridTrace([at(start, base), at(start, gate)])
-    const turn = id === 'chest' ? snap(base + 32) : skirt
-    return gridTrace([at(start, base), at(start, turn), at(lane, turn), at(lane, gate)])
+    return gridTrace([at(home.x, base), at(start, base), at(start, skirt), at(lane, skirt), at(lane, gate)])
   }
 
   if (id === 'pip') {
@@ -55,7 +54,8 @@ export function makeTrail(
   if (id === 'swordsman') {
     return gridTrace([...elbow(start, base, snap((start + end) / 2), find.y), at(find.x, find.y)])
   }
-  return gridTrace([...elbow(start, base, snap((start + end) / 2), low), at(end, low)])
+  const foxRow = snap(low - 16)
+  return gridTrace([...elbow(start, base, snap((start + end) / 2), foxRow), at(end, foxRow)])
 }
 
 export function arms(find: Point) {
