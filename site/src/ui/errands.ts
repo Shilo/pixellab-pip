@@ -1,13 +1,14 @@
 import type { WhisperKey } from 'whisper-i18n'
 import { t, whisper } from '../i18n'
 import { createYard } from '../yard'
-import { errands } from '../yard/errands'
 import type { ErrandId } from '../yard/types'
+import { showRecord } from './record'
 import { text } from './text'
 import { onTheme, theme } from './theme'
 
 const still = matchMedia('(prefers-reduced-motion: reduce)')
 const first: ErrandId = 'aura'
+const order: ErrandId[] = ['aura', 'chest', 'swordsman', 'fox', 'tileset', 'pip']
 
 export const errandsHtml = `
   <section class="yard" aria-labelledby="yard-title">
@@ -18,7 +19,7 @@ export const errandsHtml = `
     </div>
     <div class="yard-ask" role="group" aria-labelledby="yard-ask">
       <span id="yard-ask" ${text('yard.ask')}></span>
-      ${errands.map(e => `<button type="button" class="word" data-word="${e.id}" aria-pressed="${e.id === first}" ${text(`yard.words.${e.id}` as WhisperKey)}></button>`).join('')}
+      ${order.map(id => `<button type="button" class="word" data-word="${id}" aria-pressed="${id === first}" ${text(`yard.words.${id}` as WhisperKey)}></button>`).join('')}
     </div>
   </section>`
 
@@ -30,6 +31,7 @@ export function startErrands() {
     theme: theme(),
     still: still.matches,
     stopLabel: (id, n) => t(`yard.stops.${id}.${'abc'[n]}` as WhisperKey),
+    onFetched: showRecord,
     insets: () => (wide.matches ? { top: head.offsetHeight + ask.offsetHeight, bottom: 0 } : { top: head.offsetHeight, bottom: ask.offsetHeight }),
   })
   yard.run(first, true)

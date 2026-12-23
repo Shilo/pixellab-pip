@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 
 // The site shows the install texts exactly as the docs have them. If a heading moves, the build stops here.
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n')
@@ -13,7 +13,21 @@ const readme = read('README.md')
 const guide = read('docs/install.md')
 const agent = (name: string) => block(guide, `<summary><strong>${name}</strong></summary>`)
 
+// The brand's own files, under fixed names that other sites and phones can ask for.
+const brandFiles: Plugin = {
+  name: 'brand-files',
+  apply: 'build',
+  generateBundle() {
+    for (const [fileName, from] of [
+      ['og.png', 'og.png'],
+      ['touch-icon.png', 'pixellab-pip-logo-256.png'],
+    ])
+      this.emitFile({ type: 'asset', fileName, source: readFileSync(new URL(`../docs/brand/${from}`, import.meta.url)) })
+  },
+}
+
 export default defineConfig({
+  plugins: [brandFiles],
   // Relative paths: the built site works under any folder.
   base: './',
   // The art comes straight from ../docs/showcase, so the repo holds it once.

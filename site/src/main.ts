@@ -1,12 +1,15 @@
 import './styles/base.css'
 import './styles/first.css'
-import { language } from './i18n'
+import './styles/rest.css'
+import { language, t, whisper } from './i18n'
+import { comeHtml, footHtml, startCome } from './ui/come'
+import { commandsHtml, startCommands } from './ui/commands'
 import { copyButton, startCopy } from './ui/copy'
-import { startErrands, errandsHtml } from './ui/errands'
+import { errandsHtml, startErrands } from './ui/errands'
 import { icon } from './ui/icons'
 import { languageMenu, startLanguageMenu } from './ui/language'
-import { attr, fillTexts, text } from './ui/text'
-import { t, whisper } from './i18n'
+import { recordHtml, startRecord } from './ui/record'
+import { fillTexts, text } from './ui/text'
 import { onTheme, theme, toggleTheme } from './ui/theme'
 
 const page = `
@@ -29,7 +32,12 @@ const page = `
       </div>
     </section>
     ${errandsHtml}
+    ${recordHtml}
+    ${commandsHtml}
+    ${comeHtml}
   </main>
+  ${footHtml}
+  <div class="bar" id="bar" inert><span class="bar-name" translate="no">PixelLab Pip</span>${copyButton()}</div>
   <p class="sr" id="copy-live" role="status"></p>`
 
 await language.init({ fallback: 'en' })
@@ -50,5 +58,16 @@ head()
 
 startLanguageMenu()
 startCopy()
+startRecord()
 startErrands()
-void attr
+startCommands()
+startCome()
+
+// The slim bar carries the main action while neither of the two large buttons is on the screen.
+const bar = document.getElementById('bar')!
+const seen = new Set<Element>()
+const watch = new IntersectionObserver(entries => {
+  for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)
+  bar.inert = seen.size > 0
+})
+document.querySelectorAll('.button-main').forEach(b => watch.observe(b))

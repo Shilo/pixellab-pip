@@ -40,13 +40,173 @@
       "pip": "yourself"
     },
     "stops": {
-      "aura": { "a": "Draw 16 auras", "b": "Make each one move", "c": "Pack the frames" },
-      "chest": { "a": "Draw 64 items", "b": "Remove the background" },
-      "swordsman": { "a": "Draw him from all sides", "b": "Make him walk", "c": "Pack the walk sheet" },
-      "fox": { "a": "Draw 25 animals, one by one", "b": "Cut each to 8 colors", "c": "Pack the sheet" },
-      "tileset": { "a": "Draw 16 tiles that fit together" },
-      "pip": { "a": "Draw a puppy", "b": "Make him pant", "c": "Trim the edges" }
+      "aura": {
+        "a": "Draw 16 auras",
+        "b": "Make each one move",
+        "c": "Pack the frames"
+      },
+      "chest": {
+        "a": "Draw 64 items",
+        "b": "Remove the background"
+      },
+      "swordsman": {
+        "a": "Draw him from all sides",
+        "b": "Make him walk",
+        "c": "Pack the walk sheet"
+      },
+      "fox": {
+        "a": "Draw 25 animals, one by one",
+        "b": "Cut to 8 colors and pack"
+      },
+      "tileset": {
+        "a": "Draw 16 tiles that fit together"
+      },
+      "pip": {
+        "a": "Draw a puppy",
+        "b": "Make him pant",
+        "c": "Trim the edges"
+      }
     },
     "back": "Pip is back with {thing}."
+  },
+  "record": {
+    "title": "The record of this errand",
+    "asked": "What was asked",
+    "verbatim": "Word for word, as it was typed.",
+    "summary": "The original words were not kept. This is the summary in the repo.",
+    "did": "What Pip did",
+    "paid": "By PixelLab, for credits",
+    "free": "On the computer, free",
+    "got": "What he brought back",
+    "steps": {
+      "aura": {
+        "a": "He asked PixelLab to draw 16 auras in one go.",
+        "b": "He asked PixelLab to bring each aura to life. That made 16 more jobs.",
+        "c": "He put all the frames together into one moving picture."
+      },
+      "chest": {
+        "a": "He asked PixelLab for one sheet with 64 items.",
+        "b": "He asked PixelLab to take the background away, so the items are ready for a game."
+      },
+      "swordsman": {
+        "a": "He asked PixelLab to draw the swordsman from all sides.",
+        "b": "He asked PixelLab to make him walk in four directions.",
+        "c": "He packed the steps into a sheet that RPG Maker MZ can read."
+      },
+      "fox": {
+        "a": "He asked PixelLab for 25 animals, with one job for each.",
+        "b": "He cut each animal to 8 colors and put them all on one sheet."
+      },
+      "tileset": {
+        "a": "He asked PixelLab for dirt, grass and the edges between them. One job, and it was ready to use."
+      },
+      "pip": {
+        "a": "He asked PixelLab to draw a puppy from a written description.",
+        "b": "He asked PixelLab to make the puppy pant, in a loop.",
+        "c": "He trimmed the empty edges. The result is the Pip on this page."
+      }
+    },
+    "result": {
+      "aura": "16 moving auras of 64 by 64 pixels.",
+      "chest": "64 items of 32 by 32 pixels. The chest is one of them.",
+      "swordsman": "One walk sheet: four directions, three poses each.",
+      "fox": "25 animal faces of 16 by 16 pixels.",
+      "tileset": "16 tiles of 16 by 16 pixels. Together they draw a meadow of any shape. This page draws its lawn the same way, with another set from the showcase.",
+      "pip": "Himself: 34 by 54 pixels, 9 frames."
+    },
+    "alt": {
+      "aura": "16 fantasy auras in four rows",
+      "chest": "64 fantasy items in eight rows",
+      "swordsman": "Swordsman with red hair in 12 walking poses",
+      "fox": "25 animal faces in five rows",
+      "tileset": "16 tiles of dirt and grass",
+      "pip": "Pip, a small corgi with a blue collar"
+    },
+    "savePiece": {
+      "chest": "Save the chest",
+      "fox": "Save the fox"
+    },
+    "save": "Save the file",
+    "license": "Free to use, in games you sell too. PixelLab's terms still apply.",
+    "licenseLink": "Art license",
+    "calls": "The exact calls, for the curious",
+    "times": "{count} times",
+    "blueprint": "Open the blueprint, the file that can repeat this errand",
+    "docs": "Read the full story"
+  },
+  "stay": {
+    "word": "Stay.",
+    "title": "He asks before he spends.",
+    "body": "Before the first paid job, Pip shows you every PixelLab call he plans, the words he will send, and a rough cost. Then he waits for your yes.",
+    "example": "An example of his message",
+    "ask": "Approve this PixelLab run?",
+    "cost": "About 5 generations",
+    "one": "stout dwarf blacksmith, flat pixel art, leather apron",
+    "oneNote": "48 pixels, seen from the side, about 2 generations",
+    "two": "walk",
+    "twoNote": "one direction, about 3 generations",
+    "yes": "yes",
+    "no": "no",
+    "auto": "auto",
+    "reply": "Your answer",
+    "afterYes": "He runs the whole plan and does not ask again for this job.",
+    "afterNo": "He stops. Nothing is spent.",
+    "afterAuto": "He runs this job, and later jobs too, without asking. He still shows the plan first.",
+    "before": "Try an answer. Nothing runs on this page."
+  },
+  "leave": {
+    "word": "Leave it.",
+    "title": "Some things are not his to touch.",
+    "secret": "Your PixelLab secret",
+    "secretBody": "He never needs it in the chat. He is told not to read it out or print it.",
+    "assets": "Your art on PixelLab",
+    "assetsBody": "He is told not to delete or replace your characters, animations and tilesets unless you say yes.",
+    "truth": "The truth",
+    "truthBody": "If he drew something himself, he says so. If a result failed, he says that too.",
+    "careful": "AI agents can make mistakes. Check what you approve, and keep an eye on your credits."
+  },
+  "drop": {
+    "word": "Drop it.",
+    "title": "What he brings back is yours.",
+    "body": "Everything lands in one folder in your project: the art, the exact words that were sent, and what it cost. He can also pack frames into sprite sheets for Aseprite or Godot, and GIFs.",
+    "files": "Real files from the ice aura errand",
+    "sheet": "the 16 auras, still",
+    "gif": "the 16 auras, moving",
+    "blueprint": "the recipe, to run the job again"
+  },
+  "speak": {
+    "word": "Speak!",
+    "title": "He understands your language, and he barks when he is done.",
+    "body": "Ask in the language you think in, and Pip answers in it. When a PixelLab job is finished, he barks. You can turn that off.",
+    "button": "Hear the bark",
+    "alt": "Pip pants happily"
+  },
+  "come": {
+    "word": "Come!",
+    "title": "Call him into your project.",
+    "body": "Copy this, paste it into your coding agent, and it installs Pip in the way that fits your setup.",
+    "prompt": "The install prompt",
+    "commands": "Or type the commands yourself",
+    "agent": "Your coding agent",
+    "other": "Another agent",
+    "copyCommands": "Copy these commands",
+    "web": "Claude Code on the web needs its own steps.",
+    "webLink": "Read them in the guide",
+    "guide": "All agents, updates and removal: the full guide",
+    "setup": "Then say",
+    "setupBody": "He connects your PixelLab account and shows every change before he makes it.",
+    "need": "What you need",
+    "needAgent": "A coding agent that can use Agent Skills, such as Claude Code, Codex, Cursor or Gemini CLI.",
+    "needAccount": "A PixelLab account. Making art uses your PixelLab credits.",
+    "needFree": "Pip himself is free and open source."
+  },
+  "foot": {
+    "unofficial": "PixelLab Pip is unofficial. PixelLab does not make it or endorse it.",
+    "docs": "Documentation",
+    "showcase": "More showcase art",
+    "artLicense": "Art license",
+    "terms": "Terms & privacy",
+    "source": "Source on GitHub",
+    "issues": "Report a problem"
   }
 }
