@@ -5,6 +5,7 @@ import pipStill from '../../../docs/showcase/pip/pip.png?url'
 import { errandById } from './errands'
 import { showFind } from './finds'
 import { frameAt, loadGif, loadImage } from './images'
+import { arrival, crossing, departure, drawPuff, drawRustle, returning, trailProgress } from './motion'
 import { blades, distance, random, terrain, trace } from './terrain'
 import type { Point } from './terrain'
 import type { ErrandId, Yard, YardOptions } from './types'
@@ -57,12 +58,20 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
   let home: Point = { x: 0, y: 0 }
   let find: Point = home
   let route: Point[] = []
+  let previousRoute: Point[] = []
+  let reverseRoute: Point[] = []
+  let departedFrom: Point = home
+  let thresholds: number[] = []
   let markers: Point[] = []
   let reached = 0
   let animation = 0
   let clock = 0
   let elapsed = 0
   let lastPaint = 0
+  let running = false
+  let runTime = 0
+  let found = false
+  let started = false
 
   const resize = new ResizeObserver(refresh)
   const intersection = new IntersectionObserver(([entry]) => {
@@ -73,7 +82,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
   function refresh() {
     if (destroyed || host.clientWidth < 1) return
     const hostWidth = host.clientWidth
-    phone = hostWidth < 700
+    phone = hostWidth < 900
     const ratio = window.devicePixelRatio || 1
     deviceScale = Math.max(1, Math.round((phone ? 2 : 3) * ratio))
     scale = deviceScale / ratio
@@ -93,21 +102,24 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     const end = height - Math.ceil(bottom / scale)
     const space = end - start
     home = { x: phone ? Math.round(width * .19) : Math.round(width * .11), y: start + Math.round(space * (phone ? .22 : .51)) }
-    find = { x: Math.round(width * (phone ? .65 : .77)), y: start + Math.round(space * (phone ? .32 : .48)) }
+    const findTop = id === 'chest' ? 76 : id === 'fox' ? 69 : id === 'aura' && !phone ? 69 : 55
+    find = { x: Math.round(width * (phone ? .62 : .77)), y: start + Math.max(findTop, Math.round(space * (phone ? .32 : .48))) }
     const offsets = profile[id]
     markers = offsets.map((offset, i) => {
       const fraction = (i + 1) / (offsets.length + 1)
       if (phone) return {
-        x: Math.round(width * (0.26 + 0.53 * fraction + offset * .35)),
-        y: Math.round(start + space * (0.54 + Math.sin(Math.PI * fraction) * .23 + offset * .16)),
+        x: Math.round(width * (0.10 + 0.82 * fraction + offset * .12)),
+        y: Math.round(start + space * (0.52 + Math.sin(Math.PI * fraction) ** 4 * .29 + offset * .16)),
       }
       return { x: Math.round(width * (.21 + .43 * fraction)), y: Math.round(start + space * (.51 + offset * .55)) }
     })
+    const landing = arrivalPosition()
     route = trace([
       { x: home.x, y: home.y + 31 },
       ...markers,
-      { x: find.x - (phone ? 9 : 55), y: find.y + 35 },
+      { x: landing.x, y: Math.min(end - 7, landing.y + (id === 'pip' && !phone ? 48 : 24)) },
     ])
+    thresholds = markers.map(marker => route.findIndex(point => distance(point, marker) < 2.2))
     drawSigns()
     paint(performance.now())
   }
@@ -125,19 +137,41 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     }))
   }
 
+  function arrivalPosition(): Point {
+    if (id === 'pip') return find
+    return phone
+      ? { x: Math.round(width * .18), y: find.y + 41 }
+      : { x: find.x - 105, y: find.y + 47 }
+  }
+
+  function pipPosition(): Point {
+    return found || id === 'pip' ? arrivalPosition() : home
+  }
+
+  function forwardTime() {
+    return runTime - departure - (reverseRoute.length ? returning : 0)
+  }
+
   function paint(now: number) {
     if (destroyed || width === 0) return
     lastPaint = now
     ctx.clearRect(0, 0, width, height)
     const dark = theme === 'dark'
     const ground = images[theme]
+    const forward = forwardTime()
+    const progress = running ? trailProgress(forward) : 1
+    const trailEnd = Math.round(progress * (route.length - 1))
+    const trail = route.slice(0, trailEnd + 1)
+    const back = trailProgress(runTime - departure, reverseRoute.length ? returning : 300)
+    const receding = previousRoute.slice(0, Math.ceil(previousRoute.length * (1 - back)))
     const roughness = (x: number) => Math.round(Math.sin(x / 27) * 4 + random(x, 27) * 4)
     ctx.save()
     ctx.beginPath()
-    ctx.moveTo(0, 12 + roughness(0))
-    for (let x = 0; x <= width; x++) ctx.lineTo(x, 12 + roughness(x))
-    for (let x = width; x >= 0; x--) ctx.lineTo(x, height - 14 - roughness(x + 19))
-    ctx.closePath()
+    for (let x = 0; x < width; x++) {
+      const top = 12 + roughness(x)
+      const bottom = height - 14 - roughness(x + 19)
+      ctx.rect(x, top, 1, bottom - top)
+    }
     ctx.clip()
     ctx.fillStyle = dark ? '#000' : '#51423e'
     ctx.fillRect(0, 0, width, height)
@@ -145,9 +179,13 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     if (ground) {
       terrain(ctx, ground, width, height, (x, y) => {
         const p = { x, y }
-        const nearRoute = route.some(point => distance(p, point) < 11)
+        const nearRoute = trail.some(point => distance(p, point) < 13) ||
+          (running && receding.some(point => distance(p, point) < 13))
         const nearFind = Math.hypot((x - find.x) / (phone ? .88 : 1.25), (y - find.y) * .92) < (phone ? 47 : 66)
-        return !(nearRoute || nearFind || distance(p, home) < 23)
+        const oldFind = previousRoute.at(-1)
+        const wearingIn = !running || progress > .86
+        return !(nearRoute || (wearingIn && nearFind) || distance(p, home) < 23 ||
+          (running && oldFind && back < .33 && distance(p, oldFind) < 28 * (1 - back * 2)))
       })
     }
     const grass = dark ? ['#fff', '#a6a29e'] : ['#9aa65e', '#738047', '#bec681']
@@ -164,18 +202,59 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     }
 
     const time = still ? 0 : elapsed
-    if (id !== 'pip') {
-      const pip = (gifs.pip && frameAt(gifs.pip, time)) ?? images.home
-      if (pip) ctx.drawImage(pip, home.x - 17, home.y - 27)
+    const destination = pipPosition()
+    const pip = (gifs.pip && frameAt(gifs.pip, time)) ?? images.home
+    if (running) {
+      if (runTime < departure) {
+        drawPuff(ctx, departedFrom, runTime / departure, dark)
+      } else if (forward < 0) {
+        drawRustle(ctx, reverseRoute, Math.round((1 - back) * (reverseRoute.length - 1)), dark, true)
+      } else if (forward < crossing) {
+        drawRustle(ctx, route, trailEnd, dark, false)
+      } else {
+        const pop = (forward - crossing) / arrival
+        if (pop < .23) drawRustle(ctx, route, route.length - 1, dark, false)
+        else drawPuff(ctx, destination, (pop - .23) / .77, dark)
+        if (id !== 'pip' && pop > .28) {
+          showFind(ctx, id, find, phone, theme, time, images[id], gifs[id])
+        }
+      }
+    } else {
+      if (id !== 'pip' && pip) {
+        ctx.drawImage(pip, destination.x - 17, destination.y - 27)
+      }
+      showFind(ctx, id, find, phone, theme, time, images[id], gifs[id])
     }
-    showFind(ctx, id, find, phone, theme, time, images[id], gifs[id])
+    if (id === 'fox') {
+      // One quiet mark for each paid image call. Follow the same path as the rustle.
+      for (let i = 0; i < 25; i++) {
+        const point = route[Math.floor((i + 1) / 26 * (route.length - 1))]
+        if (point && (i + 1) / 26 < progress) {
+          const x = Math.round(point.x)
+          const y = Math.round(point.y) + (i % 2 ? 3 : -3)
+          ctx.fillStyle = dark ? '#b4a4b1' : '#c29373'
+          ctx.fillRect(x - 3, y + 1, 7, 2)
+          ctx.fillStyle = dark ? '#f1e9f1' : '#4c312b'
+          ctx.fillRect(x - 2, y - 1, 5, 2)
+          ctx.fillRect(x - 1, y - 2, 3, 3)
+        }
+      }
+    }
   }
 
   function tick(now: number) {
     animation = 0
     if (!visible || document.hidden || destroyed || still) return
-    elapsed += clock ? Math.min(50, now - clock) : 0
+    const delta = clock ? now - clock : 0
+    elapsed += delta
     clock = now
+    if (running) {
+      runTime += delta
+      const forward = forwardTime()
+      const front = trailProgress(forward) * (route.length - 1)
+      while (reached < markers.length && front >= thresholds[reached]!) reach()
+      if (forward >= crossing + arrival) finish()
+    }
     if (now - lastPaint >= 29) paint(now)
     schedule()
   }
@@ -190,25 +269,59 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     }
   }
 
-  function run(next: ErrandId) {
+  function reach() {
+    const index = reached++
+    stops.children[index]?.classList.add('is-reached')
+    options.onStop?.(id, index)
+  }
+
+  function finish() {
+    running = false
+    previousRoute = []
+    reverseRoute = []
+    while (reached < markers.length) reach()
+    paint(performance.now())
+    options.onFetched?.(id)
+  }
+
+  function skip() {
+    if (running) finish()
+  }
+
+  function run(next: ErrandId, instantly = false) {
+    skip()
+    departedFrom = pipPosition()
+    previousRoute = route
+    const end = previousRoute.at(-1)
+    reverseRoute = end && distance(home, departedFrom) > 14
+      ? [...previousRoute, ...trace([end, departedFrom])] : []
     id = next
     elapsed = 0
+    runTime = 0
+    clock = 0
     reached = 0
+    found = started
+    started = true
+    running = !still && !instantly
     refresh()
-    for (const index of errandById[id].stops.keys()) {
-      stops.children[index]?.classList.add('is-reached')
-      reached++
-      options.onStop?.(id, index)
-    }
-    options.onFetched?.(id)
+    if (!running) finish()
     schedule()
   }
 
   const yard: Yard = {
+    pip() {
+      const position = pipPosition()
+      return { x: position.x * scale, y: position.y * scale }
+    },
     run,
-    skip() {},
+    skip,
     setTheme(next) { theme = next; paint(performance.now()) },
-    setStill(next) { still = next; paint(performance.now()); schedule() },
+    setStill(next) {
+      still = next
+      if (next) skip()
+      paint(performance.now())
+      schedule()
+    },
     refresh,
     destroy() {
       destroyed = true
@@ -216,6 +329,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
       intersection.disconnect()
       document.removeEventListener('visibilitychange', schedule)
       window.removeEventListener('resize', refresh)
+      canvas.removeEventListener('click', skip)
       schedule()
       canvas.remove()
       stops.remove()
@@ -227,6 +341,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
   intersection.observe(host)
   document.addEventListener('visibilitychange', schedule)
   window.addEventListener('resize', refresh)
+  canvas.addEventListener('click', skip)
   refresh()
   schedule()
   return yard

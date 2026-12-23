@@ -42,6 +42,8 @@ export interface YardOptions {
 }
 
 export interface Yard {
+  /** Center of Pip relative to the host, in CSS pixels. */
+  pip(): { x: number; y: number }
   /** Runs an errand. `still` draws the end state at once. A second call during a run finishes the first one at once. */
   run(id: ErrandId, still?: boolean): void
   /** Jumps to the end of the current run. */

@@ -38,7 +38,7 @@
   visibility: hidden;
 }
 
-@media (width < 700px) {
+@media (width < 900px) {
   .pip-yard { height: var(--yard-height, 620px); }
   .yard-stop { max-inline-size: 32%; }
 }

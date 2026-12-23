@@ -28,31 +28,32 @@ export function showFind(
 
   switch (id) {
     case 'aura': {
-      const spread = phone ? 25 : 44
-      const lift = phone ? 21 : 38
-      const rings = phone ? 1 : 2
-      const place = (aura: number, dx: number, dy: number, scale = 1) =>
-        tile(aura % 4 * 64, Math.floor(aura / 4) * 64, 64, 64, dx - scale * 32, dy - scale * 32, scale)
-      // Show every other source cell in the surrounding constellation. Ice is slot 4.
+      const spread = phone ? 51 : 77
+      const lift = phone ? 42 : 54
+      const preview = phone ? 18 : 28
+      // Ice is slot four. The other fifteen source cells orbit it in sheet order.
       for (let i = 0; i < 15; i++) {
+        const cell = i < 3 ? i : i + 1
         const angle = Math.PI * 2 * i / 15 - Math.PI / 2
-        const radius = i % 3 === 0 ? 0.75 : 1.15
-        place(i < 3 ? i : i + 1, x + Math.cos(angle) * spread * radius, y + Math.sin(angle) * lift * radius)
+        const dx = Math.round(x + Math.cos(angle) * spread - preview / 2)
+        const dy = Math.round(y + Math.sin(angle) * lift - preview / 2)
+        ctx.drawImage(source, cell % 4 * 64, Math.floor(cell / 4) * 64, 64, 64, dx, dy, preview, preview)
       }
-      place(3, x, y + 3, rings)
+      const scale = phone ? 1 : 2
+      tile(192, 0, 64, 64, x - 32 * scale, y - 35 * scale, scale)
       break
     }
     case 'chest': {
-      const step = phone ? 10 : 17
+      const step = phone ? 11 : 15
       for (let i = 0; i < 64; i++) {
         if (i === 60) continue
         const col = i % 8
         const row = Math.floor(i / 8)
         // The full grid is laid out behind the enlarged chest.
-        const cell = phone ? 11 : 18
-        ctx.drawImage(source, col * 32, row * 32, 32, 32, Math.round(x + (col - 3.5) * step - cell / 2), Math.round(y - 45 + row * step * 0.64), cell, cell)
+        const cell = phone ? 11 : 15
+        ctx.drawImage(source, col * 32, row * 32, 32, 32, Math.round(x + (col - 3.5) * step - cell / 2), Math.round(y - 11 + row * step), cell, cell)
       }
-      tile(128, 224, 32, 32, x - 32, y + 1, 2)
+      tile(128, 224, 32, 32, x - 32, y - 70, 2)
       break
     }
     case 'swordsman': {
@@ -71,9 +72,9 @@ export function showFind(
       for (let i = 1; i < 25; i++) {
         const col = i % 5
         const row = Math.floor(i / 5)
-        tile(col * 16, row * 16, 16, 16, x + (col - 2) * step - 8, y - 49 + row * step * 0.72)
+        tile(col * 16, row * 16, 16, 16, x + (col - 2) * step - 8, y - 12 + row * step)
       }
-      tile(0, 0, 16, 16, x - 24, y + 4, 3)
+      tile(0, 0, 16, 16, x - 24, y - 63, 3)
       break
     }
     case 'tileset': {
