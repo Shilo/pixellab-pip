@@ -35,18 +35,18 @@ export function layScenes(boxes: { top: number; height: number }[], width: numbe
     const name = stops[i]!
     const y = mid(top + (phone ? height / 2 : 62))
     const left = mid(phone ? 36 : width * 0.26)
-    const right = mid(width * (phone ? 0.7 : 0.72))
+    const right = mid(phone ? Math.min(width * 0.7, 180) : Math.min(width * 0.72, width - 42))
     const scene: Scene = { top, height, pip: { x: left, y }, things: [], paths: [], pockets: [], keep: [] }
     const grow = (list: [number, number][], x: number, from: number) => (scene.things = list.map(([dx, dy]) => ({ x: Math.round(x + dx), y: Math.round(from + dy) })))
     if (name === 'stay') {
       const five: [number, number][] = roomy || phone ? [[0, 0], [26, 0], [52, 0], [13, 21], [39, 21]] : [[0, 0], [24, 0], [0, 20], [24, 20], [12, 40]]
-      const box = around(grow(five, phone ? width - 94 : left + 22, y - 27), 32)
+      const box = around(grow(five, phone ? Math.min(width - 94, 128) : left + 22, y - 27), 32)
       scene.pockets = [{ x: box.x + box.width / 2, y: box.y + box.height / 2, rx: box.width / 2 + 12, ry: box.height / 2 + 14 }]
       scene.paths = [trace([{ x: left, y }, { x: box.x + box.width / 2, y }])]
     } else if (name === 'leave') {
       // The trail goes around the island of things that are not his.
       if (phone) {
-        const from = width - 102
+        const from = Math.min(width - 102, 128)
         grow([[0, 0], [33, 0], [66, 0]], from, y - 16)
         scene.paths = [-40, 40].map(dy => trace([{ x: left, y }, { x: left + 16, y: y + dy }, { x: width + 16, y: y + dy }]))
       } else {
@@ -62,18 +62,18 @@ export function layScenes(boxes: { top: number; height: number }[], width: numbe
       const list: [number, number][] = phone ? (two ? [[0, 0], [64, 0]] : [[0, 0]]) : two ? [[0, 0], [64, 0], [0, 64], [64, 64]] : [[0, 0], [0, 64]]
       const across = two ? 128 : 64
       if (!phone) scene.pip = { x: right, y }
-      const box = around(grow(list, phone ? width - across - 4 : (width - 18 - across) / 2, phone ? y - 32 : y + 40), 64)
+      const box = around(grow(list, phone ? Math.min(width - across - 4, 104) : (width - 18 - across) / 2, phone ? y - 32 : y + 40), 64)
       scene.pockets = [{ x: box.x + box.width / 2, y: box.y + box.height / 2, rx: box.width / 2 + (phone ? 12 : 20), ry: box.height / 2 + 14 }]
       scene.paths = [trace([scene.pip, { x: box.x + box.width / 2, y: box.y + box.height / 2 }])]
     } else if (name === 'speak') {
-      scene.pip = { x: phone ? mid(width / 2) : left, y }
+      scene.pip = { x: phone ? mid(Math.min(width / 2, 104)) : left, y }
       scene.pockets = [{ x: scene.pip.x + 14, y, rx: 44, ry: 34 }]
     } else if (name === 'come' && !phone) {
       // As close to the text as he gets. The grass opens there.
       scene.pip = { x: mid(width - 42), y }
       scene.pockets = [{ x: scene.pip.x + 14, y, rx: 40, ry: 34 }]
     } else {
-      scene.pip = { x: Math.max(88, right), y }
+      scene.pip = { x: Math.max(72, right), y }
       const house = { x: Math.max(3, scene.pip.x - 108), y: y - 12, width: 44, height: 40 }
       scene.paths = [trace([scene.pip, { x: house.x + 22, y: y + 24 }])]
       scene.pockets = [{ x: scene.pip.x, y, rx: 30, ry: 30 }]

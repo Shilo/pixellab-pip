@@ -105,7 +105,9 @@
 @media (width < 380px) {
   .tag-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
-@media (width < 900px) { :root { --h1: 37.333px; --big: 74.667px; } }
+@media (width < 900px) { :root { --big: 74.667px; } }
+@media (width < 600px) { :root { --h1: 37.333px; } }
+@media (width < 380px) { :root { --h1: 28px; --h2: 28px; } }
 /* English is short. Longer languages get this size on wide screens only. */
 @media (width >= 1200px) { :root:lang(en) { --h1: 74.667px; } }
 @media (width >= 1700px) { :root { --h1: 74.667px; } }
