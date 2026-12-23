@@ -5,6 +5,9 @@ import { icon } from './icons'
 /** A phone or tablet: the coding agent is most likely on another machine. */
 export const handheld = matchMedia('(hover: none) and (pointer: coarse)').matches
 
+/** Only then can the prompt travel from here to the computer. */
+const canSend = handheld && 'share' in navigator
+
 export const copyButton = (extra = '') =>
   `<button type="button" class="button copy ${extra}" data-copy><span class="copy-icon">${icon('copy')}${icon('check')}</span><span data-t="copy.button"></span></button>`
 
@@ -35,7 +38,7 @@ let state: 'idle' | 'done' | 'failed' = 'idle'
 let timer = 0
 
 const message = (): WhisperKey | undefined =>
-  state === 'done' ? (handheld ? 'copy.nextPhone' : 'copy.next') : state === 'failed' ? (handheld ? 'copy.failedPhone' : 'copy.failed') : undefined
+  state === 'done' ? (canSend ? 'copy.nextPhone' : 'copy.next') : state === 'failed' ? (handheld ? 'copy.failedPhone' : 'copy.failed') : undefined
 
 function draw() {
   const key = message()
@@ -44,8 +47,21 @@ function draw() {
     b.querySelector<HTMLElement>('[data-t]')!.textContent = t(state === 'done' ? 'copy.done' : 'copy.button')
   }
   for (const note of document.querySelectorAll<HTMLElement>('[data-copy-note]')) note.textContent = key ? t(key) : t(note.dataset.copyNote as WhisperKey)
+  // After a failure, the help stands right above the selected prompt.
+  const help = document.getElementById('prompt-help')!
+  help.hidden = state !== 'failed'
+  help.textContent = state === 'failed' ? t(key!) : ''
   document.getElementById('copy-live')!.textContent = key ? t(key) : ''
   document.documentElement.classList.toggle('prompt-copied', state === 'done')
+}
+
+/** Back to the start, but never while somebody is on the way to "Send". */
+function rest() {
+  if (document.activeElement?.matches('[data-send]')) timer = window.setTimeout(rest, 4000)
+  else {
+    state = 'idle'
+    draw()
+  }
 }
 
 export function startCopy() {
@@ -56,7 +72,7 @@ export function startCopy() {
       state = done ? 'done' : 'failed'
       draw()
       clearTimeout(timer)
-      if (done) timer = window.setTimeout(() => ((state = 'idle'), draw()), 12000)
+      if (done) timer = window.setTimeout(rest, 12000)
       else {
         // Nothing left but the visitor's own hands: show the prompt and select it.
         const prompt = document.getElementById('prompt')!
@@ -72,7 +88,7 @@ export function startCopy() {
       }
     }
   })
-  document.documentElement.classList.toggle('can-send', handheld && 'share' in navigator)
+  document.documentElement.classList.toggle('can-send', canSend)
   whisper.subscribe(draw)
   draw()
 }

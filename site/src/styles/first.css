@@ -51,16 +51,18 @@
 
 /* The lawn */
 .yard { position: relative; color: var(--lawn-ink); }
-.yard-head { position: absolute; inset: 0 0 auto; padding: 26px var(--side) 0; display: flex; align-items: baseline; gap: 8px 28px; pointer-events: none; }
+.yard-over { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 14px; padding: 26px var(--side) 0; pointer-events: none; }
+.yard-head { display: flex; align-items: baseline; gap: 8px 28px; }
 .yard-head h2 { font-size: 2.625rem; white-space: nowrap; }
 .yard-head p { max-width: 46em; font-weight: 700; line-height: 1.35; text-wrap: pretty; }
-.yard-ask { position: absolute; inset: 86px 0 auto; padding: 0 var(--side); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.yard-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
 .yard-ask > span { font: 600 1.5rem/1 var(--pixel); margin-inline-end: 4px; }
 .word {
   --edge: var(--word-edge);
   min-height: 44px; padding: 6px 16px; border: 0; background: var(--word); color: var(--word-ink);
   font: 600 1.1875rem/1.1 var(--pixel); cursor: pointer;
 }
+.yard-ask .word { pointer-events: auto; }
 .word:hover { background: var(--word-over); }
 .word:active { translate: 0 var(--px); }
 .word[aria-pressed='true'] { background: var(--act); color: var(--act-ink); }
@@ -73,12 +75,13 @@
   font-size: 1rem; font-weight: 800; line-height: 1.2; text-align: center; text-wrap: balance;
 }
 
-@media (max-width: 899px) {
+@media (width < 900px) {
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: 14px; }
+  .yard-over { justify-content: space-between; padding: 0 var(--side); }
   .yard-head { display: block; padding-top: 22px; }
   .yard-head h2 { font-size: 2.125rem; }
   .yard-head p { margin-top: 6px; font-size: 1rem; }
-  .yard-ask { inset: auto 0 0; padding-bottom: 28px; gap: 12px; }
+  .yard-ask { padding-bottom: 28px; gap: 12px; }
   .yard-ask > span { flex-basis: 100%; }
   .yard-stop { font-size: 0.875rem; }
 }
@@ -91,7 +94,16 @@
   .sky { margin-top: 8px; }
   .tag { padding-top: 8px; }
   .tag::before { height: 11px; }
-  .lead { font-size: 1.0625rem; line-height: 1.45; }
-  .do-row { margin-top: 14px; }
+  .hero { padding-top: 6px; gap: 14px; }
+  .hero h1 { font-size: 1.875rem; }
+  .lead { font-size: 1rem; line-height: 1.45; }
+  .do-row { margin-top: 12px; }
+  .hint { margin-top: 10px; font-size: 0.9375rem; line-height: 1.4; }
+  .yard-head { padding-top: 18px; }
   .button-main { width: calc(100% - 2 * var(--px)); }
+}
+/* Very narrow: the globe alone opens the languages. Its name for screen readers stays. */
+@media (width < 380px) {
+  .name { font-size: 1.25rem; }
+  .tag-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }

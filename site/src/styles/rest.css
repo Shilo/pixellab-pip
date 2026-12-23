@@ -23,7 +23,8 @@ details[open] summary .icon { rotate: 180deg; }
 details p { margin-top: 6px; }
 .calls li { margin-bottom: 6px; }
 code { font: 600 0.9375rem/1.4 ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace; overflow-wrap: anywhere; }
-.sheet { display: block; max-width: 100%; height: auto; margin-bottom: 12px; }
+.sheet { min-height: 256px; margin-bottom: 12px; }
+.sheet img { display: block; max-width: 100%; height: auto; }
 .record-save { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 12px; }
 
 /* Commands: the word you say, and what he does. */
@@ -94,7 +95,8 @@ code { font: 600 0.9375rem/1.4 ui-monospace, 'Cascadia Mono', Consolas, Menlo, m
   .record { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .record-got { grid-column: 1 / -1; }
 }
-@media (max-width: 899px) {
+@media (width < 900px) {
+  html { scroll-padding-bottom: 90px; }
   .record, .command, .come { grid-template-columns: minmax(0, 1fr); }
   .record { row-gap: 32px; }
   .bar { inset: auto 0 0; border-bottom: 0; border-top: var(--px) solid var(--collar); padding-bottom: calc(6px + env(safe-area-inset-bottom)); }

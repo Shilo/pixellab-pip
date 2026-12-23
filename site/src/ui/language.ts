@@ -8,6 +8,8 @@ const auto = 'auto'
 
 const names: Record<string, string> = { 'pt-BR': 'Português (Brasil)', 'zh-Hans': '简体中文' }
 const nameOf = (id: string) => names[id] ?? localeName(id)
+// The tag itself is small on phones.
+const short: Record<string, string> = { 'pt-BR': 'Português', 'zh-Hans': '中文', id: 'Indonesia' }
 
 /** The tag on the collar: a button that opens the list of languages. */
 export const languageMenu = `
@@ -30,8 +32,11 @@ export function startLanguageMenu() {
       const on = id === (choice ?? auto)
       return `<button type="button" role="menuitemradio" aria-checked="${on}" tabindex="-1" data-id="${id}"${lang && ` lang="${lang}"`}><span class="tag-paw">${on ? icon('paw') : ''}</span><span>${escape(name)}</span></button>`
     }
+    const at = list.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset.id : undefined
     list.innerHTML = row(auto, t('nav.automatic'), '') + locales.map(id => row(id, nameOf(id), id)).join('')
-    root.querySelector('.tag-name')!.textContent = nameOf(whisper.getLocale())
+    if (at) list.querySelector<HTMLElement>(`[data-id="${at}"]`)?.focus()
+    const locale = whisper.getLocale()
+    root.querySelector('.tag-name')!.textContent = short[locale] ?? nameOf(locale)
   }
 
   const focus = (i: number) => {

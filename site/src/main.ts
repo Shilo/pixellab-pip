@@ -67,8 +67,13 @@ startCome()
 // The slim bar carries the main action while neither of the two large buttons is on the screen.
 const bar = document.getElementById('bar')!
 const seen = new Set<Element>()
-const watch = new IntersectionObserver(entries => {
-  for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)
-  bar.inert = seen.size > 0
-})
+const place = () => (bar.inert = seen.size > 0 && !bar.contains(document.activeElement))
+const watch = new IntersectionObserver(
+  entries => {
+    for (const e of entries) e.intersectionRatio > 0.7 ? seen.add(e.target) : seen.delete(e.target)
+    place()
+  },
+  { threshold: [0, 0.75] },
+)
+bar.addEventListener('focusout', () => setTimeout(place))
 document.querySelectorAll('.button-main').forEach(b => watch.observe(b))

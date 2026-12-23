@@ -31,7 +31,7 @@
   :root:is(:lang(ja), :lang(zh), :lang(ko)) .hero h1 { font-size: 48px; }
 }
 /* Phones draw two or three dots for each pixel, so half steps stay sharp. */
-@media (max-width: 899px) {
+@media (width < 900px) {
   :root:is(:lang(ja), :lang(zh), :lang(ko)) {
     & .hero h1 { font-size: 30px; }
     & .command h2, & .come h2, & .yard-head h2, & .record-title { font-size: 30px; }

@@ -15,6 +15,7 @@ export const comeHtml = `
     <div class="come-main">
       <h2 id="come-title" ${text('come.title')}></h2>
       <p class="come-body" ${text('come.body')}></p>
+      <p class="hint" id="prompt-help" hidden></p>
       <blockquote class="prompt" id="prompt" tabindex="-1" ${attr('aria-label', 'come.prompt')} lang="en" translate="no">${escape(INSTALL_PROMPT)}</blockquote>
       <div class="do-row">${copyButton('button-main')}<button type="button" class="button button-send" data-send>${icon('send')}<span ${text('copy.send')}></span></button></div>
       <p class="hint" data-copy-note="hero.hint"></p>

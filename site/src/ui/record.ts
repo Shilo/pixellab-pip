@@ -16,16 +16,19 @@ let shown: ErrandId = 'aura'
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 const stills: Partial<Record<ErrandId, string>> = { aura: auraStill, pip: pipStill }
 
-/** The whole file at a whole-number size, close to 256 pixels wide. */
-const zoom = (width: number) => Math.max(1, Math.floor(260 / width))
+/** The whole file at a whole-number size that fits into the 256 pixels kept free for it. */
+const zoom = (width: number, height: number) => Math.max(1, Math.floor(260 / Math.max(width, height)))
+const picture = (id: ErrandId) => (calm.matches && stills[id]) || errandById[id].file.src
 
 function draw() {
   const root = document.getElementById('record')!
   const e = errandById[shown]
   const k = (key: string) => key as WhisperKey
-  const z = zoom(e.file.width)
+  const z = zoom(e.file.width, e.file.height)
+  const open = root.querySelector('details')?.open
+  const reading = root.contains(document.activeElement)
   root.innerHTML = `
-    <h3 id="record-title" class="record-title" ${text('record.title')}></h3>
+    <h3 id="record-title" class="record-title" tabindex="-1" ${text('record.title')}></h3>
     <div class="record-asked">
       <h4 ${text('record.asked')}></h4>
       <blockquote lang="en" translate="no">${escape(e.asked)}</blockquote>
@@ -36,11 +39,11 @@ function draw() {
       <ol>${e.stops
         .map((s, i) => `<li data-where="${s.where}"><p ${text(k(`record.steps.${e.id}.${abc[i]}`))}></p><p class="small" ${text(s.where === 'pixellab' ? 'record.paid' : 'record.free')}></p></li>`)
         .join('')}</ol>
-      <details>
+      <details${open ? ' open' : ''}>
         <summary>${icon('open', 14)}<span ${text('record.calls')}></span></summary>
         <ul class="calls">${e.stops
           .filter(s => s.call)
-          .map(s => `<li><code translate="no">${escape(s.call!)}</code>${s.times ? ` <span>${escape(t('record.times', { count: s.times }))}</span>` : ''}</li>`)
+          .map(s => `<li><code translate="no">${escape(s.call!)}</code>${s.times ? ` <span data-times="${s.times}"></span>` : ''}</li>`)
           .join('')}</ul>
         <p><a href="${e.blueprint}" ${text('record.blueprint')}></a></p>
         <p><a href="${e.docs}" ${text('record.docs')}></a></p>
@@ -48,7 +51,7 @@ function draw() {
     </div>
     <div class="record-got">
       <h4 ${text('record.got')}></h4>
-      <img class="sheet" src="${(calm.matches && stills[e.id]) || e.file.src}" width="${e.file.width * z}" height="${e.file.height * z}" data-t-alt="record.alt.${e.id}" />
+      <p class="sheet"><img src="${picture(e.id)}" width="${e.file.width * z}" height="${e.file.height * z}" data-t-alt="record.alt.${e.id}" /></p>
       <p ${text(k(`record.result.${e.id}`))}></p>
       <p class="record-save">
         ${e.piece ? `<button type="button" class="button button-quiet" data-save-piece>${icon('save')}<span ${text(k(`record.savePiece.${e.id}`))}></span></button>` : ''}
@@ -57,6 +60,12 @@ function draw() {
       <p class="small"><span ${text('record.license')}></span> <a href="https://github.com/Shilo/pixellab-pip/blob/main/docs/showcase/LICENSE.md" ${text('record.licenseLink')}></a></p>
     </div>`
   fillTexts(root)
+  fillTimes()
+  if (reading) document.getElementById('record-title')!.focus({ preventScroll: true })
+}
+
+function fillTimes() {
+  for (const el of document.querySelectorAll<HTMLElement>('[data-times]')) el.textContent = t('record.times', { count: Number(el.dataset.times) })
 }
 
 /** Cuts the piece out of the sheet at its real size, pixel for pixel. */
@@ -77,13 +86,14 @@ async function savePiece() {
 }
 
 export function showRecord(id: ErrandId) {
+  if (id === shown) return
   shown = id
   draw()
 }
 
 export function startRecord() {
   document.getElementById('record')!.addEventListener('click', e => (e.target as HTMLElement).closest('[data-save-piece]') && void savePiece())
-  whisper.subscribe(draw)
-  calm.addEventListener('change', draw)
+  whisper.subscribe(fillTimes)
+  calm.addEventListener('change', () => document.querySelector('.sheet img')!.setAttribute('src', picture(shown)))
   draw()
 }
