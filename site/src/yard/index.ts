@@ -18,7 +18,7 @@ export { errands } from './errands'
 
 // Keep each find's first row near the heading, regardless of its source size.
 const phoneFindOffset: Record<ErrandId, number> = {
-  aura: 53, chest: 88, swordsman: 82, fox: 75, tileset: 69, pip: 0,
+  aura: 62, chest: 84, swordsman: 76, fox: 72, tileset: 68, pip: 0,
 }
 
 export function createYard(host: HTMLElement, options: YardOptions): Yard {
@@ -62,6 +62,9 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
   let previousClearing: typeof pockets = []
   let groundTop = 0
   let groundBottom = 0
+  let exitX = 40
+  let meadowWidth = 0
+  let exitTrail: Point[] = []
   let route: Point[] = []
   let sidePaths: Point[][] = []
   let holes: Point[] = []
@@ -93,11 +96,12 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     const ratio = window.devicePixelRatio || 1
     deviceScale = Math.max(1, Math.round((phone ? 2 : 3) * ratio))
     scale = deviceScale / ratio
-    const { top, bottom } = options.insets()
-    const target = phone ? Math.max(724, top + bottom + 490) : Math.max(615, top + bottom + 436)
+    const target = phone ? 430 : 488
     width = Math.floor(hostWidth / scale)
     wide = !phone && width >= 425
-    height = Math.ceil(target / scale)
+    height = Math.floor(target / scale / 16) * 16
+    meadowWidth = options.meadow() / scale
+    exitX = phone ? 56 : 40
     host.style.setProperty('--yard-height', `${height * scale}px`)
     canvas.width = width * deviceScale
     canvas.height = height * deviceScale
@@ -106,8 +110,8 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     ctx.setTransform(deviceScale, 0, 0, deviceScale, 0, 0)
     ctx.imageSmoothingEnabled = false
 
-    const start = Math.ceil(top / scale)
-    const end = height - Math.ceil(bottom / scale)
+    const start = 14
+    const end = height - 16
     groundTop = start
     groundBottom = end
     const space = end - start
@@ -115,8 +119,8 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
       x: phone ? Math.round(width * .18) : Math.max(110, Math.round(width * .17)),
       y: start + (phone ? 35 : Math.round(space * .44)),
     }
-    const findTop = id === 'chest' ? (wide ? 53 : 73) : id === 'aura' && wide ? 73 : 60
-    const findX = phone ? Math.min(width - 70, width * .63) : width - (wide ? 143 : 84)
+    const findTop = id === 'chest' ? (wide ? 53 : 70) : id === 'aura' && wide ? 65 : 51
+    const findX = phone ? Math.min(width - 59, width * .64) : width - (wide ? 143 : 84)
     find = id === 'pip' ? home : {
       x: Math.round(findX),
       y: start + (phone ? phoneFindOffset[id] : Math.max(findTop, Math.round(space * .47))),
@@ -145,6 +149,8 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
       phone && id === 'chest' ? [pocket(0, -33, 46, 43), pocket(0, 29, 59, 46)] :
       !phone && id === 'swordsman' ? [pocket(0, 0, 78, 27), pocket(0, 0, 29, 77)] : [clearing]
     route = makeTrail(id, home, find, width, start, end, phone)
+    const fork = { x: home.x, y: home.y + 28 }
+    exitTrail = trace([fork, { x: exitX, y: fork.y }, { x: exitX, y: height }])
     thresholds = errandById[id].stops.map((_, i, steps) =>
       Math.round((route.length - 1) * (i + 1) / (steps.length + 1)))
     markers = thresholds.map(index => route[index]!)
@@ -173,9 +179,6 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     if (!phone) return {
       x: find.x - (wide ? id === 'aura' ? 145 : 109 : 78),
       y: Math.min(groundBottom - 52, find.y + (id === 'aura' && wide ? 62 : 36)),
-    }
-    if (id === 'aura' || id === 'swordsman') {
-      return { x: Math.round(width * .83), y: Math.min(groundBottom - 31, find.y + (id === 'aura' ? 125 : 72)) }
     }
     return home
   }
@@ -225,7 +228,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     ctx.beginPath()
     for (let x = 0; x < width; x++) {
       const top = 12 + roughness(x)
-      const bottom = height - 14 - roughness(x + 19)
+      const bottom = x < meadowWidth ? height : height - 14 - roughness(x + 19)
       ctx.rect(x, top, 1, bottom - top)
     }
     ctx.clip()
@@ -239,7 +242,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     const isGrass = (x: number, y: number) => {
       const p = { x, y }
       const nearRoute = near(x, y, trail, id === 'fox' ? 9 : 13) ||
-        (running && near(x, y, receding, 13))
+        near(x, y, exitTrail, 13) || (running && near(x, y, receding, 13))
       const nearArm = opened > 0 && sidePaths.some(arm => near(x, y, arm, 13 * opened))
       const nearFind = pockets.some(({ point, rx, ry }) => clearingContains(x, y, point, rx * findRadius, ry * findRadius))
       const oldFind = running && back < 1 && previousClearing.some(({ point, rx, ry }) =>
@@ -247,9 +250,13 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
       if (phone && x >= house.x && x <= house.x + 44 && y >= house.y && y <= house.y + 40) return true
       return !(nearRoute || nearArm || nearFind || oldFind || distance(p, home) < 23)
     }
-    if (ground) terrain(ctx, ground, width, height, cleanTerrain(width, height, isGrass))
+    if (ground) {
+      const grassMask = cleanTerrain(width, height, isGrass)
+      terrain(ctx, ground, width, height, (x, y) => y === height ? Math.abs(x - exitX) > 13 : grassMask(x, y))
+    }
     const grass = dark ? ['#fff', '#a6a29e'] : ['#b7cc6b', '#8da551', '#c5d77e']
     for (let x = 0; x < width; x += 2) {
+      if (x < meadowWidth) continue
       const r = random(x, 91)
       ctx.fillStyle = grass[Math.floor(r * grass.length)]!
       blades(ctx, x, height - 13 - roughness(x + 19), 3 + Math.floor(r * 7), (r - .5) * 5)
@@ -375,6 +382,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
   }
 
   const yard: Yard = {
+    exit: () => ({ x: exitX, scale }),
     pip() {
       const position = pipPosition()
       return { x: position.x * scale, y: position.y * scale }

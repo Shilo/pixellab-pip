@@ -33,8 +33,8 @@ export interface YardOptions {
   still: boolean
   /** Text on the sign at a stop, already translated. */
   stopLabel(id: ErrandId, stop: number): string
-  /** Pixels of the host that the page's own text covers. The yard keeps Pip, path, signs and finds out of them. */
-  insets(): { top: number; bottom: number }
+  /** Width in CSS pixels where the meadow continues below the yard. */
+  meadow(): number
   /** The path has just reached this stop (also called, in order, when the run is skipped or still). */
   onStop?(id: ErrandId, stop: number): void
   /** The find is on the ground and Pip is back. */
@@ -42,6 +42,8 @@ export interface YardOptions {
 }
 
 export interface Yard {
+  /** Bottom trail center in native pixels, and CSS pixels per native pixel. */
+  exit(): { x: number; scale: number }
   /** Center of Pip relative to the host, in CSS pixels. */
   pip(): { x: number; y: number }
   /** Runs an errand. `still` draws the end state at once. A second call during a run finishes the first one at once. */
@@ -50,7 +52,7 @@ export interface Yard {
   skip(): void
   setTheme(theme: Theme): void
   setStill(still: boolean): void
-  /** Texts or insets changed. */
+  /** Texts or the meadow continuation changed. */
   refresh(): void
   destroy(): void
 }

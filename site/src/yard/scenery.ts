@@ -4,7 +4,7 @@ import type { Point } from './terrain'
 
 export function housePosition(home: Point, phone: boolean): Point {
   return phone
-    ? { x: home.x + 1, y: home.y + 128 }
+    ? { x: 6, y: home.y + 50 }
     : { x: Math.max(3, home.x - 108), y: home.y - 12 }
 }
 
