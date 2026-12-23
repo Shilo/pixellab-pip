@@ -30,20 +30,19 @@
   left: 0;
   top: 0;
   inline-size: max-content;
+  min-inline-size: min-content;
   max-inline-size: min(24%, 11rem);
-  text-align: center;
-  overflow-wrap: anywhere;
+  text-align: start;
   display: flex;
   align-items: baseline;
-  justify-content: center;
-  gap: .3em;
+  gap: .4em;
 }
 
-.yard-stop > span { min-inline-size: 0; }
+.yard-stop > span > span { display: inline-block; white-space: nowrap; }
 .yard-stops.has-step-numbers { counter-reset: yard-step; }
 .has-step-numbers > .yard-stop::before {
   counter-increment: yard-step;
-  content: counter(yard-step);
+  content: counter(yard-step) '.';
   flex: none;
 }
 

@@ -6,7 +6,7 @@ import pipStill from '../../../docs/showcase/pip/pip.png?url'
 import { errandById } from './errands'
 import { showFind } from './finds'
 import { frameAt, loadGif, loadImage } from './images'
-import { placeSigns } from './labels'
+import { placeSigns, stopText } from './labels'
 import { arrival, crossing, departure, drawPuff, drawRustle, returning, trailProgress } from './motion'
 import { drawHouse, drawMeadow, housePosition } from './scenery'
 import { blades, cleanTerrain, distance, random, terrain, trace } from './terrain'
@@ -169,9 +169,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
       stop.className = 'yard-stop'
       stop.classList.toggle('is-reached', index < reached)
       stop.dataset.where = errandById[id].stops[index]!.where
-      const label = document.createElement('span')
-      label.textContent = options.stopLabel(id, index)
-      stop.append(label)
+      stop.append(stopText(options.stopLabel(id, index), document.documentElement.lang))
       return stop
     })
     stops.classList.toggle('has-step-numbers', signs.length > 1)

@@ -10,6 +10,42 @@ function comesBefore(a: Rect, b: Rect, gap: number) {
   return clear(a, b, gap) && (Math.abs(a.y - b.y) < 16 ? a.x < b.x : a.y < b.y)
 }
 
+export function stopText(text: string, language: string) {
+  const label = document.createElement('span')
+  let groups: string[] = text.match(/\S+|\s+/gu) ?? []
+  if (/^(ja|zh)(-|$)/u.test(language) && 'Segmenter' in Intl) {
+    // Japanese and Chinese can wrap between words without adding visible spaces.
+    groups = []
+    for (const { segment, isWordLike } of new Intl.Segmenter(language, { granularity: 'word' }).segment(text)) {
+      const previous = groups.at(-1)
+      if (!isWordLike && /\S/u.test(segment) && previous && /\S/u.test(previous)) groups[groups.length - 1] += segment
+      else groups.push(segment)
+    }
+  }
+  for (const group of groups) {
+    if (/\S/u.test(group)) {
+      const word = document.createElement('span')
+      word.textContent = group
+      label.append(word)
+    } else label.append(group)
+  }
+  return label
+}
+
+function longestLine(label: HTMLElement) {
+  const lines = new Map<number, { left: number; right: number }>()
+  for (const word of label.children) {
+    const { left, right, top } = word.getBoundingClientRect()
+    const line = lines.get(top)
+    if (line) {
+      line.left = Math.min(line.left, left)
+      line.right = Math.max(line.right, right)
+    }
+    else lines.set(top, { left, right })
+  }
+  return Math.max(0, ...[...lines.values()].map(({ left, right }) => right - left))
+}
+
 export function placeSigns(
   signs: HTMLElement[], marks: Point[], obstacles: Rect[], width: number, height: number,
   inside: (rect: Rect) => boolean,
@@ -28,12 +64,11 @@ export function placeSigns(
       sign.style.padding = padding
       sign.style.inlineSize = ''
       const label = sign.querySelector('span')!
-      const range = document.createRange()
-      range.selectNodeContents(label)
-      const longest = Math.max(0, ...[...range.getClientRects()].map(box => box.width))
+      const naturalWidth = sign.getBoundingClientRect().width
+      const longest = longestLine(label)
       if (longest) {
         // Keep the rendered counter, the gap and the padding in the width.
-        const extra = sign.getBoundingClientRect().width - label.getBoundingClientRect().width
+        const extra = naturalWidth - label.getBoundingClientRect().width
         sign.style.inlineSize = `${Math.ceil(extra + longest)}px`
       }
       const { width: w, height: h } = sign.getBoundingClientRect()
