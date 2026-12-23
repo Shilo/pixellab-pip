@@ -89,6 +89,18 @@ export function startCopy() {
     }
   })
   document.documentElement.classList.toggle('can-send', canSend)
-  whisper.subscribe(draw)
+  // A new language is a fresh page: old messages stay behind.
+  whisper.subscribe(() => {
+    if (state === 'failed') state = 'idle'
+    draw()
+  })
+  // The visitor copied the prompt by hand after all.
+  document.addEventListener('copy', () => {
+    if (state !== 'failed' || !getSelection()!.containsNode(document.getElementById('prompt')!, true)) return
+    state = 'done'
+    draw()
+    clearTimeout(timer)
+    timer = window.setTimeout(rest, 12000)
+  })
   draw()
 }

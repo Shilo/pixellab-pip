@@ -12,6 +12,7 @@ import { languageMenu, startLanguageMenu } from './ui/language'
 import { recordHtml, startRecord } from './ui/record'
 import { fillTexts, text } from './ui/text'
 import { onTheme, theme, toggleTheme } from './ui/theme'
+import { startWay, wayHtml } from './way'
 
 const page = `
   <a class="skip" href="#main" ${text('nav.skip')}></a>
@@ -33,9 +34,7 @@ const page = `
       </div>
     </section>
     ${errandsHtml}
-    ${recordHtml}
-    ${commandsHtml}
-    ${comeHtml}
+    ${wayHtml(recordHtml + commandsHtml + comeHtml)}
   </main>
   ${footHtml}
   <div class="bar" id="bar" inert><span class="bar-name" translate="no">PixelLab Pip</span>${copyButton()}</div>
@@ -60,7 +59,7 @@ head()
 startLanguageMenu()
 startCopy()
 startRecord()
-startErrands()
+startWay(startErrands())
 startCommands()
 startCome()
 

@@ -7,7 +7,6 @@
     "skip": "Skip to the content",
     "language": "Language",
     "automatic": "Automatic",
-    "automaticIs": "Automatic ({name})",
     "toNight": "Switch to night",
     "toDay": "Switch to day"
   },
@@ -178,8 +177,7 @@
     "word": "Speak!",
     "title": "He understands your language, and he barks when he is done.",
     "body": "Ask in your language and Pip answers in it. When PixelLab returns your art, he barks. You can turn the bark off.",
-    "button": "Hear the bark",
-    "alt": "Pip pants happily"
+    "button": "Hear the bark"
   },
   "come": {
     "word": "Come!",

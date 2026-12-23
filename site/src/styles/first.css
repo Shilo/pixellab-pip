@@ -5,7 +5,7 @@
   padding: 0 var(--side); border-top: 9px solid var(--collar); 
 }
 .top::before { content: ''; position: absolute; inset: 0 0 auto; height: var(--px); background: var(--collar-dark); }
-.name { display: flex; align-items: center; min-height: 72px; font: 700 1.625rem/1 var(--pixel); text-decoration: none; white-space: nowrap; }
+.name { display: flex; align-items: center; min-height: 72px; font: 400 var(--h2)/1 var(--pixel); text-decoration: none; white-space: nowrap; }
 .top-tools { display: flex; align-items: flex-start; gap: 20px; }
 .top-github { display: flex; align-items: center; min-height: 72px; padding-inline: 8px; }
 .sky { display: grid; place-items: center; width: 48px; height: 48px; margin-top: 12px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--ink); }
@@ -23,12 +23,12 @@
 .tag-button:active { translate: 0 var(--px); }
 .tag-list {
   position: absolute; right: 0; top: calc(100% + 9px); z-index: 30; margin: var(--px);
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--px); width: min(420px, calc(100vw - 2 * var(--side) - 2 * var(--px)));
+  display: grid; grid-template-columns: repeat(2, auto); gap: var(--px); width: max-content;
   padding: var(--px); background: var(--collar);
 }
 .tag-list button {
   display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 6px 10px; border: 0;
-  background: none; color: #1c0613; font-size: 1rem; font-weight: 700; line-height: 1.15; text-align: start; cursor: pointer;
+  background: none; color: #1c0613; font-size: 1rem; font-weight: 700; line-height: 1.15; text-align: start; white-space: nowrap; cursor: pointer;
 }
 .tag-list button:first-child { grid-column: 1 / -1; }
 .tag-list button:hover { background: #62b5d5; }
@@ -41,28 +41,26 @@
   display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 24px clamp(32px, 5vw, 96px); align-items: end;
   max-width: 1680px; margin-inline: auto; padding: clamp(20px, 3vh, 48px) var(--side) clamp(28px, 4vh, 56px);
 }
-.hero h1 { font-size: clamp(2.125rem, 1.1rem + 3.1vw, 4.25rem); }
 .lead { max-width: 34em; }
 .do-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
-.button-main { min-height: 56px; padding-inline: 26px; font-size: 1.375rem; }
+.button-main { min-height: 56px; padding-inline: 26px; }
 .button-send { display: none; }
 .can-send.prompt-copied .button-send { display: inline-flex; }
 .hint { margin-top: 12px; font-size: 1rem; color: var(--ink-soft); }
 
-/* The lawn */
-.yard { position: relative; color: var(--lawn-ink); }
-.yard-over { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 14px; padding: 26px var(--side) 0; pointer-events: none; }
-.yard-head { display: flex; align-items: baseline; gap: 8px 28px; }
-.yard-head h2 { font-size: 2.625rem; white-space: nowrap; }
-.yard-head p { max-width: 46em; font-weight: 700; line-height: 1.35; text-wrap: pretty; }
-.yard-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
-.yard-ask > span { font: 600 1.5rem/1 var(--pixel); margin-inline-end: 4px; }
+/* The words stand on the page. Pip's lawn starts under them. */
+.yard-over { max-width: 1680px; margin-inline: auto; padding: 0 var(--side) 18px; }
+.yard-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; }
+.yard-head h2 { white-space: nowrap; }
+.yard-head p { max-width: 50em; line-height: 1.4; text-wrap: pretty; }
+.yard-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 14px; }
+.yard-ask > span { font: 400 var(--small)/1 var(--pixel-small); margin-inline-end: 4px; }
+.yard-stage { position: relative; color: var(--lawn-ink); }
 .word {
   --edge: var(--word-edge);
-  min-height: 44px; padding: 6px 16px; border: 0; background: var(--word); color: var(--word-ink);
-  font: 600 1.1875rem/1.1 var(--pixel); cursor: pointer;
+  min-height: 44px; padding: 6px 14px; border: 0; background: var(--word); color: var(--word-ink);
+  font: 400 var(--small)/1 var(--pixel-small); cursor: pointer;
 }
-.yard-ask .word { pointer-events: auto; }
 .word:hover { background: var(--word-over); }
 .word:active { translate: 0 var(--px); }
 .word[aria-pressed='true'] { background: var(--act); color: var(--act-ink); }
@@ -77,33 +75,30 @@
 
 @media (width < 900px) {
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: 14px; }
-  .yard-over { justify-content: space-between; padding: 0 var(--side); }
-  .yard-head { display: block; padding-top: 22px; }
-  .yard-head h2 { font-size: 2.125rem; }
-  .yard-head p { margin-top: 6px; font-size: 1rem; }
-  .yard-ask { padding-bottom: 28px; gap: 12px; }
-  .yard-ask > span { flex-basis: 100%; }
+  .yard-head p { font-size: 1rem; }
+  .yard-ask { gap: 11px 12px; }
   .yard-stop { font-size: 0.875rem; }
 }
 @media (max-width: 599px) {
   :root { --side: 20px; }
   .top { gap: 8px; }
-  .name { min-height: 64px; font-size: 1.375rem; }
+  .name { min-height: 64px; font: 400 var(--small)/1 var(--pixel-small); }
   .top-github { display: none; }
+  .tag-list { grid-template-columns: minmax(220px, auto); }
   .top-tools { gap: 6px; }
   .sky { margin-top: 8px; }
   .tag { padding-top: 8px; }
   .tag::before { height: 11px; }
   .hero { padding-top: 6px; gap: 14px; }
-  .hero h1 { font-size: 1.875rem; }
   .lead { font-size: 1rem; line-height: 1.45; }
   .do-row { margin-top: 12px; }
   .hint { margin-top: 10px; font-size: 0.9375rem; line-height: 1.4; }
-  .yard-head { padding-top: 18px; }
+  .word { padding-inline: 10px; }
   .button-main { width: calc(100% - 2 * var(--px)); }
 }
 /* Very narrow: the globe alone opens the languages. Its name for screen readers stays. */
 @media (width < 380px) {
-  .name { font-size: 1.25rem; }
   .tag-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+@media (width < 900px) { :root { --h1: 37.333px; --big: 74.667px; } }
+@media (width >= 1700px) { :root { --h1: 74.667px; } }

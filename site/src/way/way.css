@@ -1,0 +1,24 @@
+.way { position: relative; isolation: isolate; --strip: clamp(288px, 34vw, 960px); }
+.way-ground, .way-life { position: absolute; z-index: -1; top: 0; left: 0; }
+.way-ground { image-rendering: pixelated; }
+.way-life { width: 100%; height: 100%; overflow: clip; pointer-events: none; }
+.way-life > * { position: absolute; image-rendering: pixelated; }
+.way-pip { width: calc(34 * var(--s)); height: calc(54 * var(--s)); }
+.way-actor { width: calc(112 * var(--s)); height: calc(112 * var(--s)); }
+
+.thing {
+  --image: var(--items);
+  width: calc(var(--cell) * var(--s)); height: calc(var(--cell) * var(--s));
+  background: var(--image) calc(var(--column) * var(--cell) * var(--s) * -1) calc(var(--row) * var(--cell) * var(--s) * -1) / calc(var(--sheet) * var(--cell) * var(--s)) auto no-repeat;
+}
+.aura { --image: var(--auras-still); }
+.aura.is-moving { --image: var(--auras); }
+
+/* Spent: the coins leave one after the other. */
+.coin { transition: translate 0.24s steps(5) calc(var(--i) * 70ms), opacity 0s linear calc(var(--i) * 70ms); }
+.is-spent .coin { translate: 0 calc(var(--s) * -22); opacity: 0; transition: translate 0.24s steps(5) calc(var(--i) * 70ms), opacity 0s linear calc(0.24s + var(--i) * 70ms); }
+
+.waves { width: calc(20 * var(--s)); height: calc(36 * var(--s)); fill: var(--lawn-ink); opacity: 0; }
+.is-barking .waves { opacity: 1; }
+.is-barking .waves path { animation: bark 0.45s steps(1) calc(var(--i) * 0.09s) 3 both; }
+@keyframes bark { 0% { opacity: 1; } 60%, 100% { opacity: 0; } }

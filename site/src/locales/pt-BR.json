@@ -7,7 +7,6 @@
     "skip": "Pular para o conteúdo",
     "language": "Idioma",
     "automatic": "Automático",
-    "automaticIs": "Automático ({name})",
     "toNight": "Mudar para noite",
     "toDay": "Mudar para dia"
   },
@@ -178,8 +177,7 @@
     "word": "Late!",
     "title": "Ele entende a sua língua e late quando termina.",
     "body": "Peça na sua língua e o Pip responde nela. Quando o PixelLab entrega suas imagens, ele late. Você pode desligar o latido.",
-    "button": "Ouvir o latido",
-    "alt": "O Pip ofega feliz"
+    "button": "Ouvir o latido"
   },
   "come": {
     "word": "Vem!",

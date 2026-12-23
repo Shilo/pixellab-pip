@@ -2,6 +2,7 @@ import type { WhisperKey } from 'whisper-i18n'
 import { t, whisper } from '../i18n'
 import { createYard } from '../yard'
 import type { ErrandId } from '../yard/types'
+import { meadowWidth } from '../way'
 import { showRecord } from './record'
 import { text } from './text'
 import { onTheme, theme } from './theme'
@@ -12,7 +13,6 @@ const order: ErrandId[] = ['aura', 'chest', 'swordsman', 'fox', 'tileset', 'pip'
 
 export const errandsHtml = `
   <section class="yard" aria-labelledby="yard-title">
-    <div class="yard-stage" id="yard"></div>
     <div class="yard-over">
       <div class="yard-head">
         <h2 id="yard-title" ${text('yard.title')}></h2>
@@ -23,16 +23,16 @@ export const errandsHtml = `
         ${order.map(id => `<button type="button" class="word" data-word="${id}" aria-pressed="${id === first}" ${text(`yard.words.${id}` as WhisperKey)}></button>`).join('')}
       </div>
     </div>
+    <div class="yard-stage" id="yard"></div>
     <p class="sr yard-live" role="status"></p>
   </section>`
 
 export function startErrands() {
   const section = document.querySelector<HTMLElement>('.yard')!
-  const [head, ask] = [section.querySelector<HTMLElement>('.yard-head')!, section.querySelector<HTMLElement>('.yard-ask')!]
+  const ask = section.querySelector<HTMLElement>('.yard-ask')!
   const live = section.querySelector<HTMLElement>('.yard-live')!
   let greeted = false
   let wanted = first
-  const narrow = matchMedia('(width < 900px)')
   const stage = document.getElementById('yard')!
   const yard = createYard(stage, {
     theme: theme(),
@@ -45,16 +45,13 @@ export function startErrands() {
       if (greeted) live.textContent = id === 'pip' ? t('yard.backSelf') : t('yard.back', { thing: t(`yard.words.${id}` as WhisperKey) })
       greeted = true
     },
-    // Wide: heading and words share the top. Narrow: the words lie under the finds, close to the thumb.
-    insets: () => (narrow.matches ? { top: head.offsetHeight, bottom: ask.offsetHeight } : { top: ask.offsetTop + ask.offsetHeight, bottom: 0 }),
+    meadow: meadowWidth,
   })
   yard.run(first, true)
   onTheme(next => yard.setTheme(next))
-  // Fonts, languages and window sizes change how much the heading and the words cover.
-  const cover = new ResizeObserver(() => yard.refresh())
-  cover.observe(head)
-  cover.observe(ask)
   whisper.subscribe(() => yard.refresh())
+  // The tests look for signs that cover something.
+  if (location.hash === '#test') Object.assign(window, { __yard: yard })
   let throwing: Animation | undefined
   still.addEventListener('change', () => {
     yard.setStill(still.matches)
@@ -77,6 +74,7 @@ export function startErrands() {
       yard.run(id)
     }
   })
+  return yard
 }
 
 /** The word itself is the stick: a copy flies in an arc from its button to Pip. */

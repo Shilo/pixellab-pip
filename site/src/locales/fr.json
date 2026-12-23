@@ -7,7 +7,6 @@
     "skip": "Aller au contenu",
     "language": "Langue",
     "automatic": "Automatique",
-    "automaticIs": "Automatique ({name})",
     "toNight": "Passer en mode nuit",
     "toDay": "Passer en mode jour"
   },
@@ -178,8 +177,7 @@
     "word": "Parle !",
     "title": "Il comprend ta langue, et il aboie quand il a fini.",
     "body": "Demande dans ta langue et Pip y répond. Quand PixelLab livre tes images, il aboie. Tu peux couper l’aboiement.",
-    "button": "Écouter l’aboiement",
-    "alt": "Pip halète joyeusement"
+    "button": "Écouter l’aboiement"
   },
   "come": {
     "word": "Viens !",

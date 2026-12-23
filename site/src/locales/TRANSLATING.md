@@ -35,8 +35,8 @@ The example prompts in `stay.one` and `stay.two` keep their English text, becaus
 
 ## Pixel font for Japanese, Chinese and Korean
 
-`src/fonts/fusion-pixel-<locale>.woff2` holds only the characters of that locale file. A new character falls back to the system font until the file is cut again. Get `fusion-pixel-12px-proportional-<ja|ko|zh_hans>.otf.woff2` from the [Fusion Pixel releases](https://github.com/TakWolf/fusion-pixel-font/releases), then run:
+`src/fonts/fusion-pixel-<locale>.woff2` holds the letters A to Z and only the characters of that locale file. A new character falls back to the system font until the file is cut again. Get `fusion-pixel-12px-proportional-<ja|ko|zh_hans>.otf.woff2` from the [Fusion Pixel releases](https://github.com/TakWolf/fusion-pixel-font/releases), then run:
 
 ```bash
-uvx --from fonttools --with brotli pyftsubset <font file> --text-file=src/locales/ja.json --flavor=woff2 --layout-features="*" --no-hinting --output-file=src/fonts/fusion-pixel-ja.woff2
+uvx --from fonttools --with brotli pyftsubset <font file> --text-file=src/locales/ja.json --unicodes=U+0020-007E --flavor=woff2 --layout-features="*" --no-hinting --output-file=src/fonts/fusion-pixel-ja.woff2
 ```

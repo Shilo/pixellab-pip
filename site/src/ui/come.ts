@@ -2,6 +2,7 @@ import type { WhisperKey } from 'whisper-i18n'
 import { t, whisper } from '../i18n'
 import { copyButton, toClipboard } from './copy'
 import { icon } from './icons'
+import { sceneHtml } from '../way'
 import { attr, escape, text } from './text'
 
 const guide = 'https://github.com/Shilo/pixellab-pip/blob/main/docs/install.md'
@@ -11,6 +12,7 @@ const ids = Object.keys(agents) as Agent[]
 
 export const comeHtml = `
   <section class="come" id="come" aria-labelledby="come-word come-title">
+    ${sceneHtml('come')}
     <p class="command-word" id="come-word" ${text('come.word')}></p>
     <div class="come-main">
       <h2 id="come-title" ${text('come.title')}></h2>
@@ -21,11 +23,15 @@ export const comeHtml = `
       <p class="hint" data-copy-note="hero.hint"></p>
     </div>
     <div class="come-side">
-      <h3 ${text('come.need')}></h3>
-      <ul class="needs"><li ${text('come.needAgent')}></li><li ${text('come.needAccount')}></li><li ${text('come.needFree')}></li></ul>
-      <h3 id="come-setup" ${text('come.setup')}></h3>
-      <p class="say"><code translate="no">/pixellab-pip setup</code></p>
-      <p ${text('come.setupBody')}></p>
+      <div>
+        <h3 ${text('come.need')}></h3>
+        <ul class="needs"><li ${text('come.needAgent')}></li><li ${text('come.needAccount')}></li><li ${text('come.needFree')}></li></ul>
+      </div>
+      <div>
+        <h3 id="come-setup" ${text('come.setup')}></h3>
+        <p class="say"><code translate="no">/pixellab-pip setup</code></p>
+        <p ${text('come.setupBody')}></p>
+      </div>
     </div>
     <div class="come-commands">
       <h3 id="come-commands" ${text('come.commands')}></h3>
@@ -38,6 +44,7 @@ export const comeHtml = `
       <p class="small"><a href="${guide}" ${text('come.guide')}></a></p>
       <p class="small"><span ${text('come.web')}></span> <a href="${guide}#claude-code-on-the-web" ${text('come.webLink')}></a></p>
     </div>
+    ${sceneHtml('home')}
   </section>`
 
 export function startCome() {

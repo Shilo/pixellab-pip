@@ -4,39 +4,27 @@
 @font-face { font-family: 'Fusion Pixel ko'; src: url('../fonts/fusion-pixel-ko.woff2') format('woff2'); font-display: swap; }
 
 :root:lang(ja) {
-  --pixel: 'Pixelify Sans', 'Fusion Pixel ja', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', sans-serif;
+  --pixel: 'Fusion Pixel ja', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', sans-serif; --pixel-small: var(--pixel);
   --read: 'Nunito', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', Meiryo, sans-serif;
   line-break: strict; word-break: auto-phrase;
 }
 :root:lang(zh) {
-  --pixel: 'Pixelify Sans', 'Fusion Pixel zh', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans SC', sans-serif;
+  --pixel: 'Fusion Pixel zh', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans SC', sans-serif; --pixel-small: var(--pixel);
   --read: 'Nunito', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans SC', sans-serif;
   line-break: strict;
 }
 :root:lang(ko) {
-  --pixel: 'Pixelify Sans', 'Fusion Pixel ko', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  --pixel: 'Fusion Pixel ko', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; --pixel-small: var(--pixel);
   --read: 'Nunito', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
   word-break: keep-all;
 }
 
-/* The font is drawn on a grid of 12 pixels and has one weight, so sizes are steps of 12 and nothing is thickened. */
+/* This font is drawn on a grid of 12 pixels, so sizes are steps of 12. Phones draw two or three dots for each pixel: half steps stay sharp. */
 :root:is(:lang(ja), :lang(zh), :lang(ko)) {
-  font-synthesis: none;
-  & h1, & h2, & h3 { line-height: 1.3; }
-  & .hero h1, & .command h2, & .come h2, & .yard-head h2, & .record-title { font-size: 36px; }
-  & h3, & h4, & .hands-off dt, & .word, & .yard-ask > span, & .button, & .button-main { font-size: 24px; line-height: 1.25; }
-  & .command-word { font-size: 96px; line-height: 1.1; }
+  --h1: 48px; --h2: 36px; --big: 96px; --small: 24px;
+  & h1, & h2, & h3, & h4 { line-height: 1.3; }
 }
-@media (min-width: 1200px) {
-  :root:is(:lang(ja), :lang(zh), :lang(ko)) .hero h1 { font-size: 48px; }
-}
-/* Phones draw two or three dots for each pixel, so half steps stay sharp. */
 @media (width < 900px) {
-  :root:is(:lang(ja), :lang(zh), :lang(ko)) {
-    & .hero h1 { font-size: 30px; }
-    & .command h2, & .come h2, & .yard-head h2, & .record-title { font-size: 30px; }
-    & .word, & .button { font-size: 18px; }
-    & .button-main { font-size: 24px; }
-    & .command-word { font-size: 72px; }
-  }
+  :root:is(:lang(ja), :lang(zh), :lang(ko)) { --h1: 30px; --h2: 30px; --big: 72px; --small: 18px; }
+  :root:is(:lang(ja), :lang(zh), :lang(ko)) .button-main { font-size: 24px; }
 }

@@ -7,7 +7,6 @@
     "skip": "Zum Inhalt springen",
     "language": "Sprache",
     "automatic": "Automatisch",
-    "automaticIs": "Automatisch ({name})",
     "toNight": "Auf Nacht umschalten",
     "toDay": "Auf Tag umschalten"
   },
@@ -178,8 +177,7 @@
     "word": "Gib Laut!",
     "title": "Er versteht deine Sprache und bellt, wenn er fertig ist.",
     "body": "Frag in deiner Sprache, und Pip antwortet in ihr. Wenn PixelLab deine Bilder liefert, bellt er. Das Bellen kannst du ausschalten.",
-    "button": "Bellen anhören",
-    "alt": "Pip hechelt fröhlich"
+    "button": "Bellen anhören"
   },
   "come": {
     "word": "Komm!",

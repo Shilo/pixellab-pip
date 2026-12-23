@@ -7,7 +7,6 @@
     "skip": "Langsung ke isi",
     "language": "Bahasa",
     "automatic": "Otomatis",
-    "automaticIs": "Otomatis ({name})",
     "toNight": "Ganti ke malam",
     "toDay": "Ganti ke siang"
   },
@@ -178,8 +177,7 @@
     "word": "Gonggong!",
     "title": "Ia paham bahasamu, dan menggonggong saat selesai.",
     "body": "Minta dalam bahasamu dan Pip menjawab dengan bahasa yang sama. Saat PixelLab mengirim gambarmu, ia menggonggong. Gonggongannya bisa dimatikan.",
-    "button": "Dengar gonggongannya",
-    "alt": "Pip terengah-engah gembira"
+    "button": "Dengar gonggongannya"
   },
   "come": {
     "word": "Sini!",

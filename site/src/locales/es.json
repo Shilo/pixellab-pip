@@ -7,7 +7,6 @@
     "skip": "Saltar al contenido",
     "language": "Idioma",
     "automatic": "Automático",
-    "automaticIs": "Automático ({name})",
     "toNight": "Cambiar a noche",
     "toDay": "Cambiar a día"
   },
@@ -178,8 +177,7 @@
     "word": "¡Habla!",
     "title": "Entiende tu idioma y ladra cuando termina.",
     "body": "Pide en tu idioma y Pip te responde en él. Cuando PixelLab entrega tus imágenes, ladra. Puedes apagar el ladrido.",
-    "button": "Oír el ladrido",
-    "alt": "Pip jadea contento"
+    "button": "Oír el ladrido"
   },
   "come": {
     "word": "¡Ven!",

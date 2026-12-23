@@ -7,7 +7,6 @@
     "skip": "İçeriğe geç",
     "language": "Dil",
     "automatic": "Otomatik",
-    "automaticIs": "Otomatik ({name})",
     "toNight": "Geceye geç",
     "toDay": "Gündüze geç"
   },
@@ -178,8 +177,7 @@
     "word": "Havla!",
     "title": "Senin dilini anlar, işi bitince havlar.",
     "body": "Kendi dilinde iste, Pip o dilde cevap versin. PixelLab görsellerini teslim edince havlar. Havlamayı kapatabilirsin.",
-    "button": "Havlamayı dinle",
-    "alt": "Pip mutlu mutlu soluyor"
+    "button": "Havlamayı dinle"
   },
   "come": {
     "word": "Gel!",

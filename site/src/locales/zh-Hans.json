@@ -7,7 +7,6 @@
     "skip": "跳到正文",
     "language": "语言",
     "automatic": "自动",
-    "automaticIs": "自动（{name}）",
     "toNight": "切换到夜间",
     "toDay": "切换到白天"
   },
@@ -178,8 +177,7 @@
     "word": "叫一声！",
     "title": "它听得懂你的语言，做完了还会叫一声。",
     "body": "你用哪种语言问，Pip 就用哪种语言答。PixelLab 把画送回来时，它会汪一声。叫声可以关掉。",
-    "button": "听它叫一声",
-    "alt": "Pip 开心地喘着气"
+    "button": "听它叫一声"
   },
   "come": {
     "word": "过来！",
