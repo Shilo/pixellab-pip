@@ -114,7 +114,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     const findX = phone ? Math.min(width - 70, width * .63) : width - (wide ? 143 : 84)
     find = id === 'pip' ? home : {
       x: Math.round(findX),
-      y: start + (phone ? id === 'chest' ? 128 : id === 'fox' ? 121 : 108 : Math.max(findTop, Math.round(space * .47))),
+      y: start + (phone ? id === 'chest' ? 128 : id === 'fox' || id === 'swordsman' ? 123 : 108 : Math.max(findTop, Math.round(space * .47))),
     }
     const bounds: Record<ErrandId, [number, number, number, number]> = wide ? {
       aura: [0, 0, 133, 77],
@@ -136,7 +136,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     const pocket = (px: number, py: number, prx: number, pry: number) => ({
       point: { x: find.x + px, y: find.y + py }, rx: prx, ry: pry,
     })
-    pockets = phone && id === 'aura' ? [pocket(0, -5, 46, 45), pocket(0, 53, 46, 45)] :
+    pockets = phone && id === 'aura' ? [pocket(0, -5, 46, 45), pocket(0, 62, 46, 45)] :
       phone && id === 'chest' ? [pocket(0, -33, 46, 43), pocket(0, 29, 59, 46)] :
       !phone && id === 'swordsman' ? [pocket(0, 0, 78, 27), pocket(0, 0, 29, 77)] : [clearing]
     route = makeTrail(id, home, find, width, start, end, phone)
@@ -170,7 +170,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
       y: Math.min(groundBottom - 52, find.y + (id === 'aura' && wide ? 62 : 36)),
     }
     if (id === 'aura' || id === 'swordsman') {
-      return { x: Math.round(width * .83), y: Math.min(groundBottom - 31, find.y + (id === 'aura' ? 116 : 72)) }
+      return { x: Math.round(width * .83), y: Math.min(groundBottom - 31, find.y + (id === 'aura' ? 125 : 72)) }
     }
     return home
   }
