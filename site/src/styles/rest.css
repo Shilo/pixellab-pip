@@ -92,7 +92,7 @@ code { font: 600 0.9375rem/1.4 ui-monospace, 'Cascadia Mono', Consolas, Menlo, m
   padding: 6px var(--side); background: var(--page); border-bottom: var(--px) solid var(--collar); transition: translate 0.18s steps(4);
 }
 .bar[inert] { translate: 0 -110%; }
-.bar-name { font: 400 var(--small)/1 var(--pixel-small); }
+.bar-name { font: 400 27px/1 'Jersey 15', sans-serif; }
 
 @media (max-width: 1099px) {
   .record, .come-side { grid-template-columns: minmax(0, 1fr); }

@@ -47,8 +47,11 @@ function draw() {
     b.querySelector<HTMLElement>('[data-t]')!.textContent = t(state === 'done' ? 'copy.done' : 'copy.button')
   }
   for (const note of document.querySelectorAll<HTMLElement>('[data-copy-note]')) {
-    note.textContent = key ? t(key) : t(note.dataset.copyNote as WhisperKey)
-    note.classList.toggle('is-idle', !key)
+    // The failure stands above the prompt already.
+    const news = state === 'failed' && note.closest('.come') ? undefined : key
+    note.textContent = t(news ?? (note.dataset.copyNote as WhisperKey))
+    // Once there, the line stays, so that nothing jumps when the news is old.
+    if (news) note.classList.remove('is-idle')
   }
   // After a failure, the help stands right above the selected prompt.
   const help = document.getElementById('prompt-help')!

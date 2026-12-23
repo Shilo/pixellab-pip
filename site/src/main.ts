@@ -30,7 +30,7 @@ const page = `
       <div class="hero-do">
         <p class="lead" ${text('hero.lead')}></p>
         <div class="do-row">${copyButton('button-main')}<button type="button" class="button button-send" data-send>${icon('send')}<span ${text('copy.send')}></span></button></div>
-        <p class="hint" data-copy-note="hero.hint"></p>
+        <p class="hint is-idle" data-copy-note="hero.hint"></p>
       </div>
     </section>
     ${errandsHtml}

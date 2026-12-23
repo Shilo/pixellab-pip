@@ -5,7 +5,7 @@
   padding: 0 var(--side); border-top: 9px solid var(--collar); 
 }
 .top::before { content: ''; position: absolute; inset: 0 0 auto; height: var(--px); background: var(--collar-dark); }
-.name { display: flex; align-items: center; min-height: 72px; font: 400 var(--h2)/1 var(--pixel); text-decoration: none; white-space: nowrap; }
+.name { display: flex; align-items: center; min-height: 72px; font: 400 37.333px/1 'Jersey 10', sans-serif; text-decoration: none; white-space: nowrap; }
 .top-tools { display: flex; align-items: flex-start; gap: 20px; }
 .top-github { display: flex; align-items: center; min-height: 72px; padding-inline: 8px; }
 .sky { display: grid; place-items: center; width: 48px; height: 48px; margin-top: 12px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--ink); }
@@ -38,8 +38,8 @@
 .tag-paw { width: 18px; flex: none; }
 
 .hero {
-  display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 24px clamp(32px, 5vw, 96px); align-items: end;
-  max-width: 1680px; margin-inline: auto; padding: clamp(12px, 2vh, 40px) var(--side) clamp(24px, 3.4vh, 56px);
+  display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 24px clamp(32px, 5vw, 96px); align-items: start;
+  padding: clamp(12px, 2vh, 40px) var(--side) clamp(24px, 3.4vh, 56px);
 }
 .lead { max-width: 34em; }
 .do-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
@@ -49,7 +49,7 @@
 .hint { margin-top: 12px; font-size: 1rem; color: var(--ink-soft); }
 
 /* The words stand on the page. Pip's lawn starts under them. */
-.yard-over { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; max-width: 1680px; margin-inline: auto; padding: 0 var(--side) 18px; }
+.yard-over { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; padding: 0 var(--side) 18px; }
 .yard-over h2 { white-space: nowrap; }
 .yard-note { flex: 1; min-width: min(100%, 30em); line-height: 1.4; text-wrap: pretty; }
 .yard-ask { display: flex; flex: 1 0 100%; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 10px; }
@@ -85,7 +85,7 @@
 @media (max-width: 599px) {
   :root { --side: 20px; }
   .top { gap: 8px; }
-  .name { min-height: 64px; font: 400 var(--small)/1 var(--pixel-small); }
+  .name { min-height: 64px; font: 400 27px/1 'Jersey 15', sans-serif; }
   .top-github { display: none; }
   .tag-list { grid-template-columns: minmax(220px, auto); }
   .top-tools { gap: 6px; }
@@ -99,7 +99,7 @@
   /* The lead has just said it. The line comes back with news after the copy. */
   .hero .hint.is-idle { display: none; }
   .word { padding-inline: 8px; }
-  .button-main { width: calc(100% - 2 * var(--px)); }
+  .button-main { width: calc(100% - 2 * var(--px)); padding-inline: 12px; }
 }
 /* Very narrow: the globe alone opens the languages. Its name for screen readers stays. */
 @media (width < 380px) {
