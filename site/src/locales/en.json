@@ -28,7 +28,7 @@
   },
   "yard": {
     "title": "Past errands",
-    "note": "Pip works in your coding agent, not on this page. These are jobs he has already done. Throw him a word to see the way he took.",
+    "note": "Pip works in your coding agent, not on this page. These are jobs he has already done. Throw him a word and see how he did it.",
     "ask": "Pip, fetch",
     "words": {
       "aura": "an ice aura",
@@ -110,7 +110,7 @@
       "chest": "64 items of 32 by 32 pixels. The chest is one of them.",
       "swordsman": "One walk sheet: four directions, three poses each.",
       "fox": "25 animal faces of 16 by 16 pixels.",
-      "tileset": "16 tiles of 16 by 16 pixels. Together they draw a meadow of any shape. This page draws its lawn the same way, with another set from the showcase.",
+      "tileset": "16 tiles of 16 by 16 pixels. Together they draw a meadow of any shape. This page draws its lawn the same way, with another set from the showcase in calmer colors.",
       "pip": "Himself: 34 by 54 pixels, 9 frames."
     },
     "alt": {

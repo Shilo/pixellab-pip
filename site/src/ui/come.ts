@@ -1,5 +1,6 @@
 import type { WhisperKey } from 'whisper-i18n'
-import { copyButton } from './copy'
+import { t, whisper } from '../i18n'
+import { copyButton, toClipboard } from './copy'
 import { icon } from './icons'
 import { attr, escape, text } from './text'
 
@@ -31,6 +32,8 @@ export const comeHtml = `
         .map((id, i) => `<button type="button" class="word" role="tab" id="agent-${id}" aria-controls="agent-panel" aria-selected="${!i}" tabindex="${i ? -1 : 0}" ${id === 'other' ? text('come.other' as WhisperKey) : 'translate="no"'}>${agents[id]}</button>`)
         .join('')}</div>
       <div class="agent-panel" id="agent-panel" role="tabpanel" tabindex="0" aria-labelledby="agent-claude"><pre translate="no"></pre></div>
+      <button type="button" class="button button-quiet" id="copy-commands"><span class="copy-icon">${icon('copy')}${icon('check')}</span><span></span></button>
+      <p class="sr" id="commands-live" aria-live="polite"></p>
       <p class="small"><a href="${guide}" ${text('come.guide')}></a></p>
       <p class="small"><span ${text('come.web')}></span> <a href="${guide}#claude-code-on-the-web" ${text('come.webLink')}></a></p>
     </div>
@@ -40,6 +43,16 @@ export function startCome() {
   const list = document.querySelector<HTMLElement>('.agents')!
   const panel = document.getElementById('agent-panel')!
   const tabs = [...list.querySelectorAll<HTMLElement>('[role="tab"]')]
+  const pre = panel.querySelector('pre')!
+  const copy = document.getElementById('copy-commands')!
+  const live = document.getElementById('commands-live')!
+  let done = false
+  let timer = 0
+  const draw = () => {
+    copy.classList.toggle('is-done', done)
+    copy.lastElementChild!.textContent = t(done ? 'copy.done' : 'come.copyCommands')
+    live.textContent = done ? t('copy.done') : ''
+  }
   const pick = (i: number, focus = false) => {
     const at = (i + ids.length) % ids.length
     tabs.forEach((tab, n) => {
@@ -48,7 +61,9 @@ export function startCome() {
     })
     if (focus) tabs[at]!.focus()
     panel.setAttribute('aria-labelledby', tabs[at]!.id)
-    panel.querySelector('pre')!.textContent = INSTALL_COMMANDS[ids[at]!]
+    pre.textContent = INSTALL_COMMANDS[ids[at]!]
+    done = false
+    draw()
   }
   list.addEventListener('click', e => {
     const at = tabs.indexOf((e.target as HTMLElement).closest<HTMLElement>('[role="tab"]')!)
@@ -61,6 +76,17 @@ export function startCome() {
     e.preventDefault()
     pick(to, true)
   })
+  copy.addEventListener('click', async () => {
+    done = await toClipboard(pre.textContent!)
+    draw()
+    clearTimeout(timer)
+    if (done) timer = window.setTimeout(() => ((done = false), draw()), 4000)
+    else {
+      panel.focus()
+      getSelection()!.selectAllChildren(pre)
+    }
+  })
+  whisper.subscribe(draw)
   pick(0)
 }
 

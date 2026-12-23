@@ -73,6 +73,7 @@ code { font: 600 0.9375rem/1.4 ui-monospace, 'Cascadia Mono', Consolas, Menlo, m
 .agents .word[aria-selected='true'] { background: var(--act); color: var(--act-ink); }
 .agent-panel { padding: 18px 20px; background: var(--field); overflow-x: auto; }
 .agent-panel pre { min-height: 4.2em; font: 600 1rem/1.5 ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+#copy-commands { margin-top: 15px; }
 .come-commands .small { margin-top: 12px; }
 
 .foot { padding-block: 40px 120px; border-top: var(--px) solid var(--line); }

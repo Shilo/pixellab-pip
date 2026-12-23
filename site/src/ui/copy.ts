@@ -8,7 +8,7 @@ export const handheld = matchMedia('(hover: none) and (pointer: coarse)').matche
 export const copyButton = (extra = '') =>
   `<button type="button" class="button copy ${extra}" data-copy><span class="copy-icon">${icon('copy')}${icon('check')}</span><span data-t="copy.button"></span></button>`
 
-async function toClipboard(value: string) {
+export async function toClipboard(value: string) {
   try {
     await navigator.clipboard.writeText(value)
     return true
