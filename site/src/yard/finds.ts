@@ -28,15 +28,13 @@ export function showFind(
 
   switch (id) {
     case 'aura': {
-      const spread = phone ? 51 : 77
-      const lift = phone ? 42 : 54
-      const preview = phone ? 18 : 28
+      const preview = phone ? 18 : 17
       // Ice is slot four. The other fifteen source cells orbit it in sheet order.
       for (let i = 0; i < 15; i++) {
         const cell = i < 3 ? i : i + 1
         const angle = Math.PI * 2 * i / 15 - Math.PI / 2
-        const dx = Math.round(x + Math.cos(angle) * spread - preview / 2)
-        const dy = Math.round(y + Math.sin(angle) * lift - preview / 2)
+        const dx = Math.round(x + (phone ? Math.cos(angle) * 51 : i < 8 ? -76 : 76) - preview / 2)
+        const dy = Math.round(y + (phone ? Math.sin(angle) * 42 : (i % 8 - 3.5) * 16) - preview / 2)
         ctx.drawImage(source, cell % 4 * 64, Math.floor(cell / 4) * 64, 64, 64, dx, dy, preview, preview)
       }
       const scale = phone ? 1 : 2
@@ -44,16 +42,17 @@ export function showFind(
       break
     }
     case 'chest': {
-      const step = phone ? 11 : 15
+      const step = 11
       for (let i = 0; i < 64; i++) {
         if (i === 60) continue
         const col = i % 8
         const row = Math.floor(i / 8)
         // The full grid is laid out behind the enlarged chest.
-        const cell = phone ? 11 : 15
-        ctx.drawImage(source, col * 32, row * 32, 32, 32, Math.round(x + (col - 3.5) * step - cell / 2), Math.round(y - 11 + row * step), cell, cell)
+        const dx = (phone ? x : x + 40) + (col - 3.5) * step - step / 2
+        const dy = (phone ? y - 11 : y - 44) + row * step
+        ctx.drawImage(source, col * 32, row * 32, 32, 32, Math.round(dx), Math.round(dy), step, step)
       }
-      tile(128, 224, 32, 32, x - 32, y - 70, 2)
+      tile(128, 224, 32, 32, x - (phone ? 32 : 73), y - (phone ? 70 : 35), 2)
       break
     }
     case 'swordsman': {
@@ -68,13 +67,14 @@ export function showFind(
       break
     }
     case 'fox': {
-      const step = phone ? 14 : 22
+      const step = phone ? 14 : 17
       for (let i = 1; i < 25; i++) {
         const col = i % 5
         const row = Math.floor(i / 5)
-        tile(col * 16, row * 16, 16, 16, x + (col - 2) * step - 8, y - 12 + row * step)
+        const dx = (phone ? x : x + 43) + (col - 2) * step - 8
+        tile(col * 16, row * 16, 16, 16, dx, (phone ? y - 12 : y - 43) + row * step)
       }
-      tile(0, 0, 16, 16, x - 24, y - 63, 3)
+      tile(0, 0, 16, 16, x - (phone ? 24 : 68), y - (phone ? 63 : 29), 3)
       break
     }
     case 'tileset': {
@@ -82,8 +82,8 @@ export function showFind(
       terrain(ctx, source, meadow, 64, (gx, gy) => {
         const across = gx / 16
         return gy < 16 || gy > 48 || (across + gy / 16) % 5 === 0 || random(gx, gy) > .83
-      }, x - meadow / 2, y - 48)
-      tile(0, 0, 64, 64, x - 32, y + 15)
+      }, x - (phone ? meadow / 2 : 84), y - (phone ? 48 : 32))
+      tile(0, 0, 64, 64, x + (phone ? -32 : 18), y + (phone ? 23 : -32))
       break
     }
     case 'pip': {

@@ -40,5 +40,5 @@
 
 @media (width < 900px) {
   .pip-yard { height: var(--yard-height, 620px); }
-  .yard-stop { max-inline-size: 32%; }
+  .yard-stop { max-inline-size: 30%; }
 }

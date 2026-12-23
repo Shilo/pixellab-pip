@@ -57,6 +57,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
   let phone = false
   let home: Point = { x: 0, y: 0 }
   let find: Point = home
+  let groundBottom = 0
   let route: Point[] = []
   let previousRoute: Point[] = []
   let reverseRoute: Point[] = []
@@ -100,6 +101,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
 
     const start = Math.ceil(top / scale)
     const end = height - Math.ceil(bottom / scale)
+    groundBottom = end
     const space = end - start
     home = { x: phone ? Math.round(width * .19) : Math.round(width * .11), y: start + Math.round(space * (phone ? .22 : .51)) }
     const findTop = id === 'chest' ? 76 : id === 'fox' ? 69 : id === 'aura' && !phone ? 69 : 55
@@ -117,6 +119,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     route = trace([
       { x: home.x, y: home.y + 31 },
       ...markers,
+      ...(phone || id === 'pip' ? [] : [{ x: find.x - 68, y: find.y + 31 }]),
       { x: landing.x, y: Math.min(end - 7, landing.y + (id === 'pip' && !phone ? 48 : 24)) },
     ])
     thresholds = markers.map(marker => route.findIndex(point => distance(point, marker) < 2.2))
@@ -139,9 +142,11 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
 
   function arrivalPosition(): Point {
     if (id === 'pip') return find
-    return phone
-      ? { x: Math.round(width * .18), y: find.y + 41 }
-      : { x: find.x - 105, y: find.y + 47 }
+    if (!phone) return { x: find.x - 105, y: find.y + 32 }
+    if (id === 'aura' || id === 'swordsman') {
+      return { x: Math.round(width * .83), y: Math.min(groundBottom - 31, find.y + 72) }
+    }
+    return { x: Math.round(width * .18), y: find.y + 41 }
   }
 
   function pipPosition(): Point {
@@ -181,10 +186,11 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
         const p = { x, y }
         const nearRoute = trail.some(point => distance(p, point) < 13) ||
           (running && receding.some(point => distance(p, point) < 13))
-        const nearFind = Math.hypot((x - find.x) / (phone ? .88 : 1.25), (y - find.y) * .92) < (phone ? 47 : 66)
+        const findRadius = running ? Math.max(0, (progress - .77) / .23) : 1
+        const nearFind = Math.hypot((x - find.x) / (phone ? .88 : 1.4), (y - find.y) * .92) <
+          (phone ? 47 : 66) * findRadius
         const oldFind = previousRoute.at(-1)
-        const wearingIn = !running || progress > .86
-        return !(nearRoute || (wearingIn && nearFind) || distance(p, home) < 23 ||
+        return !(nearRoute || nearFind || distance(p, home) < 23 ||
           (running && oldFind && back < .33 && distance(p, oldFind) < 28 * (1 - back * 2)))
       })
     }
@@ -232,9 +238,9 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
         if (point && (i + 1) / 26 < progress) {
           const x = Math.round(point.x)
           const y = Math.round(point.y) + (i % 2 ? 3 : -3)
-          ctx.fillStyle = dark ? '#b4a4b1' : '#c29373'
+          ctx.fillStyle = dark ? '#c1aebf' : '#c29373'
           ctx.fillRect(x - 3, y + 1, 7, 2)
-          ctx.fillStyle = dark ? '#f1e9f1' : '#4c312b'
+          ctx.fillStyle = dark ? '#181018' : '#4c312b'
           ctx.fillRect(x - 2, y - 1, 5, 2)
           ctx.fillRect(x - 1, y - 2, 3, 3)
         }
