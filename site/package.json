@@ -1,0 +1,19 @@
+{
+  "name": "pixellab-pip-site",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --port 4171 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4171 --strictPort"
+  },
+  "dependencies": {
+    "whisper-i18n": "^3.1.1"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

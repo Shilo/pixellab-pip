@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "title": "PixelLab Pip: a tiny pup who fetches the right PixelLab workflow",
+    "description": "An unofficial skill for your coding agent. Ask for pixel art in plain words. Pip picks the PixelLab tool, asks before he spends your credits, and brings back the files."
+  },
+  "nav": {
+    "skip": "Skip to the content",
+    "language": "Language",
+    "automatic": "Automatic",
+    "automaticIs": "Automatic ({name})",
+    "toNight": "Switch to night",
+    "toDay": "Switch to day"
+  },
+  "hero": {
+    "title": "Meet PixelLab Pip: a tiny pup who fetches the right PixelLab workflow.",
+    "lead": "An unofficial skill for your coding agent. Ask for pixel art in plain words. Pip picks the PixelLab tool, asks before he spends your credits, and brings back the files.",
+    "hint": "Paste it into Claude Code, Codex, Cursor or another coding agent."
+  },
+  "copy": {
+    "button": "Copy install prompt",
+    "done": "Copied",
+    "next": "Now paste it into your coding agent. It does the rest and tells you when Pip is ready.",
+    "nextPhone": "Is your coding agent on a computer? Send the prompt there.",
+    "send": "Send to my computer",
+    "shareTitle": "Install prompt for PixelLab Pip",
+    "failed": "Your browser did not allow copying. The prompt is selected below, so press Ctrl+C or Cmd+C.",
+    "failedPhone": "Your browser did not allow copying. The prompt is selected below. Hold it, then tap Copy."
+  },
+  "yard": {
+    "title": "Past errands",
+    "note": "Pip works in your coding agent, not on this page. These are jobs he has already done. Throw him a word to see the way he took.",
+    "ask": "Pip, fetch",
+    "map": "Pip's lawn, with the path he took on this errand",
+    "words": {
+      "aura": "an ice aura",
+      "chest": "a treasure chest",
+      "swordsman": "a swordsman",
+      "fox": "a fox",
+      "tileset": "a grass tileset",
+      "pip": "yourself"
+    },
+    "stops": {
+      "aura": { "a": "Draw 16 auras", "b": "Make each one move", "c": "Pack the frames" },
+      "chest": { "a": "Draw 64 items", "b": "Remove the background" },
+      "swordsman": { "a": "Draw him from all sides", "b": "Make him walk", "c": "Pack the walk sheet" },
+      "fox": { "a": "Draw 25 animals, one by one", "b": "Cut each to 8 colors", "c": "Pack the sheet" },
+      "tileset": { "a": "Draw 16 tiles that fit together" },
+      "pip": { "a": "Draw a puppy", "b": "Make him pant", "c": "Trim the edges" }
+    },
+    "back": "Pip is back with {thing}."
+  }
+}

@@ -1,0 +1,54 @@
+import './styles/base.css'
+import './styles/first.css'
+import { language } from './i18n'
+import { copyButton, startCopy } from './ui/copy'
+import { startErrands, errandsHtml } from './ui/errands'
+import { icon } from './ui/icons'
+import { languageMenu, startLanguageMenu } from './ui/language'
+import { attr, fillTexts, text } from './ui/text'
+import { t, whisper } from './i18n'
+import { onTheme, theme, toggleTheme } from './ui/theme'
+
+const page = `
+  <a class="skip" href="#main" ${text('nav.skip')}></a>
+  <header class="top">
+    <a class="name" href="#main" translate="no">PixelLab Pip</a>
+    <div class="top-tools">
+      <a class="quiet top-github" href="https://github.com/Shilo/pixellab-pip">GitHub</a>
+      <button class="sky" type="button" id="theme">${icon('sun', 24)}${icon('moon', 24)}</button>
+      ${languageMenu}
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <h1 ${text('hero.title')}></h1>
+      <div class="hero-do">
+        <p class="lead" ${text('hero.lead')}></p>
+        <div class="do-row">${copyButton('button-main')}<button type="button" class="button button-send" data-send>${icon('send')}<span ${text('copy.send')}></span></button></div>
+        <p class="hint" data-copy-note="hero.hint"></p>
+      </div>
+    </section>
+    ${errandsHtml}
+  </main>
+  <p class="sr" id="copy-live" role="status"></p>`
+
+await language.init({ fallback: 'en' })
+document.getElementById('app')!.innerHTML = page
+fillTexts()
+
+const head = () => {
+  document.title = t('meta.title')
+  document.querySelector('meta[name="description"]')!.setAttribute('content', t('meta.description'))
+  const button = document.getElementById('theme')!
+  button.setAttribute('aria-label', t(theme() === 'dark' ? 'nav.toDay' : 'nav.toNight'))
+  button.title = button.getAttribute('aria-label')!
+}
+document.getElementById('theme')!.addEventListener('click', toggleTheme)
+onTheme(head)
+whisper.subscribe(head)
+head()
+
+startLanguageMenu()
+startCopy()
+startErrands()
+void attr

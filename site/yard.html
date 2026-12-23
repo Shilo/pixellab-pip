@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Yard test</title>
+<style>
+  body { margin: 0; background: #f8eedb; font: 700 16px/1.2 sans-serif; }
+  @media (prefers-color-scheme: dark) { body { background: #170812; color: #f1e4cc; } }
+  main { margin-block: 60px; } button { font: inherit; padding: 12px; }
+</style>
+<main><div id="yard"></div></main>
+<p id="go"></p><pre id="log"></pre>
+<script type="module">
+  import { createYard } from './src/yard/index.ts'
+  const phone = innerWidth < 700, log = document.getElementById('log')
+  const yard = createYard(document.getElementById('yard'), {
+    theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+    still: matchMedia('(prefers-reduced-motion: reduce)').matches,
+    stopLabel: (id, n) => `${id} stop ${n + 1}`,
+    insets: () => (phone ? { top: 96, bottom: 120 } : { top: 112, bottom: 0 }),
+    onStop: (id, n) => (log.textContent += `stop ${id} ${n}\n`),
+    onFetched: id => (log.textContent += `fetched ${id}\n`),
+  })
+  window.yard = yard
+  yard.run('aura', true)
+  for (const id of ['aura', 'chest', 'swordsman', 'fox', 'tileset', 'pip']) {
+    const b = Object.assign(document.createElement('button'), { textContent: id, onclick: () => yard.run(id) }); b.dataset.id = id
+    document.getElementById('go').append(b)
+  }
+</script>

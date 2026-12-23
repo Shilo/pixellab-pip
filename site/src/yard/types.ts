@@ -1,0 +1,54 @@
+// The agreement between the yard (src/yard) and the page around it.
+export type ErrandId = 'aura' | 'chest' | 'swordsman' | 'fox' | 'tileset' | 'pip'
+export type Theme = 'light' | 'dark'
+
+export interface Stop {
+  /** `pixellab`: a call to PixelLab that the blueprint records. `computer`: free work on the user's own computer. */
+  where: 'pixellab' | 'computer'
+  /** The exact name from the blueprint, such as `POST /v2/generate-image-v2`. Only for `pixellab`. */
+  call?: string
+  /** How often the blueprint makes this call. */
+  times?: number
+}
+
+export interface Errand {
+  id: ErrandId
+  /** The user's request, word for word from the blueprint or the showcase page. Never translated. */
+  asked: string
+  /** True when the repo only has a summary of the request. */
+  askedIsSummary?: boolean
+  stops: Stop[]
+  /** How many pieces came back from the request, and the one that the visitor's word names. */
+  pieces: number
+  /** Bundled address of the whole file, its size in pixels, and the page that documents it. */
+  file: { src: string; width: number; height: number; name: string }
+  docs: string
+  blueprint: string
+  /** A clean crop for "Save PNG", in pixels of `file`. Leave it out when there is none. */
+  piece?: { x: number; y: number; width: number; height: number; name: string }
+}
+
+export interface YardOptions {
+  theme: Theme
+  still: boolean
+  /** Text on the sign at a stop, already translated. */
+  stopLabel(id: ErrandId, stop: number): string
+  /** Pixels of the host that the page's own text covers. The yard keeps Pip, path, signs and finds out of them. */
+  insets(): { top: number; bottom: number }
+  /** The path has just reached this stop (also called, in order, when the run is skipped or still). */
+  onStop?(id: ErrandId, stop: number): void
+  /** The find is on the ground and Pip is back. */
+  onFetched?(id: ErrandId): void
+}
+
+export interface Yard {
+  /** Runs an errand. `still` draws the end state at once. A second call during a run finishes the first one at once. */
+  run(id: ErrandId, still?: boolean): void
+  /** Jumps to the end of the current run. */
+  skip(): void
+  setTheme(theme: Theme): void
+  setStill(still: boolean): void
+  /** Texts or insets changed. */
+  refresh(): void
+  destroy(): void
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>PixelLab Pip: a tiny pup who fetches the right PixelLab workflow</title>
+    <meta name="description" content="An unofficial skill for your coding agent. Ask for pixel art in plain words. Pip picks the PixelLab tool, asks before he spends your credits, and brings back the files." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#3f9abe" />
+    <script>
+      // Before the first paint: the remembered choice, else the system's setting.
+      ;(function (root) {
+        var saved
+        try { saved = localStorage.getItem('pixellab-pip-site-theme') } catch (e) {}
+        root.dataset.theme = saved === 'light' || saved === 'dark' ? saved : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      })(document.documentElement)
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>
+      <h1>Meet PixelLab Pip: a tiny pup who fetches the right PixelLab workflow.</h1>
+      <p>An unofficial skill for your coding agent. Ask for pixel art in plain words. Pip picks the PixelLab tool, asks before he spends your credits, and brings back the files.</p>
+      <p><a href="https://github.com/Shilo/pixellab-pip#install">Install PixelLab Pip from GitHub</a></p>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

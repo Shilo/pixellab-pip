@@ -1,0 +1,78 @@
+import type { WhisperKey } from 'whisper-i18n'
+import { t, whisper } from '../i18n'
+import { icon } from './icons'
+
+/** A phone or tablet: the coding agent is most likely on another machine. */
+export const handheld = matchMedia('(hover: none) and (pointer: coarse)').matches
+
+export const copyButton = (extra = '') =>
+  `<button type="button" class="button copy ${extra}" data-copy><span class="copy-icon">${icon('copy')}${icon('check')}</span><span data-t="copy.button"></span></button>`
+
+async function toClipboard(value: string) {
+  try {
+    await navigator.clipboard.writeText(value)
+    return true
+  } catch {
+    // Older browsers and pages without permission: the old way, from a field off the screen.
+    const field = Object.assign(document.createElement('textarea'), { value, readOnly: true })
+    field.style.cssText = 'position:fixed;inset:0 auto auto 0;opacity:0'
+    const back = document.activeElement as HTMLElement | null
+    document.body.append(field)
+    field.select()
+    let done = false
+    try {
+      done = document.execCommand('copy')
+    } catch {
+      done = false
+    }
+    field.remove()
+    back?.focus({ preventScroll: true })
+    return done
+  }
+}
+
+let state: 'idle' | 'done' | 'failed' = 'idle'
+let timer = 0
+
+const message = (): WhisperKey | undefined =>
+  state === 'done' ? (handheld ? 'copy.nextPhone' : 'copy.next') : state === 'failed' ? (handheld ? 'copy.failedPhone' : 'copy.failed') : undefined
+
+function draw() {
+  const key = message()
+  for (const b of document.querySelectorAll<HTMLElement>('[data-copy]')) {
+    b.classList.toggle('is-done', state === 'done')
+    b.querySelector<HTMLElement>('[data-t]')!.textContent = t(state === 'done' ? 'copy.done' : 'copy.button')
+  }
+  for (const note of document.querySelectorAll<HTMLElement>('[data-copy-note]')) note.textContent = key ? t(key) : t(note.dataset.copyNote as WhisperKey)
+  document.getElementById('copy-live')!.textContent = key ? t(key) : ''
+  document.documentElement.classList.toggle('prompt-copied', state === 'done')
+}
+
+export function startCopy() {
+  document.addEventListener('click', async e => {
+    const target = e.target as HTMLElement
+    if (target.closest('[data-copy]')) {
+      const done = await toClipboard(INSTALL_PROMPT)
+      state = done ? 'done' : 'failed'
+      draw()
+      clearTimeout(timer)
+      if (done) timer = window.setTimeout(() => ((state = 'idle'), draw()), 12000)
+      else {
+        // Nothing left but the visitor's own hands: show the prompt and select it.
+        const prompt = document.getElementById('prompt')!
+        prompt.scrollIntoView({ block: 'center' })
+        prompt.focus({ preventScroll: true })
+        getSelection()!.selectAllChildren(prompt)
+      }
+    } else if (target.closest('[data-send]')) {
+      try {
+        await navigator.share({ title: t('copy.shareTitle'), text: INSTALL_PROMPT })
+      } catch {
+        // The visitor closed the share sheet.
+      }
+    }
+  })
+  document.documentElement.classList.toggle('can-send', handheld && 'share' in navigator)
+  whisper.subscribe(draw)
+  draw()
+}
