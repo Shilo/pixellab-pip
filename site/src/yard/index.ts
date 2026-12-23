@@ -6,12 +6,13 @@ import pipStill from '../../../docs/showcase/pip/pip.png?url'
 import { errandById } from './errands'
 import { showFind } from './finds'
 import { frameAt, loadGif, loadImage } from './images'
+import { placeSigns } from './labels'
 import { arrival, crossing, departure, drawPuff, drawRustle, returning, trailProgress } from './motion'
 import { drawHouse, drawMeadow, housePosition } from './scenery'
 import { blades, cleanTerrain, distance, random, terrain, trace } from './terrain'
 import { arms, clearingContains, makeTrail } from './trails'
 import type { Point } from './terrain'
-import type { ErrandId, Yard, YardOptions } from './types'
+import type { ErrandId, Rect, Yard, YardOptions } from './types'
 import './yard.css'
 
 export { errands } from './errands'
@@ -73,6 +74,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
   let departedFrom: Point = home
   let thresholds: number[] = []
   let markers: Point[] = []
+  let stopRects: Rect[] = []
   let reached = 0
   let animation = 0
   let clock = 0
@@ -119,8 +121,8 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
       x: phone ? Math.round(width * .18) : Math.max(110, Math.round(width * .17)),
       y: start + (phone ? 35 : Math.round(space * .44)),
     }
-    const findTop = id === 'chest' ? (wide ? 53 : 70) : id === 'aura' && wide ? 65 : 51
-    const findX = phone ? Math.min(width - 59, width * .64) : width - (wide ? 143 : 84)
+    const findTop = id === 'aura' ? (wide ? 65 : 70) : id === 'swordsman' ? 61 : 52
+    const findX = phone ? Math.min(width - 59, width * .64) : width - (wide ? 143 : 96)
     find = id === 'pip' ? home : {
       x: Math.round(findX),
       y: start + (phone ? phoneFindOffset[id] : Math.max(findTop, Math.round(space * .47))),
@@ -134,10 +136,10 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
       pip: [0, 0, 49, 68],
     } : {
       aura: [-14, 15, 66, 70],
-      chest: [0, 0, 63, 81],
+      chest: [0, 0, phone ? 63 : 91, phone ? 81 : 49],
       swordsman: [0, 0, 26, 28],
-      fox: [0, -9, 59, 61],
-      tileset: [0, 20, 48, 85],
+      fox: [0, phone ? -9 : 0, phone ? 59 : 86, phone ? 61 : 45],
+      tileset: [0, phone ? 20 : 0, phone ? 48 : 88, phone ? 85 : 52],
       pip: [0, 0, phone ? 30 : 49, phone ? 40 : 66],
     }
     const [dx, dy, rx, ry] = bounds[id]
@@ -161,17 +163,33 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
   }
 
   function drawSigns() {
-    stops.replaceChildren(...markers.map((point, index) => {
+    const signs = markers.map((_, index) => {
       const stop = document.createElement('li')
       stop.className = 'yard-stop'
       stop.classList.toggle('is-reached', index < reached)
       stop.dataset.where = errandById[id].stops[index]!.where
-      const edge = width * (phone ? .16 : .12)
-      stop.style.left = `${Math.max(edge, Math.min(width - edge, point.x)) * scale}px`
-      stop.style.top = `${point.y * scale}px`
       stop.textContent = options.stopLabel(id, index)
       return stop
-    }))
+    })
+    stops.replaceChildren(...signs)
+    const { pip, house, find } = artRects()
+    stopRects = placeSigns(signs, markers.map(p => ({ x: p.x * scale, y: p.y * scale })),
+      [...pip, house, ...find], width * scale, height * scale)
+  }
+
+  function artRects() {
+    const toCss = (r: Rect): Rect => ({
+      x: r.x * scale, y: r.y * scale, width: r.width * scale, height: r.height * scale,
+    })
+    const at = arrivalPosition()
+    const pip = [home, at]
+      .filter((point, i) => !i || point.x !== home.x || point.y !== home.y)
+      .map(point => toCss({ x: point.x - 17, y: point.y - 27, width: 34, height: 54 }))
+    const house = toCss({ ...housePosition(home, phone), width: 44, height: 40 })
+    const findRects: Rect[] = []
+    showFind(ctx, id, find, phone ? 'phone' : wide ? 'wide' : 'compact', 0, undefined, undefined,
+      rect => findRects.push(toCss(rect)))
+    return { pip, house, find: findRects }
   }
 
   function arrivalPosition(): Point {
@@ -382,6 +400,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
   }
 
   const yard: Yard = {
+    rects: () => ({ ...artRects(), stops: stopRects }),
     exit: () => ({ x: exitX, scale }),
     pip() {
       const position = pipPosition()
@@ -402,6 +421,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
       resize.disconnect()
       intersection.disconnect()
       document.removeEventListener('visibilitychange', schedule)
+      document.fonts.removeEventListener('loadingdone', refresh)
       window.removeEventListener('resize', refresh)
       canvas.removeEventListener('click', skip)
       schedule()
@@ -414,6 +434,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
   resize.observe(host)
   intersection.observe(host)
   document.addEventListener('visibilitychange', schedule)
+  document.fonts.addEventListener('loadingdone', refresh)
   window.addEventListener('resize', refresh)
   canvas.addEventListener('click', skip)
   refresh()

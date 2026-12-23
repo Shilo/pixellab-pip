@@ -1,0 +1,69 @@
+import type { Point } from './terrain'
+import type { Rect } from './types'
+
+function clear(a: Rect, b: Rect, gap: number) {
+  return a.x + a.width + gap <= b.x || b.x + b.width + gap <= a.x ||
+    a.y + a.height + gap <= b.y || b.y + b.height + gap <= a.y
+}
+
+export function placeSigns(signs: HTMLElement[], marks: Point[], obstacles: Rect[], width: number, height: number) {
+  const edge = 15
+  const gap = 6
+  const sizes = [[166, 0], [124, 13], [105, 12], [88, 11]]
+
+  for (const [maximum, font] of sizes as [number, number][]) {
+    const choices = signs.map((sign, index) => {
+      sign.style.maxInlineSize = `${Math.min(maximum, width * .34)}px`
+      sign.style.fontSize = font ? `${font}px` : ''
+      const { width: w, height: h } = sign.getBoundingClientRect()
+      const mark = marks[index]!
+      const options: Rect[] = []
+      const add = (left: number, top: number) => {
+        const x = Math.round(Math.max(edge, Math.min(width - edge - w, left)))
+        const y = Math.round(Math.max(edge, Math.min(height - edge - h, top)))
+        if (x < edge || y < edge || x + w > width - edge + 1 || y + h > height - edge + 1) return
+        const rect = { x, y, width: w, height: h }
+        if (obstacles.every(other => clear(rect, other, gap))) options.push(rect)
+      }
+      for (const dx of [-24, 0, 24]) {
+        add(mark.x - w / 2 + dx, mark.y - h - 12)
+        add(mark.x - w / 2 + dx, mark.y + 12)
+        add(mark.x - w - 12, mark.y - h / 2 + dx)
+        add(mark.x + 12, mark.y - h / 2 + dx)
+      }
+      for (let y = edge; y <= height - edge - h + 1; y += 13) {
+        for (let x = edge; x <= width - edge - w + 1; x += 14) add(x, y)
+        add(width - edge - w, y)
+      }
+      const rank = (r: Rect) => (r.x + w / 2 - mark.x) ** 2 + (r.y + h / 2 - mark.y) ** 2
+      return options.sort((a, b) => rank(a) - rank(b))
+    })
+    const order = choices.map((_, i) => i).sort((a, b) => choices[a]!.length - choices[b]!.length)
+    const placed: Rect[] = []
+    const fit = (depth: number): boolean => {
+      if (depth === order.length) return true
+      const i = order[depth]!
+      for (const candidate of choices[i]!) {
+        if (placed.some(other => !clear(candidate, other, gap))) continue
+        placed[i] = candidate
+        if (fit(depth + 1)) return true
+        delete placed[i]
+      }
+      return false
+    }
+    if (!fit(0)) continue
+    for (const [i, rect] of placed.entries()) {
+      const sign = signs[i]!
+      sign.style.left = `${rect.x}px`
+      sign.style.top = `${rect.y}px`
+    }
+    return placed
+  }
+  // A fit can become impossible under an arbitrarily large user font override.
+  // Keep the ordered list accessible below the drawing in that case.
+  for (const [i, sign] of signs.entries()) {
+    sign.classList.add('sr')
+    sign.style.top = `${height + i}px`
+  }
+  return []
+}

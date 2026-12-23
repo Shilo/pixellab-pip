@@ -2,6 +2,9 @@
 export type ErrandId = 'aura' | 'chest' | 'swordsman' | 'fox' | 'tileset' | 'pip'
 export type Theme = 'light' | 'dark'
 
+/** A box in CSS pixels relative to the yard host. */
+export interface Rect { x: number; y: number; width: number; height: number }
+
 export interface Stop {
   /** `pixellab`: a call to PixelLab that the blueprint records. `computer`: free work on the user's own computer. */
   where: 'pixellab' | 'computer'
@@ -42,6 +45,7 @@ export interface YardOptions {
 }
 
 export interface Yard {
+  rects(): { pip: Rect[]; house: Rect; find: Rect[]; stops: Rect[] }
   /** Bottom trail center in native pixels, and CSS pixels per native pixel. */
   exit(): { x: number; scale: number }
   /** Center of Pip relative to the host, in CSS pixels. */

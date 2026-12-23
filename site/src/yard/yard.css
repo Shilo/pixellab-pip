@@ -27,7 +27,8 @@
 
 .yard-stop {
   position: absolute;
-  transform: translate(-50%, 8px);
+  left: 0;
+  top: 0;
   inline-size: max-content;
   max-inline-size: min(24%, 11rem);
   text-align: center;
