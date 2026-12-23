@@ -157,8 +157,8 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
       trace([{ x: find.x, y: find.y - 58 }, cross, { x: find.x, y: find.y + 50 }]),
     ] : []
     holes = id === 'fox' ? Array.from({ length: 25 }, (_, i) => ({
-      x: (phone ? width * .47 : (home.x + finish.x) / 2) + (i % 5 - 2) * (phone ? 10 : 13),
-      y: start + space * (phone ? .63 : .66) + (Math.floor(i / 5) - 2) * 9,
+      x: (phone ? width * .47 : (home.x + finish.x) / 2) + (i % 5 - 2) * (phone ? 10 : 13) + (Math.floor(i / 5) % 2) * 3,
+      y: start + space * (phone ? .63 : .66) + (Math.floor(i / 5) - 2) * 9 + Math.round(random(i, 7) * 2),
     })) : []
     drawSigns()
     paint(performance.now())
@@ -286,11 +286,12 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
         const x = Math.round(point.x)
         const y = Math.round(point.y)
         ctx.fillStyle = dark ? '#e2d8e1' : '#ba8a78'
-        ctx.fillRect(x - 3, y - 2, 7, 5)
-        ctx.fillRect(x - 2, y - 3, 5, 7)
+        ctx.fillRect(x - 3, y - 1, 7, 3)
+        ctx.fillRect(x - 2, y - 2, 5, 5)
+        ctx.fillRect(x + 4, y + 2, 1, 1)
         ctx.fillStyle = dark ? '#121014' : '#3d2936'
         ctx.fillRect(x - 2, y - 1, 5, 3)
-        ctx.fillRect(x - 1, y - 2, 3, 3)
+        ctx.fillRect(x - 1, y - 2, 2, 2)
       }
     }
   }
