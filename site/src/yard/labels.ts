@@ -6,7 +6,10 @@ function clear(a: Rect, b: Rect, gap: number) {
     a.y + a.height + gap <= b.y || b.y + b.height + gap <= a.y
 }
 
-export function placeSigns(signs: HTMLElement[], marks: Point[], obstacles: Rect[], width: number, height: number) {
+export function placeSigns(
+  signs: HTMLElement[], marks: Point[], obstacles: Rect[], width: number, height: number,
+  inside: (rect: Rect) => boolean,
+) {
   const edge = 15
   const gap = 6
   const sizes = [[166, 0], [124, 13], [105, 12], [88, 11]]
@@ -23,7 +26,7 @@ export function placeSigns(signs: HTMLElement[], marks: Point[], obstacles: Rect
         const y = Math.round(Math.max(edge, Math.min(height - edge - h, top)))
         if (x < edge || y < edge || x + w > width - edge + 1 || y + h > height - edge + 1) return
         const rect = { x, y, width: w, height: h }
-        if (obstacles.every(other => clear(rect, other, gap))) options.push(rect)
+        if (inside(rect) && obstacles.every(other => clear(rect, other, gap))) options.push(rect)
       }
       for (const dx of [-24, 0, 24]) {
         add(mark.x - w / 2 + dx, mark.y - h - 12)

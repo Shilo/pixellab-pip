@@ -21,6 +21,7 @@ export { errands } from './errands'
 const phoneFindOffset: Record<ErrandId, number> = {
   aura: 62, chest: 84, swordsman: 76, fox: 72, tileset: 68, pip: 0,
 }
+const edgeRipple = (x: number) => Math.round(Math.sin(x / 27) * 4 + random(x, 27) * 4)
 
 export function createYard(host: HTMLElement, options: YardOptions): Yard {
   const canvas = document.createElement('canvas')
@@ -172,8 +173,17 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     })
     stops.replaceChildren(...signs)
     const { pip, house, find } = artRects()
+    const upper = Array.from({ length: width }, (_, x) => (12 + edgeRipple(x)) * scale)
+    const lower = Array.from({ length: width }, (_, x) =>
+      (x < meadowWidth ? height : height - 14 - edgeRipple(x + 19)) * scale)
+    const inside = (rect: Rect) => {
+      for (let x = Math.floor((rect.x - 3) / scale); x < Math.ceil((rect.x + rect.width + 3) / scale); x++) {
+        if (rect.y - 3 < (upper[x] ?? Infinity) || rect.y + rect.height + 3 > (lower[x] ?? 0)) return false
+      }
+      return true
+    }
     placeSigns(signs, markers.map(p => ({ x: p.x * scale, y: p.y * scale })),
-      [...pip, house, ...find], width * scale, height * scale)
+      [...pip, house, ...find], width * scale, height * scale, inside)
   }
 
   function artRects() {
@@ -240,12 +250,11 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     const opened = Math.max(0, (progress - .82) / .18)
     const back = trailProgress(runTime - departure, reverseRoute.length ? returning : 300)
     const receding = previousRoute.slice(0, Math.ceil(previousRoute.length * (1 - back)))
-    const roughness = (x: number) => Math.round(Math.sin(x / 27) * 4 + random(x, 27) * 4)
     ctx.save()
     ctx.beginPath()
     for (let x = 0; x < width; x++) {
-      const top = 12 + roughness(x)
-      const bottom = x < meadowWidth ? height : height - 14 - roughness(x + 19)
+      const top = 12 + edgeRipple(x)
+      const bottom = x < meadowWidth ? height : height - 14 - edgeRipple(x + 19)
       ctx.rect(x, top, 1, bottom - top)
     }
     ctx.clip()
@@ -276,7 +285,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
       if (x < meadowWidth) continue
       const r = random(x, 91)
       ctx.fillStyle = grass[Math.floor(r * grass.length)]!
-      blades(ctx, x, height - 13 - roughness(x + 19), 3 + Math.floor(r * 7), (r - .5) * 5)
+      blades(ctx, x, height - 13 - edgeRipple(x + 19), 3 + Math.floor(r * 7), (r - .5) * 5)
     }
     const destination = pipPosition()
     drawMeadow(ctx, width, groundTop, groundBottom, dark, (x, y) =>
@@ -288,7 +297,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     for (let x = 0; x < width; x += 2) {
       const r = random(x, 27)
       ctx.fillStyle = grass[Math.floor(r * grass.length)]!
-      blades(ctx, x, 14 + roughness(x), 3 + Math.floor(r * 8), (r - .5) * 6)
+      blades(ctx, x, 14 + edgeRipple(x), 3 + Math.floor(r * 8), (r - .5) * 6)
     }
 
     const time = still ? 0 : elapsed
