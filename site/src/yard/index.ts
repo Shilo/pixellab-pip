@@ -14,12 +14,12 @@ import './yard.css'
 export { errands } from './errands'
 
 const profile: Record<ErrandId, number[]> = {
-  aura: [0.34, -0.13, 0.30],
-  chest: [-0.26, -0.20],
-  swordsman: [0.12, 0.27, -0.23],
-  fox: [0.31, 0.21],
-  tileset: [-0.30],
-  pip: [0.12, -0.30, 0.24],
+  aura: [.38, .31, .43],
+  chest: [.43, .68],
+  swordsman: [.75, .62, .49],
+  fox: [.29, .29],
+  tileset: [.51],
+  pip: [.74, .61, .26],
 }
 
 export function createYard(host: HTMLElement, options: YardOptions): Yard {
@@ -55,10 +55,13 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
   let scale = 1
   let deviceScale = 1
   let phone = false
+  let wide = false
   let home: Point = { x: 0, y: 0 }
   let find: Point = home
   let groundBottom = 0
   let route: Point[] = []
+  let sidePaths: Point[][] = []
+  let holes: Point[] = []
   let previousRoute: Point[] = []
   let reverseRoute: Point[] = []
   let departedFrom: Point = home
@@ -88,8 +91,9 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     deviceScale = Math.max(1, Math.round((phone ? 2 : 3) * ratio))
     scale = deviceScale / ratio
     const { top, bottom } = options.insets()
-    const target = phone ? Math.max(620, top + bottom + 330) : Math.max(560, top + bottom + 340)
+    const target = phone ? Math.max(620, top + bottom + 356) : Math.max(615, top + bottom + 436)
     width = Math.floor(hostWidth / scale)
+    wide = !phone && width >= 425
     height = Math.ceil(target / scale)
     host.style.setProperty('--yard-height', `${height * scale}px`)
     canvas.width = width * deviceScale
@@ -103,26 +107,57 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     const end = height - Math.ceil(bottom / scale)
     groundBottom = end
     const space = end - start
-    home = { x: phone ? Math.round(width * .19) : Math.round(width * .11), y: start + Math.round(space * (phone ? .22 : .51)) }
-    const findTop = id === 'chest' ? 76 : id === 'fox' ? 69 : id === 'aura' && !phone ? 69 : 55
-    find = { x: Math.round(width * (phone ? .62 : .77)), y: start + Math.max(findTop, Math.round(space * (phone ? .32 : .48))) }
+    home = {
+      x: phone ? Math.round(width * .18) : Math.max(id === 'pip' ? 94 : 81, Math.round(width * .17)),
+      y: start + Math.round(space * (phone ? .24 : .40)),
+    }
+    if (id === 'pip' && !phone) home.y = start + Math.round(space * .46)
+    const findTop = id === 'chest' ? (wide ? 53 : 73) : id === 'aura' && wide ? 73 : 60
+    const findX = phone ? Math.min(width - 67, width * .64) : width - (wide ? 124 : 84)
+    find = id === 'pip' ? home : {
+      x: Math.round(findX),
+      y: start + Math.max(findTop, Math.round(space * (phone ? .30 : .47))),
+    }
     const offsets = profile[id]
+    const launch = { x: home.x + (phone ? 19 : 0), y: home.y + (id === 'pip' && !phone ? 56 : 31) }
+    const landing = arrivalPosition()
+    const finish = { x: landing.x, y: Math.min(end - 8, landing.y + (id === 'pip' && !phone ? 55 : 27)) }
     markers = offsets.map((offset, i) => {
       const fraction = (i + 1) / (offsets.length + 1)
-      if (phone) return {
-        x: Math.round(width * (0.10 + 0.82 * fraction + offset * .12)),
-        y: Math.round(start + space * (0.52 + Math.sin(Math.PI * fraction) ** 4 * .29 + offset * .16)),
+      if (id === 'pip') return {
+        x: Math.round(home.x + (width - home.x) * (.22 + Math.sin(fraction * Math.PI) * .41)),
+        y: Math.round(start + space * offset),
       }
-      return { x: Math.round(width * (.21 + .43 * fraction)), y: Math.round(start + space * (.51 + offset * .55)) }
+      if (phone) return {
+        x: Math.round(width * (.24 + .57 * fraction)),
+        y: Math.round(start + space * (.55 + Math.sin(Math.PI * fraction) ** 4 * .23 + (offset - .5) * .15)),
+      }
+      return {
+        x: Math.round(home.x + (find.x - home.x - (wide ? 91 : 50)) * fraction),
+        y: id === 'tileset' ? launch.y : Math.round(start + space * offset),
+      }
     })
-    const landing = arrivalPosition()
-    route = trace([
-      { x: home.x, y: home.y + 31 },
-      ...markers,
-      ...(phone || id === 'pip' ? [] : [{ x: find.x - 68, y: find.y + 31 }]),
-      { x: landing.x, y: Math.min(end - 7, landing.y + (id === 'pip' && !phone ? 48 : 24)) },
-    ])
+    const waypoints = [launch]
+    for (const [i, marker] of markers.entries()) {
+      const prior = waypoints.at(-1)!
+      if (!phone && id === 'aura') waypoints.push({ x: (prior.x + marker.x) / 2, y: start + space * (.61 + i * .045) })
+      if (!phone && id === 'chest') waypoints.push({ x: marker.x - 10, y: prior.y }, { x: marker.x - 10, y: marker.y })
+      waypoints.push(marker)
+    }
+    if (id === 'pip') waypoints.push({ x: home.x + (phone ? 35 : 57), y: start + space * .23 })
+    if (!phone && id !== 'pip' && id !== 'tileset') waypoints.push({ x: find.x - 69, y: finish.y - 12 })
+    if (id === 'tileset' && !phone) waypoints.push({ x: finish.x, y: launch.y })
+    route = trace([...waypoints, finish])
     thresholds = markers.map(marker => route.findIndex(point => distance(point, marker) < 2.2))
+    const cross = { x: find.x, y: find.y }
+    sidePaths = id === 'swordsman' ? [
+      trace([finish, cross, { x: find.x + 54, y: find.y }]),
+      trace([{ x: find.x, y: find.y - 58 }, cross, { x: find.x, y: find.y + 50 }]),
+    ] : []
+    holes = id === 'fox' ? Array.from({ length: 25 }, (_, i) => ({
+      x: (phone ? width * .47 : (home.x + finish.x) / 2) + (i % 5 - 2) * (phone ? 10 : 13),
+      y: start + space * (phone ? .63 : .66) + (Math.floor(i / 5) - 2) * 9,
+    })) : []
     drawSigns()
     paint(performance.now())
   }
@@ -142,11 +177,14 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
 
   function arrivalPosition(): Point {
     if (id === 'pip') return find
-    if (!phone) return { x: find.x - 105, y: find.y + 32 }
+    if (!phone) return {
+      x: find.x - (wide ? id === 'aura' ? 145 : 109 : 78),
+      y: Math.min(groundBottom - 38, find.y + (id === 'aura' && wide ? 62 : 36)),
+    }
     if (id === 'aura' || id === 'swordsman') {
       return { x: Math.round(width * .83), y: Math.min(groundBottom - 31, find.y + 72) }
     }
-    return { x: Math.round(width * .18), y: find.y + 41 }
+    return home
   }
 
   function pipPosition(): Point {
@@ -167,6 +205,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     const progress = running ? trailProgress(forward) : 1
     const trailEnd = Math.round(progress * (route.length - 1))
     const trail = route.slice(0, trailEnd + 1)
+    const opened = Math.max(0, (progress - .82) / .18)
     const back = trailProgress(runTime - departure, reverseRoute.length ? returning : 300)
     const receding = previousRoute.slice(0, Math.ceil(previousRoute.length * (1 - back)))
     const roughness = (x: number) => Math.round(Math.sin(x / 27) * 4 + random(x, 27) * 4)
@@ -184,13 +223,15 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     if (ground) {
       terrain(ctx, ground, width, height, (x, y) => {
         const p = { x, y }
-        const nearRoute = trail.some(point => distance(p, point) < 13) ||
+        const nearRoute = trail.some(point => distance(p, point) < (id === 'fox' ? 9 : 13)) ||
           (running && receding.some(point => distance(p, point) < 13))
+        const nearArm = opened > 0 && sidePaths.some(arm => arm.some(point => distance(p, point) < 13 * opened))
         const findRadius = running ? Math.max(0, (progress - .77) / .23) : 1
-        const nearFind = Math.hypot((x - find.x) / (phone ? .88 : 1.4), (y - find.y) * .92) <
-          (phone ? 47 : 66) * findRadius
+        const rx = id === 'pip' ? 47 : id === 'swordsman' ? 27 : wide ? 103 : 56
+        const ry = id === 'swordsman' ? 27 : wide ? 72 : 58
+        const nearFind = Math.hypot((x - find.x) / rx, (y - find.y) / ry) < findRadius
         const oldFind = previousRoute.at(-1)
-        return !(nearRoute || nearFind || distance(p, home) < 23 ||
+        return !(nearRoute || nearArm || nearFind || distance(p, home) < 23 ||
           (running && oldFind && back < .33 && distance(p, oldFind) < 28 * (1 - back * 2)))
       })
     }
@@ -210,6 +251,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     const time = still ? 0 : elapsed
     const destination = pipPosition()
     const pip = (gifs.pip && frameAt(gifs.pip, time)) ?? images.home
+    const size = phone ? 'phone' : wide ? 'wide' : 'compact'
     if (running) {
       if (runTime < departure) {
         drawPuff(ctx, departedFrom, runTime / departure, dark)
@@ -222,28 +264,25 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
         if (pop < .23) drawRustle(ctx, route, route.length - 1, dark, false)
         else drawPuff(ctx, destination, (pop - .23) / .77, dark)
         if (id !== 'pip' && pop > .28) {
-          showFind(ctx, id, find, phone, theme, time, images[id], gifs[id])
+          showFind(ctx, id, find, size, time, images[id], gifs[id])
         }
       }
     } else {
       if (id !== 'pip' && pip) {
         ctx.drawImage(pip, destination.x - 17, destination.y - 27)
       }
-      showFind(ctx, id, find, phone, theme, time, images[id], gifs[id])
+      showFind(ctx, id, find, size, time, images[id], gifs[id])
     }
     if (id === 'fox') {
-      // One quiet mark for each paid image call. Follow the same path as the rustle.
-      for (let i = 0; i < 25; i++) {
-        const point = route[Math.floor((i + 1) / 26 * (route.length - 1))]
-        if (point && (i + 1) / 26 < progress) {
-          const x = Math.round(point.x)
-          const y = Math.round(point.y) + (i % 2 ? 3 : -3)
-          ctx.fillStyle = dark ? '#c1aebf' : '#c29373'
-          ctx.fillRect(x - 3, y + 1, 7, 2)
-          ctx.fillStyle = dark ? '#181018' : '#4c312b'
-          ctx.fillRect(x - 2, y - 1, 5, 2)
-          ctx.fillRect(x - 1, y - 2, 3, 3)
-        }
+      for (const point of holes.slice(0, Math.floor(progress * holes.length))) {
+        const x = Math.round(point.x)
+        const y = Math.round(point.y)
+        ctx.fillStyle = dark ? '#e2d8e1' : '#ba8a78'
+        ctx.fillRect(x - 3, y - 2, 7, 5)
+        ctx.fillRect(x - 2, y - 3, 5, 7)
+        ctx.fillStyle = dark ? '#121014' : '#3d2936'
+        ctx.fillRect(x - 2, y - 1, 5, 3)
+        ctx.fillRect(x - 1, y - 2, 3, 3)
       }
     }
   }
