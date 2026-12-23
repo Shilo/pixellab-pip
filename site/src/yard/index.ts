@@ -182,7 +182,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     if (id === 'pip') return find
     if (!phone) return {
       x: find.x - (wide ? id === 'aura' ? 145 : 109 : 78),
-      y: Math.min(groundBottom - 38, find.y + (id === 'aura' && wide ? 62 : 36)),
+      y: Math.min(groundBottom - 52, find.y + (id === 'aura' && wide ? 62 : 36)),
     }
     if (id === 'aura' || id === 'swordsman') {
       return { x: Math.round(width * .83), y: Math.min(groundBottom - 31, find.y + 72) }

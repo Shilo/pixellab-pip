@@ -9,7 +9,7 @@ type Frames = Awaited<ReturnType<typeof loadGif>>
 type FindSize = 'phone' | 'compact' | 'wide'
 
 // Each number refers to one native cell in the recorded inventory sheet.
-const treasures = [18, 31, 32, 33, 37, 40, 41, 43, 44, 58, 59, 62]
+const treasures = [18, 31, 32, 33, 19, 40, 41, 43, 44, 58, 59, 62]
 const pocketTreasures = [18, 31, 32, 40, 43, 62]
 
 export function showFind(
@@ -28,9 +28,9 @@ export function showFind(
 
   switch (id) {
     case 'aura': {
-      // Fire, arcane, holy, nature and lightning from the same recorded run.
+      // Fire, arcane, holy and lightning from the same recorded run.
       const neighbours = wide
-        ? [[1, -86, -52], [10, -86, 0], [9, -86, 52], [6, 86, -33], [4, 86, 33]]
+        ? [[1, -86, -34], [10, -86, 34], [9, 86, -34], [4, 86, 34]]
         : phone ? [[1, -35, 41], [4, 32, 43]] : [[1, -51, 24], [10, 47, 25], [4, 22, -45]]
       for (const [cell, dx, dy] of neighbours as [number, number, number][]) {
         tile(cell % 4 * 64, Math.floor(cell / 4) * 64, 64, 64, x + dx - 32, y + dy - 32)
@@ -43,11 +43,11 @@ export function showFind(
       const selected = wide ? treasures : pocketTreasures
       const columns = wide ? 4 : 3
       for (const [i, cell] of selected.entries()) {
-        const dx = (wide ? x + 42 : x) + (i % columns - (columns - 1) / 2) * 32 - 16
+        const dx = (wide ? x + 49 : x) + (i % columns - (columns - 1) / 2) * 32 - 16
         const dy = (wide ? y - 48 : y + 1) + Math.floor(i / columns) * 32
         tile(cell % 8 * 32, Math.floor(cell / 8) * 32, 32, 32, dx, dy)
       }
-      tile(128, 224, 32, 32, x - (wide ? 70 : 32), y - (wide ? 31 : 67), 2)
+      tile(128, 224, 32, 32, x - (wide ? 77 : 32), y - (wide ? 31 : 67), 2)
       break
     }
     case 'swordsman': {
