@@ -6,6 +6,7 @@ import { errandById } from './errands'
 import { showFind } from './finds'
 import { frameAt, loadGif, loadImage } from './images'
 import { arrival, crossing, departure, drawPuff, drawRustle, returning, trailProgress } from './motion'
+import { drawHouse, drawMeadow } from './scenery'
 import { blades, distance, random, terrain, trace } from './terrain'
 import type { Point } from './terrain'
 import type { ErrandId, Yard, YardOptions } from './types'
@@ -58,6 +59,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
   let wide = false
   let home: Point = { x: 0, y: 0 }
   let find: Point = home
+  let groundTop = 0
   let groundBottom = 0
   let route: Point[] = []
   let sidePaths: Point[][] = []
@@ -105,6 +107,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
 
     const start = Math.ceil(top / scale)
     const end = height - Math.ceil(bottom / scale)
+    groundTop = start
     groundBottom = end
     const space = end - start
     home = {
@@ -220,27 +223,34 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     ctx.fillStyle = dark ? '#000' : '#51423e'
     ctx.fillRect(0, 0, width, height)
 
-    if (ground) {
-      terrain(ctx, ground, width, height, (x, y) => {
-        const p = { x, y }
-        const nearRoute = trail.some(point => distance(p, point) < (id === 'fox' ? 9 : 13)) ||
-          (running && receding.some(point => distance(p, point) < 13))
-        const nearArm = opened > 0 && sidePaths.some(arm => arm.some(point => distance(p, point) < 13 * opened))
-        const findRadius = running ? Math.max(0, (progress - .77) / .23) : 1
-        const rx = id === 'pip' ? 47 : id === 'swordsman' ? 27 : wide ? 103 : 56
-        const ry = id === 'swordsman' ? 27 : wide ? 72 : 58
-        const nearFind = Math.hypot((x - find.x) / rx, (y - find.y) / ry) < findRadius
-        const oldFind = previousRoute.at(-1)
-        return !(nearRoute || nearArm || nearFind || distance(p, home) < 23 ||
-          (running && oldFind && back < .33 && distance(p, oldFind) < 28 * (1 - back * 2)))
-      })
+    const findRadius = running ? Math.max(0, (progress - .77) / .23) : 1
+    const rx = id === 'pip' ? 47 : id === 'swordsman' ? 27 : wide ? 103 : 56
+    const ry = id === 'swordsman' ? 27 : wide ? 72 : 58
+    const oldFind = previousRoute.at(-1)
+    const near = (x: number, y: number, points: Point[], radius: number) =>
+      points.some(point => (point.x - x) ** 2 + (point.y - y) ** 2 < radius ** 2)
+    const isGrass = (x: number, y: number) => {
+      const p = { x, y }
+      const nearRoute = near(x, y, trail, id === 'fox' ? 9 : 13) ||
+        (running && near(x, y, receding, 13))
+      const nearArm = opened > 0 && sidePaths.some(arm => near(x, y, arm, 13 * opened))
+      const nearFind = Math.hypot((x - find.x) / rx, (y - find.y) / ry) < findRadius
+      return !(nearRoute || nearArm || nearFind || distance(p, home) < 23 ||
+        (running && oldFind && back < .33 && distance(p, oldFind) < 28 * (1 - back * 2)))
     }
+    if (ground) terrain(ctx, ground, width, height, isGrass)
     const grass = dark ? ['#fff', '#a6a29e'] : ['#9aa65e', '#738047', '#bec681']
     for (let x = 0; x < width; x += 2) {
       const r = random(x, 91)
       ctx.fillStyle = grass[Math.floor(r * grass.length)]!
       blades(ctx, x, height - 13 - roughness(x + 19), 3 + Math.floor(r * 7), (r - .5) * 5)
     }
+    const destination = pipPosition()
+    drawMeadow(ctx, width, groundTop, groundBottom, dark, (x, y) =>
+      !isGrass(x, y) || Math.hypot(x - home.x, y - home.y) < 82 ||
+      Math.abs(x - find.x) < rx + 20 || Math.hypot(x - destination.x, y - destination.y) < 33 ||
+      near(x, y, markers, 28))
+    drawHouse(ctx, home, phone, dark)
     ctx.restore()
     for (let x = 0; x < width; x += 2) {
       const r = random(x, 27)
@@ -249,7 +259,6 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     }
 
     const time = still ? 0 : elapsed
-    const destination = pipPosition()
     const pip = (gifs.pip && frameAt(gifs.pip, time)) ?? images.home
     const size = phone ? 'phone' : wide ? 'wide' : 'compact'
     if (running) {
