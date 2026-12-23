@@ -102,7 +102,8 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     width = Math.floor(hostWidth / scale)
     wide = !phone && width >= 425
     height = Math.floor(target / scale / 16) * 16
-    meadowWidth = options.meadow() / scale
+    const continuation = options.meadow()
+    meadowWidth = continuation > 0 ? Math.ceil(continuation / scale) - 13 : 0
     exitX = phone ? 56 : 40
     host.style.setProperty('--yard-height', `${height * scale}px`)
     canvas.width = width * deviceScale
@@ -174,8 +175,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     stops.replaceChildren(...signs)
     const { pip, house, find } = artRects()
     const upper = Array.from({ length: width }, (_, x) => (12 + edgeRipple(x)) * scale)
-    const lower = Array.from({ length: width }, (_, x) =>
-      (x < meadowWidth ? height : height - 14 - edgeRipple(x + 19)) * scale)
+    const lower = Array.from({ length: width }, (_, x) => lawnBottom(x) * scale)
     const inside = (rect: Rect) => {
       for (let x = Math.floor((rect.x - 3) / scale); x < Math.ceil((rect.x + rect.width + 3) / scale); x++) {
         if (rect.y - 3 < (upper[x] ?? Infinity) || rect.y + rect.height + 3 > (lower[x] ?? 0)) return false
@@ -184,6 +184,13 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     }
     placeSigns(signs, markers.map(p => ({ x: p.x * scale, y: p.y * scale })),
       [...pip, house, ...find], width * scale, height * scale, inside)
+  }
+
+  function lawnBottom(x: number) {
+    const ragged = height - 14 - edgeRipple(x + 19)
+    if (meadowWidth <= 0 || x >= meadowWidth + 10) return ragged
+    const bend = Math.max(0, x - meadowWidth) / 10
+    return height - Math.round((height - ragged) * bend ** 2)
   }
 
   function artRects() {
@@ -254,7 +261,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     ctx.beginPath()
     for (let x = 0; x < width; x++) {
       const top = 12 + edgeRipple(x)
-      const bottom = x < meadowWidth ? height : height - 14 - edgeRipple(x + 19)
+      const bottom = lawnBottom(x)
       ctx.rect(x, top, 1, bottom - top)
     }
     ctx.clip()
@@ -282,7 +289,7 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
     }
     const grass = dark ? ['#fff', '#a6a29e'] : ['#b7cc6b', '#8da551', '#c5d77e']
     for (let x = 0; x < width; x += 2) {
-      if (x < meadowWidth) continue
+      if (meadowWidth > 0 && x < meadowWidth + 10) continue
       const r = random(x, 91)
       ctx.fillStyle = grass[Math.floor(r * grass.length)]!
       blades(ctx, x, height - 13 - edgeRipple(x + 19), 3 + Math.floor(r * 7), (r - .5) * 5)
@@ -294,6 +301,16 @@ export function createYard(host: HTMLElement, options: YardOptions): Yard {
       near(x, y, markers, 28))
     drawHouse(ctx, home, phone, dark)
     ctx.restore()
+    if (meadowWidth > 0) {
+      for (let y = height - 14; y < height; y += 2) {
+        let right = meadowWidth
+        while (right < meadowWidth + 10 && lawnBottom(right) > y) right++
+        const r = random(y - height, 91)
+        ctx.fillStyle = grass[Math.floor(r * grass.length)]!
+        const length = 2 + Math.floor(r * 6)
+        for (let i = 0; i < length; i++) ctx.fillRect(right + i - 1, Math.round(y - i * i / 7), 1, 1)
+      }
+    }
     for (let x = 0; x < width; x += 2) {
       const r = random(x, 27)
       ctx.fillStyle = grass[Math.floor(r * grass.length)]!
