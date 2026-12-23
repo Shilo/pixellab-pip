@@ -57,7 +57,7 @@
 .yard-stage { position: relative; color: var(--lawn-ink); }
 .word {
   --edge: var(--word-edge);
-  min-height: 44px; padding: 6px 14px; border: 0; background: var(--word); color: var(--word-ink);
+  min-height: 44px; padding: 6px 12px; border: 0; background: var(--word); color: var(--word-ink);
   font: 400 var(--small)/1 var(--pixel-small); cursor: pointer;
 }
 .word:hover { background: var(--word-over); }
