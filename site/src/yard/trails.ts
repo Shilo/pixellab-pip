@@ -54,8 +54,12 @@ export function makeTrail(
   if (id === 'swordsman') {
     return gridTrace([...elbow(start, base, snap((start + end) / 2), find.y), at(find.x, find.y)])
   }
-  const foxRow = snap(low - 16)
-  return gridTrace([...elbow(start, base, snap((start + end) / 2), foxRow), at(end, foxRow)])
+  const left = snap(Math.max(54, start - 42))
+  const join = snap(Math.max(start + 48, find.x - 96))
+  return gridTrace([
+    at(start, base), at(left, base), at(left, high),
+    at(join, high), at(join, find.y), at(end, find.y),
+  ])
 }
 
 export function arms(find: Point) {
