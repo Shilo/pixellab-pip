@@ -21,6 +21,7 @@ Last reviewed: 2026-07-05.
 - [Async Helper Plan ↗](developer/async-helper-plan.md)
 - [Changelog](#changelog)
 - [Publishing](#publishing)
+- [Showcase Site](#showcase-site)
 - [Tileset Research Notes](#tileset-research-notes)
 - [Repository Layout](#repository-layout)
 
@@ -304,6 +305,10 @@ Where to list Pip for discovery as both an Agent Skill and an Agent Plugin, prio
 
 Full guide: [Publishing checklist](developer/publishing.md).
 
+## Showcase Site
+
+The website lives in `site/` and is no part of the skill. It needs Node 24: run `npm ci` in that folder, then `npm run dev` to work on it or `npm run build` for the finished site in `site/dist/` (not tracked). Plugin installs copy the whole repository, so keep the folder small: the build takes its art from `docs/showcase/`, the social image from `docs/brand/`, the bark from the skill, and the install texts from `README.md` and `docs/install.md`, and stops when one of those moves. The texts are in `site/src/locales/en.json`; after a change there, update the other languages as `site/src/locales/TRANSLATING.md` says, and run `npm run check:locales`. [Showcase Site](../.github/workflows/site.yml) publishes it from `main` once GitHub Pages is on with GitHub Actions as its source.
+
 ## Tileset Research Notes
 
 Live PixelLab tileset experiments that are useful for future routing and simulator work should be saved under `pixellab-pip-generations/` with a short `REPORT.md`, exact requests, raw responses, PixelLab originals, assembled sheets, and any clearly labeled QA derivatives.
@@ -334,6 +339,7 @@ GEMINI.md
 plugin.json
 docs/
   showcase/
+site/
 skills/
   pixellab-pip/
     SKILL.md

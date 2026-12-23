@@ -1,7 +1,7 @@
 import type { WhisperKey } from 'whisper-i18n'
 import { copyButton } from './copy'
 import { icon } from './icons'
-import { escape, text } from './text'
+import { attr, escape, text } from './text'
 
 const guide = 'https://github.com/Shilo/pixellab-pip/blob/main/docs/install.md'
 const agents = { claude: 'Claude Code', codex: 'Codex', gemini: 'Gemini CLI', copilot: 'GitHub Copilot CLI', other: '' } as const
@@ -14,7 +14,7 @@ export const comeHtml = `
     <div class="come-main">
       <h2 id="come-title" ${text('come.title')}></h2>
       <p class="come-body" ${text('come.body')}></p>
-      <blockquote class="prompt" id="prompt" tabindex="-1" lang="en" translate="no">${escape(INSTALL_PROMPT)}</blockquote>
+      <blockquote class="prompt" id="prompt" tabindex="-1" ${attr('aria-label', 'come.prompt')} lang="en" translate="no">${escape(INSTALL_PROMPT)}</blockquote>
       <div class="do-row">${copyButton('button-main')}<button type="button" class="button button-send" data-send>${icon('send')}<span ${text('copy.send')}></span></button></div>
       <p class="hint" data-copy-note="hero.hint"></p>
     </div>

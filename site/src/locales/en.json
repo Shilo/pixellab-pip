@@ -30,7 +30,6 @@
     "title": "Past errands",
     "note": "Pip works in your coding agent, not on this page. These are jobs he has already done. Throw him a word to see the way he took.",
     "ask": "Pip, fetch",
-    "map": "Pip's lawn, with the path he took on this errand",
     "words": {
       "aura": "an ice aura",
       "chest": "a treasure chest",
@@ -187,7 +186,6 @@
     "body": "Copy this, paste it into your coding agent, and it installs Pip in the way that fits your setup.",
     "prompt": "The install prompt",
     "commands": "Or type the commands yourself",
-    "agent": "Your coding agent",
     "other": "Another agent",
     "copyCommands": "Copy these commands",
     "web": "Claude Code on the web needs its own steps.",

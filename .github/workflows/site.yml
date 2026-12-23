@@ -1,0 +1,79 @@
+name: Showcase Site
+
+# Builds site/ and publishes it on GitHub Pages. Until Pages is turned on with "GitHub Actions" as its
+# source, the first job says so and nothing else runs.
+on:
+  push:
+    branches: [main]
+    paths: [site/**, docs/showcase/**, docs/brand/**, docs/install.md, README.md, .github/workflows/site.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: showcase-site
+  cancel-in-progress: true
+
+jobs:
+  ready:
+    name: Is Pages on?
+    if: github.repository == 'Shilo/pixellab-pip' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: read
+    outputs:
+      on: ${{ steps.pages.outputs.on }}
+    steps:
+      - id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          if [ "$(gh api "repos/$GH_REPO/pages" --jq .build_type 2>/dev/null)" = "workflow" ]; then
+            echo "on=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "GitHub Pages is off for this repository, or its source is not GitHub Actions. Nothing to publish." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  publish:
+    name: Build and publish
+    needs: ready
+    if: needs.ready.outputs.on == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write # publish the built site
+      id-token: write # prove to Pages that this workflow made it
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
+      - name: Build
+        working-directory: site
+        shell: bash
+        run: |
+          npm ci --ignore-scripts
+          npm run check:locales
+          npm run build
+
+      - name: Upload
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site/dist
+
+      - name: Publish
+        id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

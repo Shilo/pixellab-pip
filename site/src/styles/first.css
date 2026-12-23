@@ -65,6 +65,8 @@
 .word:active { translate: 0 var(--px); }
 .word[aria-pressed='true'] { background: var(--act); color: var(--act-ink); }
 
+.is-thrown { position: absolute; z-index: 5; pointer-events: none; }
+
 .yard-stop {
   --edge: var(--word-edge);
   padding: 6px 10px; background: var(--word); color: var(--word-ink); box-shadow: 0 calc(var(--px) * -1) var(--edge), 0 var(--px) var(--edge), calc(var(--px) * -1) 0 var(--edge), var(--px) 0 var(--edge);
