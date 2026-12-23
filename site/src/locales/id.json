@@ -1,0 +1,211 @@
+{
+  "meta": {
+    "title": "PixelLab Pip: anak anjing kecil yang mengambilkan alur kerja PixelLab yang tepat",
+    "description": "Pasang skill tidak resmi ini di agen coding-mu, lalu minta pixel art dengan kata-kata biasa. Pip memilih alat PixelLab, bertanya sebelum memakai kreditmu, dan membawakan filenya."
+  },
+  "nav": {
+    "skip": "Langsung ke isi",
+    "language": "Bahasa",
+    "automatic": "Otomatis",
+    "automaticIs": "Otomatis ({name})",
+    "toNight": "Ganti ke malam",
+    "toDay": "Ganti ke siang"
+  },
+  "hero": {
+    "title": "Kenalkan PixelLab Pip: anak anjing kecil yang mengambilkan alur kerja PixelLab yang tepat.",
+    "lead": "Pasang skill tidak resmi ini di agen coding-mu, lalu minta pixel art dengan kata-kata biasa. Pip memilih alat PixelLab, bertanya sebelum memakai kreditmu, dan membawakan filenya.",
+    "hint": "Tempel di Claude Code, Codex, Cursor, atau agen coding lain."
+  },
+  "copy": {
+    "button": "Salin prompt pemasangan",
+    "done": "Tersalin",
+    "next": "Sekarang tempel di agen coding-mu untuk mulai memasang.",
+    "nextPhone": "Agen coding-mu ada di komputer? Kirim prompt ini ke sana.",
+    "send": "Kirim ke komputerku",
+    "shareTitle": "Prompt pemasangan PixelLab Pip",
+    "failed": "Browser tidak mengizinkan penyalinan. Prompt di bawah sudah dipilih, jadi tekan Ctrl+C atau Cmd+C.",
+    "failedPhone": "Browser tidak mengizinkan penyalinan. Prompt di bawah sudah dipilih. Tekan lama, lalu ketuk Salin."
+  },
+  "yard": {
+    "title": "Tugas yang sudah lewat",
+    "note": "Pip bekerja di agen coding-mu, bukan di halaman ini. Lempar satu kata dan lihat bagaimana ia mengerjakan tugas lama.",
+    "ask": "Pip, ambil",
+    "words": {
+      "aura": "aura es",
+      "chest": "peti harta",
+      "swordsman": "pendekar pedang",
+      "fox": "rubah",
+      "tileset": "tileset rumput",
+      "pip": "dirimu sendiri"
+    },
+    "stops": {
+      "aura": {
+        "a": "Gambar 16 aura",
+        "b": "Buat semuanya bergerak",
+        "c": "Satukan frame-nya"
+      },
+      "chest": {
+        "a": "Gambar 64 barang",
+        "b": "Hapus latarnya"
+      },
+      "swordsman": {
+        "a": "Gambar dari semua sisi",
+        "b": "Buat ia berjalan",
+        "c": "Susun lembar jalannya"
+      },
+      "fox": {
+        "a": "Gambar 25 hewan, satu per satu",
+        "b": "Batasi 8 warna dan susun"
+      },
+      "tileset": {
+        "a": "Gambar 16 petak yang saling cocok"
+      },
+      "pip": {
+        "a": "Gambar anak anjing",
+        "b": "Buat ia terengah-engah",
+        "c": "Potong tepi kosong"
+      }
+    },
+    "back": "Pip kembali membawa {thing}.",
+    "backSelf": "Pip kembali. Ia membawa dirinya sendiri."
+  },
+  "record": {
+    "title": "Catatan tugas ini",
+    "asked": "Yang diminta",
+    "verbatim": "Kata demi kata, persis seperti yang diketik.",
+    "summary": "Kata-kata aslinya tidak disimpan. Ini ringkasan yang ada di repo.",
+    "did": "Yang dilakukan Pip",
+    "paid": "Oleh PixelLab, memakai kredit",
+    "free": "Di komputer, gratis",
+    "got": "Yang ia bawa pulang",
+    "steps": {
+      "aura": {
+        "a": "Ia meminta PixelLab menggambar 16 aura sekaligus.",
+        "b": "Ia meminta PixelLab menghidupkan setiap aura. Itu 16 pekerjaan lagi.",
+        "c": "Ia menyatukan semua frame menjadi satu gambar bergerak."
+      },
+      "chest": {
+        "a": "Ia meminta PixelLab satu lembar berisi 64 barang.",
+        "b": "Ia meminta PixelLab menghapus latarnya, jadi barangnya siap dipakai di game."
+      },
+      "swordsman": {
+        "a": "Ia meminta PixelLab menggambar pendekar pedang dari semua sisi.",
+        "b": "Ia meminta PixelLab membuatnya berjalan ke empat arah.",
+        "c": "Ia menyusun langkahnya di satu lembar yang bisa dibaca RPG Maker MZ."
+      },
+      "fox": {
+        "a": "Ia meminta 25 hewan dari PixelLab, satu pekerjaan untuk tiap hewan.",
+        "b": "Ia membatasi tiap hewan ke 8 warna dan menaruh semuanya di satu lembar."
+      },
+      "tileset": {
+        "a": "Ia meminta tanah, rumput, dan tepi di antaranya dari PixelLab. Satu pekerjaan, langsung siap dipakai."
+      },
+      "pip": {
+        "a": "Ia meminta PixelLab menggambar anak anjing dari deskripsi tertulis.",
+        "b": "Ia meminta PixelLab membuat anak anjing itu terengah-engah berulang-ulang.",
+        "c": "Ia memotong tepi yang kosong. Hasilnya adalah Pip di halaman ini."
+      }
+    },
+    "result": {
+      "aura": "16 aura bergerak berukuran 64 kali 64 piksel.",
+      "chest": "64 barang berukuran 32 kali 32 piksel. Peti itu salah satunya.",
+      "swordsman": "Satu lembar jalan: empat arah, masing-masing tiga pose.",
+      "fox": "25 wajah hewan berukuran 16 kali 16 piksel.",
+      "tileset": "16 petak berukuran 16 kali 16 piksel. Bersama-sama, petak ini bisa membentuk padang rumput apa saja. Halaman ini menggambar rumputnya dengan cara yang sama, memakai set lain dari galeri dengan warna lebih lembut.",
+      "pip": "Dirinya sendiri: 34 kali 54 piksel, 9 frame."
+    },
+    "alt": {
+      "aura": "16 aura fantasi dalam empat baris",
+      "chest": "64 barang fantasi dalam delapan baris",
+      "swordsman": "Pendekar pedang berambut merah, berdiri dan berjalan ke empat arah",
+      "fox": "25 wajah hewan dalam lima baris",
+      "tileset": "16 petak tanah dan rumput",
+      "pip": "Pip, corgi kecil berkalung biru"
+    },
+    "savePiece": {
+      "chest": "Simpan petinya",
+      "fox": "Simpan rubahnya"
+    },
+    "save": "Simpan file",
+    "license": "Bebas dipakai, juga di game yang kamu jual. Ketentuan PixelLab tetap berlaku.",
+    "licenseLink": "Lisensi gambar",
+    "calls": "Panggilan persisnya, untuk yang penasaran",
+    "times": "{count} kali",
+    "blueprint": "Buka blueprint, resep yang bisa dijalankan lagi oleh agen coding-mu",
+    "docs": "Baca cerita lengkapnya"
+  },
+  "stay": {
+    "word": "Diam.",
+    "title": "Ia bertanya sebelum memakai kredit.",
+    "body": "Sebelum pekerjaan berbayar, Pip menunjukkan setiap panggilan PixelLab yang ia rencanakan, kata-kata yang akan ia kirim, dan perkiraan biayanya. Lalu ia menunggu jawaban ya darimu.",
+    "example": "Contoh pesannya",
+    "ask": "Setujui pekerjaan PixelLab ini?",
+    "cost": "Sekitar 5 generasi",
+    "one": "stout dwarf blacksmith, flat pixel art, leather apron (kurcaci pandai besi yang kekar, pixel art datar, celemek kulit)",
+    "oneNote": "48 piksel, tampak samping, sekitar 2 generasi",
+    "two": "walk (berjalan)",
+    "twoNote": "satu arah, sekitar 3 generasi",
+    "yes": "ya",
+    "no": "tidak",
+    "auto": "auto",
+    "reply": "Jawabanmu",
+    "afterYes": "Ia menjalankan rencana yang kamu setujui. Kalau butuh lebih dari itu, ia bertanya lagi.",
+    "afterNo": "Ia berhenti. Tidak ada kredit yang terpakai.",
+    "afterAuto": "Ia mengerjakan tugas ini, dan tugas berikutnya juga, tanpa bertanya. Rencananya tetap ditunjukkan dulu. Supaya ia bertanya lagi, katakan /pixellab-pip auto off.",
+    "before": "Coba satu jawaban. Tidak ada yang dijalankan di halaman ini."
+  },
+  "leave": {
+    "word": "Jangan.",
+    "title": "Ada yang tidak boleh ia sentuh.",
+    "secret": "Secret PixelLab milikmu",
+    "secretBody": "Ia tidak pernah membutuhkannya di chat. Ia diberi tahu untuk tidak membacakan atau menampilkannya.",
+    "assets": "Karyamu di PixelLab",
+    "assetsBody": "Ia diberi tahu untuk tidak menghapus atau mengganti karakter, animasi, dan tileset milikmu tanpa persetujuanmu.",
+    "truth": "Kebenaran",
+    "truthBody": "Kalau ia menggambar sesuatu sendiri, ia bilang. Kalau hasilnya gagal, ia juga bilang.",
+    "careful": "Agen AI bisa salah. Periksa apa yang kamu setujui, dan pantau kreditmu."
+  },
+  "drop": {
+    "word": "Lepas.",
+    "title": "Yang ia bawa itu milikmu.",
+    "body": "Semuanya masuk ke satu folder di proyekmu: gambarnya, kata-kata persis yang dikirim, dan biayanya. Ia juga bisa menyusun frame menjadi sprite sheet untuk Aseprite atau Godot, dan GIF.",
+    "files": "File asli dari tugas aura es",
+    "sheet": "16 aura, diam",
+    "gif": "16 aura, bergerak",
+    "blueprint": "resep untuk mengulang pekerjaannya"
+  },
+  "speak": {
+    "word": "Gonggong!",
+    "title": "Ia paham bahasamu, dan menggonggong saat selesai.",
+    "body": "Minta dalam bahasamu dan Pip menjawab dengan bahasa yang sama. Saat PixelLab mengirim gambarmu, ia menggonggong. Gonggongannya bisa dimatikan.",
+    "button": "Dengar gonggongannya",
+    "alt": "Pip terengah-engah gembira"
+  },
+  "come": {
+    "word": "Sini!",
+    "title": "Panggil ia ke proyekmu.",
+    "body": "Salin ini, tempel di agen coding-mu, dan Pip dipasang dengan cara yang cocok untukmu.",
+    "prompt": "Prompt pemasangan",
+    "commands": "Atau ketik sendiri perintahnya",
+    "other": "Agen lain",
+    "copyCommands": "Salin perintah ini",
+    "web": "Claude Code di web punya langkah sendiri.",
+    "webLink": "Baca di panduan",
+    "guide": "Semua agen, pembaruan, dan penghapusan: panduan lengkap",
+    "setup": "Lalu katakan",
+    "setupBody": "Ia membantu menghubungkan akun PixelLab-mu dan bertanya sebelum mengubah pengaturan.",
+    "need": "Yang kamu butuhkan",
+    "needAgent": "Agen coding yang bisa memakai Agent Skills, seperti Claude Code, Codex, Cursor, atau Gemini CLI.",
+    "needAccount": "Akun PixelLab. Membuat gambar memakai kredit PixelLab-mu.",
+    "needFree": "Pip sendiri gratis dan open source."
+  },
+  "foot": {
+    "unofficial": "PixelLab Pip tidak resmi. PixelLab tidak membuatnya dan tidak mendukungnya.",
+    "docs": "Dokumentasi",
+    "showcase": "Karya lain di galeri",
+    "artLicense": "Lisensi gambar",
+    "terms": "Ketentuan & privasi",
+    "source": "Kode sumber di GitHub",
+    "issues": "Laporkan masalah"
+  }
+}

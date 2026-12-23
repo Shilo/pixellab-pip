@@ -1,6 +1,7 @@
 import './styles/base.css'
 import './styles/first.css'
 import './styles/rest.css'
+import './styles/cjk.css'
 import { language, t, whisper } from './i18n'
 import { comeHtml, footHtml, startCome } from './ui/come'
 import { commandsHtml, startCommands } from './ui/commands'

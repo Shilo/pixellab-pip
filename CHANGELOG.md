@@ -5,6 +5,12 @@ All notable changes to PixelLab Pip are listed here, newest first. The format fo
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases before 3.0.0 are on
 [GitHub Releases](https://github.com/Shilo/pixellab-pip/releases).
 
+## [Unreleased]
+
+### Added
+
+- Add a showcase site in `site/`. It shows six past errands with the recorded requests, PixelLab calls, and files, copies the install prompt, and works in ten languages. A GitHub Pages workflow publishes it only when Pages is set to GitHub Actions.
+
 ## [3.5.0] - 2026-12-21
 
 ### Added

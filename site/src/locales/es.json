@@ -1,0 +1,211 @@
+{
+  "meta": {
+    "title": "PixelLab Pip: un cachorrito que te trae el flujo de trabajo correcto de PixelLab",
+    "description": "Instala esta skill no oficial en tu agente de programación y pide pixel art con palabras sencillas. Pip elige la herramienta de PixelLab, pregunta antes de gastar tus créditos y te trae los archivos."
+  },
+  "nav": {
+    "skip": "Saltar al contenido",
+    "language": "Idioma",
+    "automatic": "Automático",
+    "automaticIs": "Automático ({name})",
+    "toNight": "Cambiar a noche",
+    "toDay": "Cambiar a día"
+  },
+  "hero": {
+    "title": "Te presento a PixelLab Pip: un cachorrito que te trae el flujo de trabajo correcto de PixelLab.",
+    "lead": "Instala esta skill no oficial en tu agente de programación y pide pixel art con palabras sencillas. Pip elige la herramienta de PixelLab, pregunta antes de gastar tus créditos y te trae los archivos.",
+    "hint": "Pégalo en Claude Code, Codex, Cursor u otro agente de programación."
+  },
+  "copy": {
+    "button": "Copiar prompt de instalación",
+    "done": "Copiado",
+    "next": "Ahora pégalo en tu agente de programación para empezar la instalación.",
+    "nextPhone": "¿Tu agente de programación está en otro equipo? Envía el prompt allí.",
+    "send": "Enviar a mi equipo",
+    "shareTitle": "Prompt de instalación de PixelLab Pip",
+    "failed": "Tu navegador no permitió copiar. El prompt está seleccionado abajo: pulsa Ctrl+C o Cmd+C.",
+    "failedPhone": "Tu navegador no permitió copiar. El prompt está seleccionado abajo. Mantenlo pulsado y toca Copiar."
+  },
+  "yard": {
+    "title": "Encargos anteriores",
+    "note": "Pip trabaja en tu agente de programación, no en esta página. Lánzale una palabra y mira cómo hizo un trabajo anterior.",
+    "ask": "Pip, trae",
+    "words": {
+      "aura": "un aura de hielo",
+      "chest": "un cofre del tesoro",
+      "swordsman": "un espadachín",
+      "fox": "un zorro",
+      "tileset": "un tileset de hierba",
+      "pip": "a ti mismo"
+    },
+    "stops": {
+      "aura": {
+        "a": "Dibujar 16 auras",
+        "b": "Darle movimiento a cada una",
+        "c": "Juntar los fotogramas"
+      },
+      "chest": {
+        "a": "Dibujar 64 objetos",
+        "b": "Quitar el fondo"
+      },
+      "swordsman": {
+        "a": "Dibujarlo desde todos los lados",
+        "b": "Hacerlo caminar",
+        "c": "Montar la hoja de pasos"
+      },
+      "fox": {
+        "a": "Dibujar 25 animales, uno a uno",
+        "b": "Limitar a 8 colores y juntar"
+      },
+      "tileset": {
+        "a": "Dibujar 16 piezas que encajan entre sí"
+      },
+      "pip": {
+        "a": "Dibujar un cachorro",
+        "b": "Hacerlo jadear",
+        "c": "Recortar los bordes"
+      }
+    },
+    "back": "Pip ha vuelto con {thing}.",
+    "backSelf": "Pip ha vuelto. Se ha traído a sí mismo."
+  },
+  "record": {
+    "title": "El registro de este encargo",
+    "asked": "Lo que se pidió",
+    "verbatim": "Palabra por palabra, tal como se escribió.",
+    "summary": "No se guardaron las palabras originales. Este es el resumen del repositorio.",
+    "did": "Lo que hizo Pip",
+    "paid": "Con PixelLab, usa créditos",
+    "free": "En el equipo, gratis",
+    "got": "Lo que trajo",
+    "steps": {
+      "aura": {
+        "a": "Pidió a PixelLab que dibujara 16 auras de una vez.",
+        "b": "Pidió a PixelLab que diera vida a cada aura. Fueron 16 trabajos más.",
+        "c": "Juntó todos los fotogramas en una sola imagen animada."
+      },
+      "chest": {
+        "a": "Pidió a PixelLab una hoja con 64 objetos.",
+        "b": "Pidió a PixelLab que quitara el fondo para poder usar los objetos en un juego."
+      },
+      "swordsman": {
+        "a": "Pidió a PixelLab que dibujara al espadachín desde todos los lados.",
+        "b": "Pidió a PixelLab que lo hiciera caminar en cuatro direcciones.",
+        "c": "Montó los pasos en una hoja que RPG Maker MZ puede leer."
+      },
+      "fox": {
+        "a": "Pidió 25 animales a PixelLab, con un trabajo para cada uno.",
+        "b": "Limitó cada animal a 8 colores y los puso todos en una hoja."
+      },
+      "tileset": {
+        "a": "Pidió a PixelLab tierra, hierba y los bordes entre ambas. Un solo trabajo, y quedó listo para usar."
+      },
+      "pip": {
+        "a": "Pidió a PixelLab que dibujara un cachorro a partir de una descripción.",
+        "b": "Pidió a PixelLab que hiciera jadear al cachorro, en bucle.",
+        "c": "Recortó los bordes vacíos. El resultado es el Pip de esta página."
+      }
+    },
+    "result": {
+      "aura": "16 auras animadas de 64 por 64 píxeles.",
+      "chest": "64 objetos de 32 por 32 píxeles. El cofre es uno de ellos.",
+      "swordsman": "Una hoja de pasos: cuatro direcciones, tres poses en cada una.",
+      "fox": "25 caras de animales de 16 por 16 píxeles.",
+      "tileset": "16 piezas de 16 por 16 píxeles. Juntas dibujan un prado de cualquier forma. Esta página dibuja su césped igual, con otro conjunto de la galería en colores más suaves.",
+      "pip": "Él mismo: 34 por 54 píxeles, 9 fotogramas."
+    },
+    "alt": {
+      "aura": "16 auras de fantasía en cuatro filas",
+      "chest": "64 objetos de fantasía en ocho filas",
+      "swordsman": "Espadachín pelirrojo, de pie y caminando en cuatro direcciones",
+      "fox": "25 caras de animales en cinco filas",
+      "tileset": "16 piezas de tierra y hierba",
+      "pip": "Pip, un pequeño corgi con collar azul"
+    },
+    "savePiece": {
+      "chest": "Guardar el cofre",
+      "fox": "Guardar el zorro"
+    },
+    "save": "Guardar el archivo",
+    "license": "Uso libre, también en juegos que vendas. Las condiciones de PixelLab siguen vigentes.",
+    "licenseLink": "Licencia de las imágenes",
+    "calls": "Las llamadas exactas, para curiosos",
+    "times": "{count} veces",
+    "blueprint": "Abrir el blueprint, una receta que tu agente puede repetir",
+    "docs": "Leer la historia completa"
+  },
+  "stay": {
+    "word": "Quieto.",
+    "title": "Pregunta antes de gastar.",
+    "body": "Antes de un trabajo de pago, Pip te enseña cada llamada a PixelLab que planea, las palabras que va a enviar y un precio aproximado. Luego espera tu sí.",
+    "example": "Un ejemplo de su mensaje",
+    "ask": "¿Apruebas este trabajo de PixelLab?",
+    "cost": "Unas 5 generaciones",
+    "one": "stout dwarf blacksmith, flat pixel art, leather apron (herrero enano robusto, pixel art plano, delantal de cuero)",
+    "oneNote": "48 píxeles, visto de lado, unas 2 generaciones",
+    "two": "walk (caminar)",
+    "twoNote": "una dirección, unas 3 generaciones",
+    "yes": "sí",
+    "no": "no",
+    "auto": "auto",
+    "reply": "Tu respuesta",
+    "afterYes": "Hace el plan que aprobaste. Si el trabajo necesita más, vuelve a preguntar.",
+    "afterNo": "Se detiene. No se gasta nada.",
+    "afterAuto": "Hace este trabajo y los siguientes sin preguntar. Aun así, primero enseña el plan. Para que vuelva a preguntar, di /pixellab-pip auto off.",
+    "before": "Prueba una respuesta. En esta página no se ejecuta nada."
+  },
+  "leave": {
+    "word": "Déjalo.",
+    "title": "Hay cosas que no debe tocar.",
+    "secret": "Tu clave secreta de PixelLab",
+    "secretBody": "Nunca la necesita en el chat. Tiene instrucciones de no leerla ni mostrarla.",
+    "assets": "Tus imágenes en PixelLab",
+    "assetsBody": "Tiene instrucciones de no borrar ni reemplazar tus personajes, animaciones y tilesets si no dices que sí.",
+    "truth": "La verdad",
+    "truthBody": "Si dibujó algo él mismo, lo dice. Si un resultado falló, también lo dice.",
+    "careful": "Los agentes de IA pueden equivocarse. Revisa lo que apruebas y vigila tus créditos."
+  },
+  "drop": {
+    "word": "Suelta.",
+    "title": "Lo que trae es tuyo.",
+    "body": "Todo queda en una carpeta de tu proyecto: las imágenes, las palabras exactas que se enviaron y lo que costó. También puede juntar fotogramas en hojas de sprites para Aseprite o Godot, y en GIF.",
+    "files": "Archivos reales del encargo del aura de hielo",
+    "sheet": "las 16 auras, quietas",
+    "gif": "las 16 auras, en movimiento",
+    "blueprint": "la receta para repetir el trabajo"
+  },
+  "speak": {
+    "word": "¡Habla!",
+    "title": "Entiende tu idioma y ladra cuando termina.",
+    "body": "Pide en tu idioma y Pip te responde en él. Cuando PixelLab entrega tus imágenes, ladra. Puedes apagar el ladrido.",
+    "button": "Oír el ladrido",
+    "alt": "Pip jadea contento"
+  },
+  "come": {
+    "word": "¡Ven!",
+    "title": "Llámalo a tu proyecto.",
+    "body": "Copia esto y pégalo en tu agente de programación. Él instala a Pip de la forma que mejor encaja contigo.",
+    "prompt": "El prompt de instalación",
+    "commands": "O escribe tú los comandos",
+    "other": "Otro agente",
+    "copyCommands": "Copiar estos comandos",
+    "web": "Claude Code en la web necesita sus propios pasos.",
+    "webLink": "Léelos en la guía",
+    "guide": "Todos los agentes, actualizar y quitar: la guía completa",
+    "setup": "Luego di",
+    "setupBody": "Te ayuda a conectar tu cuenta de PixelLab y pregunta antes de cambiar un ajuste.",
+    "need": "Lo que necesitas",
+    "needAgent": "Un agente de programación que use Agent Skills, como Claude Code, Codex, Cursor o Gemini CLI.",
+    "needAccount": "Una cuenta de PixelLab. Crear imágenes usa tus créditos de PixelLab.",
+    "needFree": "Pip es gratis y de código abierto."
+  },
+  "foot": {
+    "unofficial": "PixelLab Pip no es oficial. PixelLab no lo hace ni lo respalda.",
+    "docs": "Documentación",
+    "showcase": "Más imágenes en la galería",
+    "artLicense": "Licencia de las imágenes",
+    "terms": "Términos y privacidad",
+    "source": "Código en GitHub",
+    "issues": "Informar de un problema"
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "meta": {
+    "title": "PixelLab Pip: doğru PixelLab iş akışını getiren minik yavru köpek",
+    "description": "Bu resmî olmayan skill’i kodlama ajanına kur, sonra piksel sanatını sade sözlerle iste. Pip doğru PixelLab aracını seçer, kredini harcamadan önce sorar ve dosyaları getirir."
+  },
+  "nav": {
+    "skip": "İçeriğe geç",
+    "language": "Dil",
+    "automatic": "Otomatik",
+    "automaticIs": "Otomatik ({name})",
+    "toNight": "Geceye geç",
+    "toDay": "Gündüze geç"
+  },
+  "hero": {
+    "title": "PixelLab Pip ile tanış: doğru PixelLab iş akışını getiren minik yavru köpek.",
+    "lead": "Bu resmî olmayan skill’i kodlama ajanına kur, sonra piksel sanatını sade sözlerle iste. Pip doğru PixelLab aracını seçer, kredini harcamadan önce sorar ve dosyaları getirir.",
+    "hint": "Claude Code, Codex, Cursor veya başka bir kodlama ajanına yapıştır."
+  },
+  "copy": {
+    "button": "Kurulum istemini kopyala",
+    "done": "Kopyalandı",
+    "next": "Şimdi kodlama ajanına yapıştır, kurulum başlasın.",
+    "nextPhone": "Kodlama ajanın bilgisayarda mı? İstemi oraya gönder.",
+    "send": "Bilgisayarıma gönder",
+    "shareTitle": "PixelLab Pip kurulum istemi",
+    "failed": "Tarayıcın kopyalamaya izin vermedi. İstem aşağıda seçili: Ctrl+C veya Cmd+C tuşlarına bas.",
+    "failedPhone": "Tarayıcın kopyalamaya izin vermedi. İstem aşağıda seçili. Üzerine basılı tut, sonra Kopyala’ya dokun."
+  },
+  "yard": {
+    "title": "Önceki görevler",
+    "note": "Pip bu sayfada değil, kodlama ajanında çalışır. Ona bir kelime at, eski bir işi nasıl yaptığını gör.",
+    "ask": "Pip, getir",
+    "words": {
+      "aura": "bir buz aurası",
+      "chest": "bir hazine sandığı",
+      "swordsman": "bir kılıç ustası",
+      "fox": "bir tilki",
+      "tileset": "bir çimen karo seti",
+      "pip": "kendini"
+    },
+    "stops": {
+      "aura": {
+        "a": "16 aura çiz",
+        "b": "Her birini hareket ettir",
+        "c": "Kareleri birleştir"
+      },
+      "chest": {
+        "a": "64 eşya çiz",
+        "b": "Arka planı kaldır"
+      },
+      "swordsman": {
+        "a": "Onu her yönden çiz",
+        "b": "Onu yürüt",
+        "c": "Yürüyüş sayfasını hazırla"
+      },
+      "fox": {
+        "a": "25 hayvanı tek tek çiz",
+        "b": "8 renge indir ve birleştir"
+      },
+      "tileset": {
+        "a": "Birbirine uyan 16 karo çiz"
+      },
+      "pip": {
+        "a": "Bir yavru köpek çiz",
+        "b": "Onu solut",
+        "c": "Boş kenarları kırp"
+      }
+    },
+    "back": "Pip geri döndü. Getirdiği: {thing}.",
+    "backSelf": "Pip geri döndü. Kendini getirdi."
+  },
+  "record": {
+    "title": "Bu görevin kaydı",
+    "asked": "Ne istendi",
+    "verbatim": "Yazıldığı gibi, kelimesi kelimesine.",
+    "summary": "Asıl sözler saklanmadı. Bu, depodaki özet.",
+    "did": "Pip ne yaptı",
+    "paid": "PixelLab’de, kredi ile",
+    "free": "Bilgisayarda, ücretsiz",
+    "got": "Ne getirdi",
+    "steps": {
+      "aura": {
+        "a": "PixelLab’den 16 aurayı tek seferde çizmesini istedi.",
+        "b": "PixelLab’den her aurayı canlandırmasını istedi. Bu, 16 iş daha demekti.",
+        "c": "Bütün kareleri tek bir hareketli resimde birleştirdi."
+      },
+      "chest": {
+        "a": "PixelLab’den 64 eşyalık tek bir sayfa istedi.",
+        "b": "PixelLab’den arka planı kaldırmasını istedi. Böylece eşyalar oyuna hazır oldu."
+      },
+      "swordsman": {
+        "a": "PixelLab’den kılıç ustasını her yönden çizmesini istedi.",
+        "b": "PixelLab’den onu dört yöne yürütmesini istedi.",
+        "c": "Adımları RPG Maker MZ’nin okuyabildiği bir sayfaya yerleştirdi."
+      },
+      "fox": {
+        "a": "PixelLab’den 25 hayvan istedi, her biri ayrı bir işti.",
+        "b": "Her hayvanı 8 renge indirdi ve hepsini tek sayfaya koydu."
+      },
+      "tileset": {
+        "a": "PixelLab’den toprak, çimen ve aradaki kenarları istedi. Tek iş yetti, hemen kullanılabildi."
+      },
+      "pip": {
+        "a": "PixelLab’den yazılı bir tariften yavru köpek çizmesini istedi.",
+        "b": "PixelLab’den yavru köpeği döngü hâlinde solutmasını istedi.",
+        "c": "Boş kenarları kırptı. Sonuç, bu sayfadaki Pip."
+      }
+    },
+    "result": {
+      "aura": "64’e 64 piksellik 16 hareketli aura.",
+      "chest": "32’ye 32 piksellik 64 eşya. Sandık bunlardan biri.",
+      "swordsman": "Bir yürüyüş sayfası: dört yön, her birinde üç poz.",
+      "fox": "16’ya 16 piksellik 25 hayvan yüzü.",
+      "tileset": "16’ya 16 piksellik 16 karo. Birlikte her biçimde çayır çizerler. Bu sayfa da çimini aynı yolla, galerideki başka bir setin daha sakin renkli hâliyle çiziyor.",
+      "pip": "Kendisi: 34’e 54 piksel, 9 kare."
+    },
+    "alt": {
+      "aura": "Dört sırada 16 fantastik aura",
+      "chest": "Sekiz sırada 64 fantastik eşya",
+      "swordsman": "Dört yöne duran ve yürüyen kızıl saçlı kılıç ustası",
+      "fox": "Beş sırada 25 hayvan yüzü",
+      "tileset": "Toprak ve çimenden 16 karo",
+      "pip": "Pip, mavi tasmalı küçük bir corgi"
+    },
+    "savePiece": {
+      "chest": "Sandığı kaydet",
+      "fox": "Tilkiyi kaydet"
+    },
+    "save": "Dosyayı kaydet",
+    "license": "Ücretsiz kullanabilirsin, sattığın oyunlarda da. PixelLab’in koşulları yine geçerli.",
+    "licenseLink": "Görsel lisansı",
+    "calls": "Meraklısına tam çağrılar",
+    "times": "{count} kez",
+    "blueprint": "Blueprint’i aç: kodlama ajanının yeniden çalıştırabileceği tarif",
+    "docs": "Hikâyenin tamamını oku"
+  },
+  "stay": {
+    "word": "Bekle.",
+    "title": "Harcamadan önce sorar.",
+    "body": "Ücretli bir işten önce Pip, planladığı her PixelLab çağrısını, göndereceği sözleri ve yaklaşık maliyeti gösterir. Sonra senin evet demeni bekler.",
+    "example": "Mesajından bir örnek",
+    "ask": "Bu PixelLab işini onaylıyor musun?",
+    "cost": "Yaklaşık 5 üretim",
+    "one": "stout dwarf blacksmith, flat pixel art, leather apron (tıknaz cüce demirci, düz piksel sanatı, deri önlük)",
+    "oneNote": "48 piksel, yandan görünüş, yaklaşık 2 üretim",
+    "two": "walk (yürü)",
+    "twoNote": "tek yön, yaklaşık 3 üretim",
+    "yes": "evet",
+    "no": "hayır",
+    "auto": "auto",
+    "reply": "Cevabın",
+    "afterYes": "Onayladığın planı uygular. İş daha fazlasını isterse yeniden sorar.",
+    "afterNo": "Durur. Hiçbir şey harcanmaz.",
+    "afterAuto": "Bu işi ve sonrakileri sormadan yapar. Planı yine de önce gösterir. Yeniden sorması için /pixellab-pip auto off de.",
+    "before": "Bir cevap dene. Bu sayfada hiçbir şey çalışmaz."
+  },
+  "leave": {
+    "word": "Dokunma.",
+    "title": "Bazı şeylere el süremez.",
+    "secret": "PixelLab gizli anahtarın",
+    "secretBody": "Sohbette ona hiç ihtiyacı yok. Okumaması ve göstermemesi söylendi.",
+    "assets": "PixelLab’deki görsellerin",
+    "assetsBody": "Sen evet demeden karakterlerini, animasyonlarını ve karo setlerini silmemesi veya değiştirmemesi söylendi.",
+    "truth": "Gerçek",
+    "truthBody": "Bir şeyi kendisi çizdiyse bunu söyler. Bir sonuç başarısızsa onu da söyler.",
+    "careful": "Yapay zekâ ajanları hata yapabilir. Onayladığın şeyi kontrol et ve kredilerini takip et."
+  },
+  "drop": {
+    "word": "Bırak.",
+    "title": "Getirdiği şey senindir.",
+    "body": "Her şey projende tek bir klasöre gelir: görseller, gönderilen sözlerin aynısı ve maliyeti. Kareleri Aseprite veya Godot için sprite sayfalarına ve GIF’lere de dönüştürebilir.",
+    "files": "Buz aurası görevinden gerçek dosyalar",
+    "sheet": "16 aura, hareketsiz",
+    "gif": "16 aura, hareketli",
+    "blueprint": "işi yeniden yapmak için tarif"
+  },
+  "speak": {
+    "word": "Havla!",
+    "title": "Senin dilini anlar, işi bitince havlar.",
+    "body": "Kendi dilinde iste, Pip o dilde cevap versin. PixelLab görsellerini teslim edince havlar. Havlamayı kapatabilirsin.",
+    "button": "Havlamayı dinle",
+    "alt": "Pip mutlu mutlu soluyor"
+  },
+  "come": {
+    "word": "Gel!",
+    "title": "Onu projene çağır.",
+    "body": "Bunu kopyala, kodlama ajanına yapıştır. Pip’i kurulumuna uyan yolla yükler.",
+    "prompt": "Kurulum istemi",
+    "commands": "Ya da komutları kendin yaz",
+    "other": "Başka bir ajan",
+    "copyCommands": "Bu komutları kopyala",
+    "web": "Web’deki Claude Code için ayrı adımlar var.",
+    "webLink": "Kılavuzda oku",
+    "guide": "Bütün ajanlar, güncelleme ve kaldırma: tam kılavuz",
+    "setup": "Sonra şunu söyle",
+    "setupBody": "PixelLab hesabını bağlamana yardım eder ve bir ayarı değiştirmeden önce sorar.",
+    "need": "Gerekenler",
+    "needAgent": "Agent Skills kullanabilen bir kodlama ajanı: Claude Code, Codex, Cursor veya Gemini CLI gibi.",
+    "needAccount": "Bir PixelLab hesabı. Görsel üretmek PixelLab kredilerini kullanır.",
+    "needFree": "Pip’in kendisi ücretsiz ve açık kaynak."
+  },
+  "foot": {
+    "unofficial": "PixelLab Pip resmî değildir. PixelLab onu yapmaz ve desteklemez.",
+    "docs": "Belgeler",
+    "showcase": "Galeride daha fazlası",
+    "artLicense": "Görsel lisansı",
+    "terms": "Koşullar ve gizlilik",
+    "source": "GitHub’da kaynak kodu",
+    "issues": "Sorun bildir"
+  }
+}

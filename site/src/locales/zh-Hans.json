@@ -1,0 +1,211 @@
+{
+  "meta": {
+    "title": "PixelLab Pip：一只帮你叼来合适 PixelLab 工作流的小狗",
+    "description": "把这个非官方技能装进你的编程智能体，然后用平常的话要像素画。Pip 会挑好 PixelLab 工具，花你的点数之前先问你，再把文件带回来。"
+  },
+  "nav": {
+    "skip": "跳到正文",
+    "language": "语言",
+    "automatic": "自动",
+    "automaticIs": "自动（{name}）",
+    "toNight": "切换到夜间",
+    "toDay": "切换到白天"
+  },
+  "hero": {
+    "title": "认识一下 PixelLab Pip：一只帮你叼来合适 PixelLab 工作流的小狗。",
+    "lead": "把这个非官方技能装进你的编程智能体，然后用平常的话要像素画。Pip 会挑好 PixelLab 工具，花你的点数之前先问你，再把文件带回来。",
+    "hint": "粘贴到 Claude Code、Codex、Cursor 或其他编程智能体里。"
+  },
+  "copy": {
+    "button": "复制安装提示词",
+    "done": "已复制",
+    "next": "现在粘贴到你的编程智能体里，就会开始安装。",
+    "nextPhone": "你的编程智能体在电脑上吗？把提示词发过去吧。",
+    "send": "发到我的电脑",
+    "shareTitle": "PixelLab Pip 的安装提示词",
+    "failed": "浏览器不允许复制。下面的提示词已经选中，按 Ctrl+C 或 Cmd+C 即可。",
+    "failedPhone": "浏览器不允许复制。下面的提示词已经选中，长按它，再点“复制”。"
+  },
+  "yard": {
+    "title": "以前跑过的腿",
+    "note": "Pip 在你的编程智能体里干活，不在这个网页上。丢一个词给它，看看它以前是怎么做的。",
+    "ask": "Pip，去捡",
+    "words": {
+      "aura": "冰霜光环",
+      "chest": "宝箱",
+      "swordsman": "剑客",
+      "fox": "狐狸",
+      "tileset": "草地图块集",
+      "pip": "你自己"
+    },
+    "stops": {
+      "aura": {
+        "a": "画 16 个光环",
+        "b": "让每个都动起来",
+        "c": "把画面拼在一起"
+      },
+      "chest": {
+        "a": "画 64 件物品",
+        "b": "去掉背景"
+      },
+      "swordsman": {
+        "a": "画出他的每一面",
+        "b": "让他走起来",
+        "c": "拼成行走图"
+      },
+      "fox": {
+        "a": "画 25 只动物，一只一只来",
+        "b": "减到 8 种颜色并拼好"
+      },
+      "tileset": {
+        "a": "画 16 块能拼在一起的图块"
+      },
+      "pip": {
+        "a": "画一只小狗",
+        "b": "让它喘气",
+        "c": "裁掉空边"
+      }
+    },
+    "back": "Pip 回来了，带回了{thing}。",
+    "backSelf": "Pip 回来了。它把自己带来了。"
+  },
+  "record": {
+    "title": "这趟差事的记录",
+    "asked": "当时的要求",
+    "verbatim": "一字不差，就是当时输入的原文。",
+    "summary": "原文没有保留下来。这是仓库里的摘要。",
+    "did": "Pip 做了什么",
+    "paid": "由 PixelLab 完成，用点数",
+    "free": "在电脑上完成，免费",
+    "got": "它带回了什么",
+    "steps": {
+      "aura": {
+        "a": "它请 PixelLab 一次画出 16 个光环。",
+        "b": "它请 PixelLab 让每个光环动起来，又用了 16 次任务。",
+        "c": "它把所有画面拼成一张动图。"
+      },
+      "chest": {
+        "a": "它请 PixelLab 画一整张图，上面有 64 件物品。",
+        "b": "它请 PixelLab 去掉背景，这样物品就能直接放进游戏。"
+      },
+      "swordsman": {
+        "a": "它请 PixelLab 画出剑客的每一面。",
+        "b": "它请 PixelLab 让他朝四个方向走。",
+        "c": "它把走路的画面拼成 RPG Maker MZ 能读取的行走图。"
+      },
+      "fox": {
+        "a": "它请 PixelLab 画 25 只动物，每只一次任务。",
+        "b": "它把每只动物减到 8 种颜色，再放到一张图上。"
+      },
+      "tileset": {
+        "a": "它请 PixelLab 画泥土、草地和两者之间的边缘。一次任务就能用。"
+      },
+      "pip": {
+        "a": "它请 PixelLab 按一段文字描述画出一只小狗。",
+        "b": "它请 PixelLab 让小狗循环喘气。",
+        "c": "它裁掉了空边。结果就是这个网页上的 Pip。"
+      }
+    },
+    "result": {
+      "aura": "16 个会动的光环，每个 64×64 像素。",
+      "chest": "64 件物品，每件 32×32 像素。宝箱是其中一件。",
+      "swordsman": "一张行走图：四个方向，每个方向三个姿势。",
+      "fox": "25 张动物脸，每张 16×16 像素。",
+      "tileset": "16 块图块，每块 16×16 像素。拼在一起能画出任何形状的草地。这个网页的草坪也是这样画的，用的是作品集里的另一套图块，颜色更柔和。",
+      "pip": "它自己：34×54 像素，9 帧。"
+    },
+    "alt": {
+      "aura": "16 个奇幻光环，排成四行",
+      "chest": "64 件奇幻物品，排成八行",
+      "swordsman": "红发剑客，朝四个方向站立和行走",
+      "fox": "25 张动物脸，排成五行",
+      "tileset": "16 块泥土和草地图块",
+      "pip": "Pip，一只戴蓝色项圈的小柯基"
+    },
+    "savePiece": {
+      "chest": "保存宝箱",
+      "fox": "保存狐狸"
+    },
+    "save": "保存文件",
+    "license": "可以免费使用，也能用在你出售的游戏里。PixelLab 的条款仍然适用。",
+    "licenseLink": "图片许可",
+    "calls": "具体的调用，给好奇的你",
+    "times": "{count} 次",
+    "blueprint": "打开蓝图：你的编程智能体可以照着再做一次",
+    "docs": "阅读完整介绍"
+  },
+  "stay": {
+    "word": "等着。",
+    "title": "花点数之前，它会先问你。",
+    "body": "每次付费任务之前，Pip 会把计划中的每个 PixelLab 调用、要发送的文字和大概费用都给你看，然后等你点头。",
+    "example": "它的消息示例",
+    "ask": "批准这次 PixelLab 任务吗？",
+    "cost": "大约 5 次生成",
+    "one": "stout dwarf blacksmith, flat pixel art, leather apron（壮实的矮人铁匠，平涂像素画，皮围裙）",
+    "oneNote": "48 像素，侧面视角，大约 2 次生成",
+    "two": "walk（行走）",
+    "twoNote": "一个方向，大约 3 次生成",
+    "yes": "好",
+    "no": "不",
+    "auto": "auto",
+    "reply": "你的回答",
+    "afterYes": "它会执行你批准的计划。如果需要更多，它会再问你。",
+    "afterNo": "它会停下来，什么都不花。",
+    "afterAuto": "这次和以后的任务，它都不再询问，但还是会先给你看计划。想让它重新询问，就说 /pixellab-pip auto off。",
+    "before": "试着回答一下。这个网页上不会真的执行任何东西。"
+  },
+  "leave": {
+    "word": "别碰。",
+    "title": "有些东西，它不能动。",
+    "secret": "你的 PixelLab 密钥",
+    "secretBody": "它从不需要你把密钥发到聊天里。它收到的指令是：不读出来，也不显示出来。",
+    "assets": "你在 PixelLab 上的作品",
+    "assetsBody": "它收到的指令是：没有你的同意，不删除也不替换你的角色、动画和图块集。",
+    "truth": "真相",
+    "truthBody": "如果有东西是它自己画的，它会说明。如果结果失败了，它也会说明。",
+    "careful": "AI 智能体可能会出错。请检查你批准的内容，也留意你的点数。"
+  },
+  "drop": {
+    "word": "松口。",
+    "title": "它带回来的，都是你的。",
+    "body": "所有东西都放进你项目里的一个文件夹：图片、发送的原文和花费。它还能把画面拼成 Aseprite 或 Godot 用的精灵图，或者做成 GIF。",
+    "files": "冰霜光环那趟差事的真实文件",
+    "sheet": "16 个光环，静态图",
+    "gif": "16 个光环，动图",
+    "blueprint": "再做一次用的配方"
+  },
+  "speak": {
+    "word": "叫一声！",
+    "title": "它听得懂你的语言，做完了还会叫一声。",
+    "body": "你用中文问，Pip 就用中文答。PixelLab 把画送回来时，它会汪一声。叫声可以关掉。",
+    "button": "听它叫一声",
+    "alt": "Pip 开心地喘着气"
+  },
+  "come": {
+    "word": "过来！",
+    "title": "把它叫到你的项目里。",
+    "body": "复制这段话，粘贴到你的编程智能体里，它会用适合你环境的方式装好 Pip。",
+    "prompt": "安装提示词",
+    "commands": "或者自己输入命令",
+    "other": "其他智能体",
+    "copyCommands": "复制这些命令",
+    "web": "网页版 Claude Code 有单独的步骤。",
+    "webLink": "在指南里查看",
+    "guide": "所有智能体、更新和卸载：完整指南",
+    "setup": "然后说",
+    "setupBody": "它会帮你连接 PixelLab 账号，改动设置之前会先问你。",
+    "need": "你需要",
+    "needAgent": "一个能用 Agent Skills 的编程智能体，比如 Claude Code、Codex、Cursor 或 Gemini CLI。",
+    "needAccount": "一个 PixelLab 账号。生成图片会用掉你的 PixelLab 点数。",
+    "needFree": "Pip 本身免费，而且开源。"
+  },
+  "foot": {
+    "unofficial": "PixelLab Pip 是非官方项目，不由 PixelLab 制作，也没有得到它的认可。",
+    "docs": "文档",
+    "showcase": "更多作品",
+    "artLicense": "图片许可",
+    "terms": "条款与隐私",
+    "source": "GitHub 上的源代码",
+    "issues": "报告问题"
+  }
+}

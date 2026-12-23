@@ -1,0 +1,211 @@
+{
+  "meta": {
+    "title": "PixelLab Pip: ein kleiner Welpe, der den richtigen PixelLab-Workflow holt",
+    "description": "Installiere diesen inoffiziellen Skill in deinem Coding-Agent und bestell Pixel-Art in einfachen Worten. Pip sucht das passende PixelLab-Werkzeug aus, fragt, bevor er deine Credits ausgibt, und bringt dir die Dateien."
+  },
+  "nav": {
+    "skip": "Zum Inhalt springen",
+    "language": "Sprache",
+    "automatic": "Automatisch",
+    "automaticIs": "Automatisch ({name})",
+    "toNight": "Auf Nacht umschalten",
+    "toDay": "Auf Tag umschalten"
+  },
+  "hero": {
+    "title": "Das ist PixelLab Pip: ein kleiner Welpe, der den richtigen PixelLab-Workflow holt.",
+    "lead": "Installiere diesen inoffiziellen Skill in deinem Coding-Agent und bestell Pixel-Art in einfachen Worten. Pip sucht das passende PixelLab-Werkzeug aus, fragt, bevor er deine Credits ausgibt, und bringt dir die Dateien.",
+    "hint": "Füg ihn in Claude Code, Codex, Cursor oder einen anderen Coding-Agent ein."
+  },
+  "copy": {
+    "button": "Installations-Prompt kopieren",
+    "done": "Kopiert",
+    "next": "Füg ihn jetzt in deinen Coding-Agent ein. Dann beginnt die Installation.",
+    "nextPhone": "Läuft dein Coding-Agent auf einem Computer? Schick den Prompt dorthin.",
+    "send": "An meinen Computer senden",
+    "shareTitle": "Installations-Prompt für PixelLab Pip",
+    "failed": "Dein Browser hat das Kopieren nicht erlaubt. Der Prompt ist unten markiert. Drück Strg+C oder Cmd+C.",
+    "failedPhone": "Dein Browser hat das Kopieren nicht erlaubt. Der Prompt ist unten markiert. Halt ihn gedrückt und tipp auf „Kopieren“."
+  },
+  "yard": {
+    "title": "Frühere Botengänge",
+    "note": "Pip arbeitet in deinem Coding-Agent, nicht auf dieser Seite. Wirf ihm ein Wort zu und sieh, wie er einen früheren Auftrag erledigt hat.",
+    "ask": "Pip, hol",
+    "words": {
+      "aura": "eine Eisaura",
+      "chest": "eine Schatztruhe",
+      "swordsman": "einen Schwertkämpfer",
+      "fox": "einen Fuchs",
+      "tileset": "ein Gras-Tileset",
+      "pip": "dich selbst"
+    },
+    "stops": {
+      "aura": {
+        "a": "16 Auren zeichnen",
+        "b": "Jede in Bewegung bringen",
+        "c": "Bilder zusammenpacken"
+      },
+      "chest": {
+        "a": "64 Gegenstände zeichnen",
+        "b": "Hintergrund entfernen"
+      },
+      "swordsman": {
+        "a": "Ihn von allen Seiten zeichnen",
+        "b": "Ihn laufen lassen",
+        "c": "Laufbilder zusammenpacken"
+      },
+      "fox": {
+        "a": "25 Tiere zeichnen, eins nach dem anderen",
+        "b": "Auf 8 Farben begrenzen und packen"
+      },
+      "tileset": {
+        "a": "16 Kacheln zeichnen, die zusammenpassen"
+      },
+      "pip": {
+        "a": "Einen Welpen zeichnen",
+        "b": "Ihn hecheln lassen",
+        "c": "Ränder abschneiden"
+      }
+    },
+    "back": "Pip ist zurück und bringt {thing}.",
+    "backSelf": "Pip ist zurück. Er hat sich selbst gebracht."
+  },
+  "record": {
+    "title": "Das Protokoll dieses Botengangs",
+    "asked": "Das war der Auftrag",
+    "verbatim": "Wort für Wort, wie es getippt wurde.",
+    "summary": "Der genaue Wortlaut ist nicht erhalten. Das ist die Zusammenfassung aus dem Repo.",
+    "did": "Das hat Pip getan",
+    "paid": "Von PixelLab, für Credits",
+    "free": "Auf dem Computer, kostenlos",
+    "got": "Das hat er gebracht",
+    "steps": {
+      "aura": {
+        "a": "Er ließ PixelLab 16 Auren auf einmal zeichnen.",
+        "b": "Er ließ PixelLab jede Aura zum Leben erwecken. Das waren 16 weitere Aufträge.",
+        "c": "Er packte alle Einzelbilder zu einem bewegten Bild zusammen."
+      },
+      "chest": {
+        "a": "Er ließ PixelLab ein Blatt mit 64 Gegenständen zeichnen.",
+        "b": "Er ließ PixelLab den Hintergrund entfernen, damit die Gegenstände direkt ins Spiel können."
+      },
+      "swordsman": {
+        "a": "Er ließ PixelLab den Schwertkämpfer von allen Seiten zeichnen.",
+        "b": "Er ließ PixelLab ihn in vier Richtungen laufen lassen.",
+        "c": "Er packte die Schritte auf ein Blatt, das RPG Maker MZ lesen kann."
+      },
+      "fox": {
+        "a": "Er bestellte bei PixelLab 25 Tiere, jedes als eigenen Auftrag.",
+        "b": "Er begrenzte jedes Tier auf 8 Farben und setzte alle auf ein Blatt."
+      },
+      "tileset": {
+        "a": "Er bestellte bei PixelLab Erde, Gras und die Ränder dazwischen. Ein Auftrag, und alles war fertig."
+      },
+      "pip": {
+        "a": "Er ließ PixelLab einen Welpen nach einer Beschreibung zeichnen.",
+        "b": "Er ließ PixelLab den Welpen in einer Schleife hecheln.",
+        "c": "Er schnitt die leeren Ränder ab. Das Ergebnis ist der Pip auf dieser Seite."
+      }
+    },
+    "result": {
+      "aura": "16 bewegte Auren mit 64 mal 64 Pixeln.",
+      "chest": "64 Gegenstände mit 32 mal 32 Pixeln. Die Truhe ist einer davon.",
+      "swordsman": "Ein Blatt mit Laufbildern: vier Richtungen, je drei Posen.",
+      "fox": "25 Tiergesichter mit 16 mal 16 Pixeln.",
+      "tileset": "16 Kacheln mit 16 mal 16 Pixeln. Zusammen ergeben sie eine Wiese in jeder Form. Diese Seite zeichnet ihren Rasen genauso, mit einem anderen Set aus der Galerie in ruhigeren Farben.",
+      "pip": "Sich selbst: 34 mal 54 Pixel, 9 Bilder."
+    },
+    "alt": {
+      "aura": "16 Fantasy-Auren in vier Reihen",
+      "chest": "64 Fantasy-Gegenstände in acht Reihen",
+      "swordsman": "Schwertkämpfer mit rotem Haar, stehend und laufend in vier Richtungen",
+      "fox": "25 Tiergesichter in fünf Reihen",
+      "tileset": "16 Kacheln mit Erde und Gras",
+      "pip": "Pip, ein kleiner Corgi mit blauem Halsband"
+    },
+    "savePiece": {
+      "chest": "Truhe speichern",
+      "fox": "Fuchs speichern"
+    },
+    "save": "Datei speichern",
+    "license": "Frei nutzbar, auch in Spielen, die du verkaufst. Die Bedingungen von PixelLab gelten weiterhin.",
+    "licenseLink": "Lizenz der Bilder",
+    "calls": "Die genauen Aufrufe, für Neugierige",
+    "times": "{count}-mal",
+    "blueprint": "Blueprint öffnen: ein Rezept, das dein Coding-Agent noch einmal ausführen kann",
+    "docs": "Die ganze Geschichte lesen"
+  },
+  "stay": {
+    "word": "Bleib.",
+    "title": "Er fragt, bevor er etwas ausgibt.",
+    "body": "Vor einem bezahlten Auftrag zeigt dir Pip jeden geplanten PixelLab-Aufruf, die Worte, die er sendet, und die ungefähren Kosten. Dann wartet er auf dein Ja.",
+    "example": "Ein Beispiel für seine Nachricht",
+    "ask": "Diesen PixelLab-Lauf freigeben?",
+    "cost": "Etwa 5 Generierungen",
+    "one": "stout dwarf blacksmith, flat pixel art, leather apron (stämmiger Zwergenschmied, flache Pixel-Art, Lederschürze)",
+    "oneNote": "48 Pixel, von der Seite, etwa 2 Generierungen",
+    "two": "walk (gehen)",
+    "twoNote": "eine Richtung, etwa 3 Generierungen",
+    "yes": "ja",
+    "no": "nein",
+    "auto": "auto",
+    "reply": "Deine Antwort",
+    "afterYes": "Er führt den Plan aus, den du freigegeben hast. Braucht die Arbeit mehr, fragt er noch einmal.",
+    "afterNo": "Er hört auf. Es wird nichts ausgegeben.",
+    "afterAuto": "Er erledigt diesen und auch spätere Aufträge, ohne zu fragen. Den Plan zeigt er trotzdem zuerst. Mit /pixellab-pip auto off fragt er wieder.",
+    "before": "Probier eine Antwort aus. Auf dieser Seite wird nichts ausgeführt."
+  },
+  "leave": {
+    "word": "Pfui.",
+    "title": "Manches darf er nicht anrühren.",
+    "secret": "Dein PixelLab-Secret",
+    "secretBody": "Er braucht es nie im Chat. Er hat die Anweisung, es weder vorzulesen noch auszugeben.",
+    "assets": "Deine Bilder bei PixelLab",
+    "assetsBody": "Er hat die Anweisung, deine Figuren, Animationen und Tilesets nur mit deinem Ja zu löschen oder zu ersetzen.",
+    "truth": "Die Wahrheit",
+    "truthBody": "Hat er etwas selbst gezeichnet, sagt er es. Ist etwas misslungen, sagt er das auch.",
+    "careful": "KI-Agents können Fehler machen. Prüf, was du freigibst, und behalt deine Credits im Blick."
+  },
+  "drop": {
+    "word": "Aus.",
+    "title": "Was er bringt, gehört dir.",
+    "body": "Alles landet in einem Ordner in deinem Projekt: die Bilder, die genauen Worte, die gesendet wurden, und die Kosten. Er kann Einzelbilder auch zu Spritesheets für Aseprite oder Godot und zu GIFs packen.",
+    "files": "Echte Dateien aus dem Botengang für die Eisaura",
+    "sheet": "die 16 Auren, unbewegt",
+    "gif": "die 16 Auren, bewegt",
+    "blueprint": "das Rezept, um den Auftrag zu wiederholen"
+  },
+  "speak": {
+    "word": "Gib Laut!",
+    "title": "Er versteht deine Sprache und bellt, wenn er fertig ist.",
+    "body": "Frag in deiner Sprache, und Pip antwortet in ihr. Wenn PixelLab deine Bilder liefert, bellt er. Das Bellen kannst du ausschalten.",
+    "button": "Bellen anhören",
+    "alt": "Pip hechelt fröhlich"
+  },
+  "come": {
+    "word": "Komm!",
+    "title": "Ruf ihn in dein Projekt.",
+    "body": "Kopier das hier und füg es in deinen Coding-Agent ein. Er installiert Pip so, wie es zu deiner Umgebung passt.",
+    "prompt": "Der Installations-Prompt",
+    "commands": "Oder gib die Befehle selbst ein",
+    "other": "Anderer Agent",
+    "copyCommands": "Diese Befehle kopieren",
+    "web": "Claude Code im Web braucht eigene Schritte.",
+    "webLink": "Lies sie in der Anleitung",
+    "guide": "Alle Agents, Updates und Entfernen: die ganze Anleitung",
+    "setup": "Dann sag",
+    "setupBody": "Er hilft dir, dein PixelLab-Konto zu verbinden, und fragt, bevor er eine Einstellung ändert.",
+    "need": "Das brauchst du",
+    "needAgent": "Einen Coding-Agent, der Agent Skills nutzen kann, zum Beispiel Claude Code, Codex, Cursor oder Gemini CLI.",
+    "needAccount": "Ein PixelLab-Konto. Bilder zu erstellen kostet deine PixelLab-Credits.",
+    "needFree": "Pip selbst ist kostenlos und Open Source."
+  },
+  "foot": {
+    "unofficial": "PixelLab Pip ist inoffiziell. PixelLab hat es nicht gemacht und unterstützt es nicht.",
+    "docs": "Dokumentation",
+    "showcase": "Mehr Bilder in der Galerie",
+    "artLicense": "Lizenz der Bilder",
+    "terms": "Nutzungsbedingungen & Datenschutz",
+    "source": "Quellcode auf GitHub",
+    "issues": "Problem melden"
+  }
+}
