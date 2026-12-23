@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "PixelLab Pip: a tiny pup who fetches the right PixelLab workflow",
-    "description": "An unofficial skill for your coding agent. Ask for pixel art in plain words. Pip picks the PixelLab tool, asks before he spends your credits, and brings back the files."
+    "description": "Install this unofficial skill in your coding agent, then ask for pixel art in plain words. Pip picks the PixelLab tool, asks before he spends your credits, and brings back the files."
   },
   "nav": {
     "skip": "Skip to the content",
@@ -13,13 +13,13 @@
   },
   "hero": {
     "title": "Meet PixelLab Pip: a tiny pup who fetches the right PixelLab workflow.",
-    "lead": "An unofficial skill for your coding agent. Ask for pixel art in plain words. Pip picks the PixelLab tool, asks before he spends your credits, and brings back the files.",
+    "lead": "Install this unofficial skill in your coding agent, then ask for pixel art in plain words. Pip picks the PixelLab tool, asks before he spends your credits, and brings back the files.",
     "hint": "Paste it into Claude Code, Codex, Cursor or another coding agent."
   },
   "copy": {
     "button": "Copy install prompt",
     "done": "Copied",
-    "next": "Now paste it into your coding agent. It does the rest and tells you when Pip is ready.",
+    "next": "Now paste it into your coding agent to start the install.",
     "nextPhone": "Is your coding agent on a computer? Send the prompt there.",
     "send": "Send to my computer",
     "shareTitle": "Install prompt for PixelLab Pip",
@@ -28,7 +28,7 @@
   },
   "yard": {
     "title": "Past errands",
-    "note": "Pip works in your coding agent, not on this page. These are jobs he has already done. Throw him a word and see how he did it.",
+    "note": "Pip works in your coding agent, not on this page. Throw him a word to see how he did a past job.",
     "ask": "Pip, fetch",
     "words": {
       "aura": "an ice aura",
@@ -55,7 +55,7 @@
       },
       "fox": {
         "a": "Draw 25 animals, one by one",
-        "b": "Cut to 8 colors and pack"
+        "b": "Limit to 8 colors and pack"
       },
       "tileset": {
         "a": "Draw 16 tiles that fit together"
@@ -66,7 +66,8 @@
         "c": "Trim the edges"
       }
     },
-    "back": "Pip is back with {thing}."
+    "back": "Pip is back with {thing}.",
+    "backSelf": "Pip is back. He brought himself."
   },
   "record": {
     "title": "The record of this errand",
@@ -94,7 +95,7 @@
       },
       "fox": {
         "a": "He asked PixelLab for 25 animals, with one job for each.",
-        "b": "He cut each animal to 8 colors and put them all on one sheet."
+        "b": "He limited each animal to 8 colors and put them all on one sheet."
       },
       "tileset": {
         "a": "He asked PixelLab for dirt, grass and the edges between them. One job, and it was ready to use."
@@ -116,7 +117,7 @@
     "alt": {
       "aura": "16 fantasy auras in four rows",
       "chest": "64 fantasy items in eight rows",
-      "swordsman": "Swordsman with red hair in 12 walking poses",
+      "swordsman": "Swordsman with red hair, standing and walking in four directions",
       "fox": "25 animal faces in five rows",
       "tileset": "16 tiles of dirt and grass",
       "pip": "Pip, a small corgi with a blue collar"
@@ -130,13 +131,13 @@
     "licenseLink": "Art license",
     "calls": "The exact calls, for the curious",
     "times": "{count} times",
-    "blueprint": "Open the blueprint, the file that can repeat this errand",
+    "blueprint": "Open the blueprint, a recipe your coding agent can run again",
     "docs": "Read the full story"
   },
   "stay": {
     "word": "Stay.",
     "title": "He asks before he spends.",
-    "body": "Before the first paid job, Pip shows you every PixelLab call he plans, the words he will send, and a rough cost. Then he waits for your yes.",
+    "body": "Before a paid job, Pip shows you every PixelLab call he plans, the words he will send, and a rough cost. Then he waits for your yes.",
     "example": "An example of his message",
     "ask": "Approve this PixelLab run?",
     "cost": "About 5 generations",
@@ -148,9 +149,9 @@
     "no": "no",
     "auto": "auto",
     "reply": "Your answer",
-    "afterYes": "He runs the whole plan and does not ask again for this job.",
+    "afterYes": "He runs the plan you approved. If the work needs more than that, he asks again.",
     "afterNo": "He stops. Nothing is spent.",
-    "afterAuto": "He runs this job, and later jobs too, without asking. He still shows the plan first.",
+    "afterAuto": "He runs this job, and later jobs too, without asking. He still shows the plan first. To make him ask again, say /pixellab-pip auto off.",
     "before": "Try an answer. Nothing runs on this page."
   },
   "leave": {
@@ -176,7 +177,7 @@
   "speak": {
     "word": "Speak!",
     "title": "He understands your language, and he barks when he is done.",
-    "body": "Ask in the language you think in, and Pip answers in it. When a PixelLab job is finished, he barks. You can turn that off.",
+    "body": "Ask in your language and Pip answers in it. When PixelLab returns your art, he barks. You can turn the bark off.",
     "button": "Hear the bark",
     "alt": "Pip pants happily"
   },
@@ -192,7 +193,7 @@
     "webLink": "Read them in the guide",
     "guide": "All agents, updates and removal: the full guide",
     "setup": "Then say",
-    "setupBody": "He connects your PixelLab account and shows every change before he makes it.",
+    "setupBody": "He helps you connect your PixelLab account and asks before he changes a setting.",
     "need": "What you need",
     "needAgent": "A coding agent that can use Agent Skills, such as Claude Code, Codex, Cursor or Gemini CLI.",
     "needAccount": "A PixelLab account. Making art uses your PixelLab credits.",

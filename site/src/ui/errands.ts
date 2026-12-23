@@ -37,7 +37,7 @@ export function startErrands() {
     stopLabel: (id, n) => t(`yard.stops.${id}.${'abc'[n]}` as WhisperKey),
     onFetched: id => {
       showRecord(id)
-      if (greeted) live.textContent = t('yard.back', { thing: t(`yard.words.${id}` as WhisperKey) })
+      if (greeted) live.textContent = id === 'pip' ? t('yard.backSelf') : t('yard.back', { thing: t(`yard.words.${id}` as WhisperKey) })
       greeted = true
     },
     insets: () => (wide.matches ? { top: head.offsetHeight + ask.offsetHeight, bottom: 0 } : { top: head.offsetHeight, bottom: ask.offsetHeight }),
