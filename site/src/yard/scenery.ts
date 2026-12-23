@@ -2,9 +2,14 @@ import { drawTuft } from './motion'
 import { random } from './terrain'
 import type { Point } from './terrain'
 
+export function housePosition(home: Point, phone: boolean): Point {
+  return phone
+    ? { x: home.x + 1, y: home.y + 128 }
+    : { x: Math.max(3, home.x - 108), y: home.y - 12 }
+}
+
 export function drawHouse(ctx: CanvasRenderingContext2D, home: Point, phone: boolean, dark: boolean) {
-  const x = phone ? home.x + 33 : Math.max(3, home.x - 108)
-  const y = phone ? home.y - 21 : home.y - 12
+  const { x, y } = housePosition(home, phone)
   const paint = (color: string, dx: number, dy: number, w: number, h: number) => {
     ctx.fillStyle = color
     ctx.fillRect(x + dx, y + dy, w, h)
