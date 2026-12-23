@@ -1,3 +1,5 @@
+import auraStill from '../../../docs/showcase/visual-effects/fantasy-aura-effects.png?url'
+import pipStill from '../../../docs/showcase/pip/pip.png?url'
 import type { WhisperKey } from 'whisper-i18n'
 import { t, whisper } from '../i18n'
 import { errandById } from '../yard/errands'
@@ -9,6 +11,10 @@ export const recordHtml = `<section class="record" id="record" aria-labelledby="
 
 const abc = ['a', 'b', 'c'] as const
 let shown: ErrandId = 'aura'
+
+// Two of the files move by themselves. With reduced motion their still versions stand in.
+const calm = matchMedia('(prefers-reduced-motion: reduce)')
+const stills: Partial<Record<ErrandId, string>> = { aura: auraStill, pip: pipStill }
 
 /** The whole file at a whole-number size, close to 256 pixels wide. */
 const zoom = (width: number) => Math.max(1, Math.floor(260 / width))
@@ -42,7 +48,7 @@ function draw() {
     </div>
     <div class="record-got">
       <h4 ${text('record.got')}></h4>
-      <img class="sheet" src="${e.file.src}" width="${e.file.width * z}" height="${e.file.height * z}" data-t-alt="record.alt.${e.id}" />
+      <img class="sheet" src="${(calm.matches && stills[e.id]) || e.file.src}" width="${e.file.width * z}" height="${e.file.height * z}" data-t-alt="record.alt.${e.id}" />
       <p ${text(k(`record.result.${e.id}`))}></p>
       <p class="record-save">
         ${e.piece ? `<button type="button" class="button button-quiet" data-save-piece>${icon('save')}<span ${text(k(`record.savePiece.${e.id}`))}></span></button>` : ''}
@@ -78,5 +84,6 @@ export function showRecord(id: ErrandId) {
 export function startRecord() {
   document.getElementById('record')!.addEventListener('click', e => (e.target as HTMLElement).closest('[data-save-piece]') && void savePiece())
   whisper.subscribe(draw)
+  calm.addEventListener('change', draw)
   draw()
 }
