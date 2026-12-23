@@ -19,7 +19,7 @@ export { errands } from './errands'
 
 // Keep each find's first row near the heading, regardless of its source size.
 const phoneFindOffset: Record<ErrandId, number> = {
-  aura: 62, chest: 84, swordsman: 76, fox: 72, tileset: 68, pip: 0,
+  aura: 56, chest: 81, swordsman: 76, fox: 72, tileset: 68, pip: 0,
 }
 const edgeRipple = (x: number) => Math.round(Math.sin(x / 27) * 4 + random(x, 27) * 4)
 

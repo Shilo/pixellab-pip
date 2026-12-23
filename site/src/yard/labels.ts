@@ -12,11 +12,11 @@ export function placeSigns(
 ) {
   const edge = 15
   const gap = 6
-  const sizes = [[166, 0], [124, 13], [105, 12], [88, 11]]
+  const sizes = [[166, 0], [158, 13], [124, 13], [105, 12], [88, 11]]
 
   for (const [maximum, font] of sizes as [number, number][]) {
     const choices = signs.map((sign, index) => {
-      sign.style.maxInlineSize = `${Math.min(maximum, width * .34)}px`
+      sign.style.maxInlineSize = `${Math.min(maximum, width * .52)}px`
       sign.style.fontSize = font ? `${font}px` : ''
       const { width: w, height: h } = sign.getBoundingClientRect()
       const mark = marks[index]!
