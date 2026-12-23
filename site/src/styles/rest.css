@@ -10,7 +10,7 @@ h4 { margin: 0; font: 600 1.3125rem/1.15 var(--pixel); }
 .record-title { grid-column: 1 / -1; font-size: 2rem; }
 .record h4 { margin-bottom: 10px; }
 blockquote { margin: 0; }
-.record blockquote { padding-inline-start: 16px; border-inline-start: var(--px) solid var(--honey); font-size: 1.0625rem; line-height: 1.5; overflow-wrap: anywhere; }
+.record blockquote { font-size: 1.1875rem; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
 .record blockquote + .small { margin-top: 10px; }
 .record-did li { padding-bottom: 14px; padding-inline-start: 26px; position: relative; }
 .record-did li::before { content: ''; position: absolute; inset-inline-start: 0; top: 8px; width: 12px; height: 12px; background: var(--collar); }
@@ -34,7 +34,9 @@ code { font: 600 0.9375rem/1.4 ui-monospace, 'Cascadia Mono', Consolas, Menlo, m
 .command h2, .come h2 { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.375rem); margin-bottom: 14px; }
 .command-say > p + * { margin-top: 24px; }
 
-.ask { max-width: 36rem; padding: 18px 20px 20px; background: var(--field); border-inline-start: 9px solid var(--collar); }
+/* A sheet of paper: the same open-cornered edge as the buttons. */
+.ask, .prompt, .agent-panel { --edge: var(--ink); margin-inline: var(--px); background: var(--field); box-shadow: 0 calc(var(--px) * -1) var(--edge), 0 var(--px) var(--edge), calc(var(--px) * -1) 0 var(--edge), var(--px) 0 var(--edge); }
+.ask { max-width: 36rem; padding: 18px 20px 20px; }
 .ask-title { margin-top: 6px; font-size: 1.1875rem; }
 .ask ol { margin: 14px 0; }
 .ask li + li { margin-top: 12px; }
@@ -61,7 +63,7 @@ code { font: 600 0.9375rem/1.4 ui-monospace, 'Cascadia Mono', Consolas, Menlo, m
 .come { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px clamp(32px, 5vw, 96px); padding-block: clamp(48px, 8vh, 96px); border-top: var(--px) solid var(--line); }
 .come .command-word { grid-column: 1 / -1; }
 .come h3 { font-size: 1.5rem; margin-bottom: 12px; }
-.prompt { margin-top: 18px; padding: 20px 22px; background: var(--field); border-inline-start: 9px solid var(--act); font-size: 1.0625rem; overflow-wrap: anywhere; }
+.prompt { margin-top: 18px; padding: 20px 22px; font-size: 1.0625rem; overflow-wrap: anywhere; }
 .prompt::selection { background: var(--collar); color: #1c0613; }
 .come-side { padding-top: 6px; }
 .needs { display: grid; gap: 10px; margin-bottom: 32px; }
@@ -71,7 +73,7 @@ code { font: 600 0.9375rem/1.4 ui-monospace, 'Cascadia Mono', Consolas, Menlo, m
 .come-commands { grid-column: 1 / -1; margin-top: 28px; }
 .agents { display: flex; flex-wrap: wrap; gap: 14px; margin: 3px 3px 18px; }
 .agents .word[aria-selected='true'] { background: var(--act); color: var(--act-ink); }
-.agent-panel { padding: 18px 20px; background: var(--field); overflow-x: auto; }
+.agent-panel { padding: 18px 20px; overflow-x: auto; }
 .agent-panel pre { min-height: 4.2em; font: 600 1rem/1.5 ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 #copy-commands { margin-top: 15px; }
 .come-commands .small { margin-top: 12px; }
