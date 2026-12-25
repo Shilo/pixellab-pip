@@ -5,7 +5,7 @@
 
 /* Wide: the meadow runs down the left side, the text stands beside it. */
 .way > section, .command, .foot { padding-inline: var(--side); }
-.way { --gap: clamp(40px, 4.5vw, 88px); }
+.way { --gap: clamp(40px, 4.5vw, 88px); overflow-x: clip; } /* the ground is drawn in whole dots, up to one pixel wider than the window */
 .scene { position: absolute; inset-block: 0; width: var(--strip); left: calc((var(--strip) + var(--gap)) * -1); }
 @media (width >= 900px) {
   .scene[data-scene='home'] { inset-block: auto 0; height: 400px; }

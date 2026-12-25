@@ -19,7 +19,7 @@ const page = `
   <header class="top">
     <a class="name" href="#main" translate="no">PixelLab Pip</a>
     <div class="top-tools">
-      <a class="quiet top-github" href="https://github.com/Shilo/pixellab-pip">GitHub</a>
+      <a class="sky" href="https://github.com/Shilo/pixellab-pip" aria-label="GitHub" title="GitHub">${icon('github', 28)}</a>
       <button class="sky" type="button" id="theme">${icon('sun', 24)}${icon('moon', 24)}</button>
       ${languageMenu}
     </div>

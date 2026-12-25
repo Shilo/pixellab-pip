@@ -7,11 +7,10 @@
 .top::before { content: ''; position: absolute; inset: 0 0 auto; height: var(--px); background: var(--collar-dark); }
 .name { display: flex; align-items: center; min-height: 72px; font: 400 37.333px/1 'Jersey 10', sans-serif; text-decoration: none; white-space: nowrap; }
 .top-tools { display: flex; align-items: flex-start; gap: 20px; }
-.top-github { display: flex; align-items: center; min-height: 72px; padding-inline: 8px; }
 .sky { display: grid; place-items: center; width: 48px; height: 48px; margin-top: 12px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--ink); }
 .sky:hover { color: var(--act); }
 .sky:active { translate: 0 var(--px); }
-:root[data-theme='light'] .sky .icon:first-child, :root[data-theme='dark'] .sky .icon + .icon { display: none; }
+:root[data-theme='light'] #theme .icon:first-child, :root[data-theme='dark'] #theme .icon + .icon { display: none; }
 
 .tag { --edge: var(--collar-dark); position: relative; padding-top: 12px; }
 .tag::before { content: ''; position: absolute; z-index: 1; top: 0; left: 50%; width: 12px; height: 15px; margin-left: -6px; border: var(--px) solid var(--collar-dark); border-top: 0; }
@@ -84,13 +83,13 @@
 }
 @media (max-width: 599px) {
   :root { --side: 20px; }
-  .top { gap: 8px; }
+  .top { gap: 4px; }
   .name { min-height: 64px; font: 400 27px/1 'Jersey 15', sans-serif; }
-  .top-github { display: none; }
   .tag-list { grid-template-columns: minmax(220px, auto); }
-  .top-tools { gap: 6px; }
-  .sky { margin-top: 8px; }
+  .top-tools { gap: 2px; }
+  .sky { width: 44px; margin-top: 8px; }
   .tag { padding-top: 8px; }
+  .tag-button { gap: 6px; padding-inline: 10px; }
   .tag::before { height: 11px; }
   .hero { padding: 6px var(--side) 22px; gap: 14px; }
   .lead { font-size: 1rem; line-height: 1.45; }
